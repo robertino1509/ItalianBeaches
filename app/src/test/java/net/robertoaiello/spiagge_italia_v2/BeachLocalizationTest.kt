@@ -26,8 +26,8 @@ class BeachLocalizationTest {
         typeIt = "Spiaggia",
         typeEn = "Beach",
         crowding = "Media",
-        managementIt = "Gestita, Libera",
-        managementEn = "Managed, Free",
+        managementIt = "Attrezzata e libera",
+        managementEn = "Serviced & Free",
         servicesIt = "Parcheggio",
         servicesEn = "Parking",
         thumbnailAsset = "1_s.jpg",
@@ -39,7 +39,7 @@ class BeachLocalizationTest {
         val beach = sampleEntity.toDomain(Locale.ITALIAN)
         assertEquals("Descrizione italiana con accenti è à ò", beach.description)
         assertEquals("Spiaggia", beach.type)
-        assertEquals("Gestita, Libera", beach.management)
+        assertEquals("Attrezzata e libera", beach.management)
     }
 
     @Test
@@ -51,7 +51,7 @@ class BeachLocalizationTest {
         val frBeach = sampleEntity.toDomain(Locale.FRENCH)
         assertEquals("English description", frBeach.description)
         assertEquals("Beach", frBeach.type)
-        assertEquals("Managed, Free", frBeach.management)
+        assertEquals("Serviced & Free", frBeach.management)
     }
 
     @Test

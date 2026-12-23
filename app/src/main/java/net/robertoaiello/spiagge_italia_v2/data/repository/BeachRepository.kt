@@ -3,24 +3,40 @@ package net.robertoaiello.spiagge_italia_v2.data.repository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import net.robertoaiello.spiagge_italia_v2.data.local.BackupStats
 import net.robertoaiello.spiagge_italia_v2.data.local.BeachEntity
+import net.robertoaiello.spiagge_italia_v2.data.local.CustomBeachesBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.local.SpiaggeDao
+import net.robertoaiello.spiagge_italia_v2.data.local.UserBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.location.DistanceCalculator
 import net.robertoaiello.spiagge_italia_v2.data.location.LocationProvider
 import net.robertoaiello.spiagge_italia_v2.data.location.UserLocation
 import net.robertoaiello.spiagge_italia_v2.data.remote.OpenMeteoClient
+import net.robertoaiello.spiagge_italia_v2.data.remote.PlaceLookupClient
+import net.robertoaiello.spiagge_italia_v2.data.remote.PlaceSuggestion
+import net.robertoaiello.spiagge_italia_v2.data.remote.WikimediaPhotosClient
+import net.robertoaiello.spiagge_italia_v2.domain.model.Beach
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachPhoto
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.Region
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.toDomain
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 
 class BeachRepository(
     private val dao: SpiaggeDao,
     private val weatherClient: OpenMeteoClient,
+    private val photosClient: WikimediaPhotosClient,
     private val locationProvider: LocationProvider,
+    private val placeLookupClient: PlaceLookupClient = PlaceLookupClient(),
 ) {
     fun observeRegions(): Flow<List<Region>> =
         dao.observeRegionsWithCount().map { rows -> rows.map { it.toDomain() } }
+
+    fun observeAllRegions(): Flow<List<Region>> =
+        dao.observeAllRegions().map { rows -> rows.map { it.toDomain() } }
 
     fun observeRegion(regionId: Int): Flow<Region?> =
         dao.observeRegionById(regionId).map { it?.toDomain() }
@@ -33,6 +49,13 @@ class BeachRepository(
 
     fun observeFavorites(): Flow<List<BeachWithDistance>> =
         combineWithLocation(dao.observeFavoriteBeaches())
+
+    fun observeUserAddedBeaches(): Flow<List<BeachWithDistance>> =
+        combineWithLocation(dao.observeUserAddedBeaches())
+
+    fun observeVisitedCount(): Flow<Int> = dao.observeVisitedCount()
+
+    fun observeTotalBeachCount(): Flow<Int> = dao.observeTotalBeachCount()
 
     fun searchBeaches(query: String): Flow<List<BeachWithDistance>> {
         val trimmed = query.trim()
@@ -56,11 +79,137 @@ class BeachRepository(
         dao.setFavorite(beachId, !currentFavorite)
     }
 
+    suspend fun toggleVisited(beachId: Int, currentVisited: Boolean) {
+        dao.setVisited(beachId, !currentVisited)
+    }
+
+    suspend fun updateUserRating(beachId: Int, rating: Int) {
+        dao.updateUserRating(beachId, rating.coerceIn(0, 5))
+    }
+
+    suspend fun updateUserNotes(beachId: Int, notes: String) {
+        dao.updateUserNotes(beachId, notes.trim())
+    }
+
+    suspend fun exportBackupJson(): Pair<String, Int> =
+        UserBackupManager.exportToJson(dao)
+
+    suspend fun importBackupJson(rawJson: String): Int =
+        UserBackupManager.importFromJson(rawJson, dao)
+
+    suspend fun exportFullBackupZip(outputStream: OutputStream): BackupStats =
+        UserBackupManager.exportFullZip(dao, outputStream)
+
+    suspend fun importAutoBackup(inputStream: InputStream, photosDir: File): BackupStats =
+        UserBackupManager.importAutoDetect(inputStream, photosDir, dao)
+
+    suspend fun saveUserBeach(
+        id: Int?,
+        regionId: Int,
+        regionName: String,
+        name: String,
+        province: String,
+        description: String,
+        latitude: Double,
+        longitude: Double,
+        typeIt: String,
+        typeEn: String,
+        managementIt: String,
+        managementEn: String,
+        services: String,
+        localPhotoPath: String,
+        isFavorite: Boolean = false,
+        userRating: Int = 0,
+        userNotes: String = "",
+        isVisited: Boolean = false,
+    ): Int {
+        val targetId = if (id != null && id > 0) {
+            id
+        } else {
+            maxOf(dao.getMaxBeachId(), 100_000) + 1
+        }
+        val cleanName = name.trim()
+        val cleanDesc = description.trim()
+        val cleanServices = services.trim()
+        dao.upsertBeach(
+            BeachEntity(
+                id = targetId,
+                regionId = regionId,
+                nameIt = cleanName,
+                nameEn = cleanName,
+                descriptionIt = cleanDesc,
+                descriptionEn = cleanDesc,
+                latitude = latitude,
+                longitude = longitude,
+                regionName = regionName,
+                province = province.trim(),
+                typeIt = typeIt,
+                typeEn = typeEn,
+                crowding = "Media",
+                managementIt = managementIt,
+                managementEn = managementEn,
+                servicesIt = cleanServices,
+                servicesEn = cleanServices,
+                thumbnailAsset = "",
+                isFavorite = isFavorite,
+                userRating = userRating,
+                userNotes = userNotes,
+                isUserAdded = true,
+                localPhotoPath = localPhotoPath,
+                isVisited = isVisited,
+            ),
+        )
+        return targetId
+    }
+
+    suspend fun deleteUserBeach(beachId: Int) {
+        dao.deleteUserBeach(beachId)
+    }
+
+    suspend fun addLocalPhoto(
+        beachId: Int,
+        currentPaths: List<String>,
+        newPath: String,
+    ) {
+        val cleanNew = newPath.trim()
+        if (cleanNew.isEmpty()) return
+        val updated = (currentPaths + cleanNew).distinct().joinToString("\n")
+        dao.updateLocalPhotoPath(beachId, updated)
+    }
+
+    suspend fun removeLocalPhoto(
+        beachId: Int,
+        currentPaths: List<String>,
+        pathToRemove: String,
+    ) {
+        val updated = currentPaths
+            .filterNot { it == pathToRemove }
+            .joinToString("\n")
+        dao.updateLocalPhotoPath(beachId, updated)
+        runCatching { File(pathToRemove).delete() }
+    }
+
+    suspend fun exportCustomBeachesJson(): Pair<String, Int> =
+        CustomBeachesBackupManager.exportToJson(dao)
+
+    suspend fun importCustomBeachesJson(rawJson: String): Int =
+        CustomBeachesBackupManager.importFromJson(rawJson, dao)
+
     suspend fun getWeather(
         latitude: Double,
         longitude: Double,
         forceRefresh: Boolean = false,
     ): Result<WeatherInfo> = weatherClient.fetchWeather(latitude, longitude, forceRefresh)
+
+    suspend fun getBeachPhotos(
+        beach: Beach,
+        forceRefresh: Boolean = false,
+    ): Result<List<BeachPhoto>> = photosClient.fetchBeachPhotos(beach, forceRefresh)
+
+    suspend fun lookupPlace(
+        latitude: Double,
+        longitude: Double,
+    ): Result<PlaceSuggestion> = placeLookupClient.lookupPlace(latitude, longitude)
 
     private fun combineWithLocation(
         beachesFlow: Flow<List<BeachEntity>>,

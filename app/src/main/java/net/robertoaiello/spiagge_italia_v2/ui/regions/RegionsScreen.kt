@@ -17,13 +17,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,8 +39,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import net.robertoaiello.spiagge_italia_v2.R
 import net.robertoaiello.spiagge_italia_v2.domain.model.Region
+import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegionsScreen(
     viewModel: RegionsViewModel,
@@ -55,7 +53,7 @@ fun RegionsScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            TopAppBar(
+            SeaTopAppBar(
                 title = { Text(stringResource(R.string.nav_regions)) },
                 actions = {
                     IconButton(onClick = onInfoClick) {

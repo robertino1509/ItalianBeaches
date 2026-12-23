@@ -3,6 +3,7 @@ package net.robertoaiello.spiagge_italia_v2.data.remote
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import net.robertoaiello.spiagge_italia_v2.domain.model.MarineInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
@@ -62,15 +63,36 @@ class OpenMeteoClient(
                 }
                 val body = response.body?.string()
                     ?: throw IOException("Empty Open-Meteo response")
-                val parsed = parseWeatherResponse(body)
+                val marine = fetchMarineBestEffort(latitude, longitude)
+                val parsed = parseWeatherResponse(body).copy(marine = marine)
                 cache[key] = CacheEntry(parsed, clockMs())
                 parsed
             }
         }
     }
 
+    private fun fetchMarineBestEffort(latitude: Double, longitude: Double): MarineInfo? {
+        val url = MARINE_URL.toHttpUrl().newBuilder()
+            .addQueryParameter("latitude", String.format(Locale.US, "%.5f", latitude))
+            .addQueryParameter("longitude", String.format(Locale.US, "%.5f", longitude))
+            .addQueryParameter("current", "wave_height,sea_surface_temperature,wave_direction,wave_period")
+            .addQueryParameter("timezone", "auto")
+            .build()
+        val request = Request.Builder().url(url).get().build()
+        return try {
+            httpClient.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return null
+                val body = response.body?.string() ?: return null
+                parseMarineResponse(body)
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     companion object {
         private const val BASE_URL = "https://api.open-meteo.com/v1/forecast"
+        private const val MARINE_URL = "https://marine-api.open-meteo.com/v1/marine"
         private const val CACHE_TTL_MS = 15 * 60 * 1000L
 
         private val json = Json {
@@ -114,6 +136,18 @@ class OpenMeteoClient(
                 sunsetTime = sunset,
                 isDay = (current.isDay ?: 1) == 1,
                 condition = condition,
+            )
+        }
+
+        fun parseMarineResponse(rawJson: String): MarineInfo? {
+            val dto = json.decodeFromString(OpenMeteoMarineResponse.serializer(), rawJson)
+            val current = dto.current ?: return null
+            if (current.waveHeight == null && current.seaSurfaceTemperature == null) return null
+            return MarineInfo(
+                waveHeightMeters = current.waveHeight,
+                seaSurfaceTempCelsius = current.seaSurfaceTemperature,
+                waveDirection = current.waveDirection?.let { WmoWeatherMapper.windCompassDirection(it) },
+                wavePeriodSeconds = current.wavePeriod,
             )
         }
 

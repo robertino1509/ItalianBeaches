@@ -4,10 +4,10 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Warm sun -->
+    <!-- Warm sun (shifted slightly left to balance the flag badge) -->
     <path
         android:fillColor="#FFD166"
-        android:pathData="M54,28a12,12 0 1,0 0,24a12,12 0 1,0 0,-24z" />
+        android:pathData="M48,28.5a11.5,11.5 0 1,0 0,23a11.5,11.5 0 1,0 0,-23z" />
     <!-- Coastal sand dune -->
     <path
         android:fillColor="#F4E3B2"
@@ -20,4 +20,17 @@
     <path
         android:fillColor="#00A6C7"
         android:pathData="M22,74c9,-3 17,-3 26,0c9,3 17,3 26,0c5,-2 9,-2 12,-1v11H22z" />
+    <!-- Small Italian flag badge on the right side (inside 33dp safe zone) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,40h17v12h-17z" />
+    <path
+        android:fillColor="#009246"
+        android:pathData="M66,41h5v10h-5z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,41h5v10h-5z" />
+    <path
+        android:fillColor="#CE2B37"
+        android:pathData="M76,41h5v10h-5z" />
 </vector>

@@ -23,9 +23,10 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.Navigation
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,30 +34,26 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import net.robertoaiello.spiagge_italia_v2.R
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
+import net.robertoaiello.spiagge_italia_v2.ui.components.BeachThumbnailImage
 import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.MapLibreBeachMap
+import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FavoriteCoral
 import org.maplibre.android.geometry.LatLng
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AllBeachesMapScreen(
     viewModel: AllBeachesMapViewModel,
@@ -73,7 +70,7 @@ fun AllBeachesMapScreen(
     Scaffold(
         modifier = modifier,
         topBar = {
-            TopAppBar(
+            SeaTopAppBar(
                 title = { Text(stringResource(R.string.nav_map)) },
                 actions = {
                     IconButton(onClick = onInfoClick) {
@@ -97,11 +94,23 @@ fun AllBeachesMapScreen(
                 initialZoom = 5.3,
                 selectedBeachId = state.selectedBeach?.beach?.id,
                 cameraTarget = state.cameraTarget,
+                enableClustering = true,
                 onBeachClick = { id -> viewModel.selectBeach(id) },
                 modifier = Modifier.fillMaxSize(),
             )
 
             // Filter chip bar overlay
+            val mapChipColors = FilterChipDefaults.filterChipColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                labelColor = MaterialTheme.colorScheme.onSurface,
+                iconColor = MaterialTheme.colorScheme.primary,
+                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
+            )
+            val mapChipElevation = FilterChipDefaults.filterChipElevation(elevation = 4.dp)
+            val mapChipBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+
             LazyRow(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
@@ -122,6 +131,13 @@ fun AllBeachesMapScreen(
                                 modifier = Modifier.size(16.dp),
                             )
                         },
+                        colors = mapChipColors,
+                        elevation = mapChipElevation,
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = state.favoritesOnly,
+                            borderColor = mapChipBorderColor,
+                        ),
                     )
                 }
                 item {
@@ -129,13 +145,28 @@ fun AllBeachesMapScreen(
                         selected = state.selectedRegionId == null,
                         onClick = { viewModel.selectRegion(null) },
                         label = { Text(stringResource(R.string.map_all_regions)) },
+                        colors = mapChipColors,
+                        elevation = mapChipElevation,
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = state.selectedRegionId == null,
+                            borderColor = mapChipBorderColor,
+                        ),
                     )
                 }
                 items(state.regions, key = { it.id }) { region ->
+                    val selected = state.selectedRegionId == region.id
                     FilterChip(
-                        selected = state.selectedRegionId == region.id,
+                        selected = selected,
                         onClick = { viewModel.selectRegion(region) },
                         label = { Text(region.name) },
+                        colors = mapChipColors,
+                        elevation = mapChipElevation,
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = selected,
+                            borderColor = mapChipBorderColor,
+                        ),
                     )
                 }
             }
@@ -193,28 +224,20 @@ private fun MapBeachPreviewCard(
     modifier: Modifier = Modifier,
 ) {
     val beach = item.beach
-    val context = LocalContext.current
-    val imageModel = if (beach.thumbnailAsset.isNotEmpty()) {
-        "file:///android_asset/${beach.thumbnailAsset}"
-    } else {
-        R.drawable.img_default
-    }
 
     ElevatedCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        ),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(imageModel)
-                        .crossfade(true)
-                        .build(),
+                BeachThumbnailImage(
+                    thumbnailAsset = beach.thumbnailAsset,
+                    hdUrl = beach.coverImageUrl,
                     contentDescription = beach.name,
-                    placeholder = painterResource(R.drawable.img_default),
-                    error = painterResource(R.drawable.img_default),
-                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(64.dp)
                         .clip(RoundedCornerShape(12.dp)),

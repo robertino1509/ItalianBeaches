@@ -1,6 +1,7 @@
 {
   "version": 8,
   "name": "OSM Raster Tiles",
+  "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
   "sources": {
     "osm-raster-tiles": {
       "type": "raster",

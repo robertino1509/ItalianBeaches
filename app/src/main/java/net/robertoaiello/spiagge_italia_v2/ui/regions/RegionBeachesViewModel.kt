@@ -3,22 +3,36 @@ package net.robertoaiello.spiagge_italia_v2.ui.regions
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachSortMode
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.Region
+import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
+import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherSeaFilter
 import net.robertoaiello.spiagge_italia_v2.domain.model.matchesFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.matchesWeatherSeaFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.sortedByMode
 
 data class RegionBeachesUiState(
     val region: Region? = null,
     val query: String = "",
     val selectedFilter: BeachFilter = BeachFilter.ALL,
+    val sortMode: BeachSortMode = BeachSortMode.DISTANCE,
+    val weatherSeaFilter: WeatherSeaFilter = WeatherSeaFilter.NONE,
+    val isWeatherFiltering: Boolean = false,
+    val weatherSnapshots: Map<Int, WeatherInfo> = emptyMap(),
     val beaches: List<BeachWithDistance> = emptyList(),
     val isLoading: Boolean = true,
 )
@@ -30,23 +44,50 @@ class RegionBeachesViewModel(
 
     private val queryFlow = MutableStateFlow("")
     private val filterFlow = MutableStateFlow(BeachFilter.ALL)
+    private val sortFlow = MutableStateFlow(BeachSortMode.DISTANCE)
+    private val weatherFilterFlow = MutableStateFlow(WeatherSeaFilter.NONE)
+    private val isWeatherFilteringFlow = MutableStateFlow(false)
+    private val weatherSnapshotsFlow = MutableStateFlow<Map<Int, WeatherInfo>>(emptyMap())
 
-    val uiState: StateFlow<RegionBeachesUiState> = combine(
-        repository.observeRegion(regionId),
+    private var weatherJob: Job? = null
+
+    private val baseBeachesFlow = combine(
         repository.observeBeachesByRegion(regionId),
         queryFlow,
         filterFlow,
-    ) { region, beaches, query, filter ->
+        sortFlow,
+    ) { beaches, query, filter, sortMode ->
         val q = query.trim()
-        val filtered = beaches.filter { item ->
+        beaches.filter { item ->
             item.beach.matchesFilter(filter) &&
                 (q.isEmpty() || item.beach.name.contains(q, ignoreCase = true) || item.beach.province.contains(q, ignoreCase = true))
+        }.sortedByMode(sortMode)
+    }
+
+    val uiState: StateFlow<RegionBeachesUiState> = combine(
+        repository.observeRegion(regionId),
+        combine(queryFlow, filterFlow, sortFlow, ::Triple),
+        combine(weatherFilterFlow, isWeatherFilteringFlow, weatherSnapshotsFlow, ::Triple),
+        baseBeachesFlow,
+    ) { region, (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), baseBeaches ->
+        val finalBeaches = if (weatherFilter == WeatherSeaFilter.NONE) {
+            baseBeaches
+        } else {
+            baseBeaches
+                .take(TOP_N_WEATHER_BEACHES)
+                .filter { item ->
+                    snapshots[item.beach.id]?.matchesWeatherSeaFilter(weatherFilter) == true
+                }
         }
         RegionBeachesUiState(
             region = region,
             query = query,
             selectedFilter = filter,
-            beaches = filtered,
+            sortMode = sortMode,
+            weatherSeaFilter = weatherFilter,
+            isWeatherFiltering = isWeatherFiltering,
+            weatherSnapshots = snapshots,
+            beaches = finalBeaches,
             isLoading = false,
         )
     }.stateIn(
@@ -63,6 +104,45 @@ class RegionBeachesViewModel(
         filterFlow.value = filter
     }
 
+    fun onSortChange(sortMode: BeachSortMode) {
+        sortFlow.value = sortMode
+    }
+
+    fun onWeatherSeaFilterChange(filter: WeatherSeaFilter) {
+        val next = if (weatherFilterFlow.value == filter) WeatherSeaFilter.NONE else filter
+        weatherFilterFlow.value = next
+        weatherJob?.cancel()
+        if (next == WeatherSeaFilter.NONE) {
+            isWeatherFilteringFlow.value = false
+            return
+        }
+        weatherJob = viewModelScope.launch {
+            isWeatherFilteringFlow.value = true
+            val top20 = baseBeachesFlow.first().take(TOP_N_WEATHER_BEACHES)
+            val fetched = coroutineScope {
+                top20.map { item ->
+                    async {
+                        val result = repository.getWeather(
+                            latitude = item.beach.latitude,
+                            longitude = item.beach.longitude,
+                        )
+                        result.getOrNull()?.let { item.beach.id to it }
+                    }
+                }.awaitAll().filterNotNull().toMap()
+            }
+            weatherSnapshotsFlow.value = weatherSnapshotsFlow.value + fetched
+            isWeatherFilteringFlow.value = false
+        }
+    }
+
+    fun resetFilters() {
+        filterFlow.value = BeachFilter.ALL
+        weatherFilterFlow.value = WeatherSeaFilter.NONE
+        sortFlow.value = BeachSortMode.DISTANCE
+        weatherJob?.cancel()
+        isWeatherFilteringFlow.value = false
+    }
+
     fun toggleFavorite(beachId: Int, currentFavorite: Boolean) {
         viewModelScope.launch {
             repository.toggleFavorite(beachId, currentFavorite)
@@ -76,5 +156,9 @@ class RegionBeachesViewModel(
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
             RegionBeachesViewModel(regionId, repository) as T
+    }
+
+    private companion object {
+        const val TOP_N_WEATHER_BEACHES = 20
     }
 }

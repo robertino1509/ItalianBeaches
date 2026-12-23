@@ -4,22 +4,45 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.robertoaiello.spiagge_italia_v2.data.location.LocationProvider
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachSortMode
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
+import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
+import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherSeaFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.beachDayScore
 import net.robertoaiello.spiagge_italia_v2.domain.model.matchesFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.matchesWeatherSeaFilter
+import net.robertoaiello.spiagge_italia_v2.domain.model.sortedByMode
+
+data class TodayRecommendation(
+    val item: BeachWithDistance,
+    val weather: WeatherInfo,
+    val score: Int,
+)
 
 data class ExploreUiState(
     val query: String = "",
     val selectedFilter: BeachFilter = BeachFilter.ALL,
+    val sortMode: BeachSortMode = BeachSortMode.DISTANCE,
+    val weatherSeaFilter: WeatherSeaFilter = WeatherSeaFilter.NONE,
+    val isWeatherFiltering: Boolean = false,
+    val weatherSnapshots: Map<Int, WeatherInfo> = emptyMap(),
+    val isRecommending: Boolean = false,
+    val recommendations: List<TodayRecommendation> = emptyList(),
     val beaches: List<BeachWithDistance> = emptyList(),
     val hasLocationPermission: Boolean = false,
     val isLoading: Boolean = true,
@@ -33,18 +56,51 @@ class ExploreViewModel(
 
     private val queryFlow = MutableStateFlow("")
     private val filterFlow = MutableStateFlow(BeachFilter.ALL)
+    private val sortFlow = MutableStateFlow(BeachSortMode.DISTANCE)
+    private val weatherFilterFlow = MutableStateFlow(WeatherSeaFilter.NONE)
+    private val isWeatherFilteringFlow = MutableStateFlow(false)
+    private val weatherSnapshotsFlow = MutableStateFlow<Map<Int, WeatherInfo>>(emptyMap())
+    private val isRecommendingFlow = MutableStateFlow(false)
+    private val recommendationsFlow = MutableStateFlow<List<TodayRecommendation>>(emptyList())
+
+    private var weatherJob: Job? = null
+
+    private val baseBeachesFlow = combine(
+        queryFlow.flatMapLatest { repository.searchBeaches(it) },
+        filterFlow,
+        sortFlow,
+    ) { beaches, filter, sortMode ->
+        beaches
+            .filter { it.beach.matchesFilter(filter) }
+            .sortedByMode(sortMode)
+    }
 
     val uiState: StateFlow<ExploreUiState> = combine(
-        queryFlow,
-        filterFlow,
-        queryFlow.flatMapLatest { repository.searchBeaches(it) },
+        combine(queryFlow, filterFlow, sortFlow, ::Triple),
+        combine(weatherFilterFlow, isWeatherFilteringFlow, weatherSnapshotsFlow, ::Triple),
+        combine(isRecommendingFlow, recommendationsFlow, ::Pair),
+        baseBeachesFlow,
         locationProvider.hasPermission,
-    ) { query, filter, beaches, hasPerm ->
-        val filtered = beaches.filter { it.beach.matchesFilter(filter) }
+    ) { (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), (isRecommending, recommendations), baseBeaches, hasPerm ->
+        val finalBeaches = if (weatherFilter == WeatherSeaFilter.NONE) {
+            baseBeaches
+        } else {
+            baseBeaches
+                .take(TOP_N_WEATHER_BEACHES)
+                .filter { item ->
+                    snapshots[item.beach.id]?.matchesWeatherSeaFilter(weatherFilter) == true
+                }
+        }
         ExploreUiState(
             query = query,
             selectedFilter = filter,
-            beaches = filtered,
+            sortMode = sortMode,
+            weatherSeaFilter = weatherFilter,
+            isWeatherFiltering = isWeatherFiltering,
+            weatherSnapshots = snapshots,
+            isRecommending = isRecommending,
+            recommendations = recommendations,
+            beaches = finalBeaches,
             hasLocationPermission = hasPerm,
             isLoading = false,
         )
@@ -66,6 +122,81 @@ class ExploreViewModel(
         filterFlow.value = filter
     }
 
+    fun onSortChange(sortMode: BeachSortMode) {
+        sortFlow.value = sortMode
+    }
+
+    fun resetFilters() {
+        filterFlow.value = BeachFilter.ALL
+        weatherFilterFlow.value = WeatherSeaFilter.NONE
+        sortFlow.value = BeachSortMode.DISTANCE
+        weatherJob?.cancel()
+        isWeatherFilteringFlow.value = false
+    }
+
+    fun recommendBestBeachToday(onUnavailable: () -> Unit) {
+        if (isRecommendingFlow.value) return
+        viewModelScope.launch {
+            isRecommendingFlow.value = true
+            val candidates = baseBeachesFlow.first().take(15)
+            val evaluated = coroutineScope {
+                candidates.map { item ->
+                    async {
+                        val weather = repository.getWeather(
+                            latitude = item.beach.latitude,
+                            longitude = item.beach.longitude,
+                        ).getOrNull() ?: return@async null
+                        TodayRecommendation(
+                            item = item,
+                            weather = weather,
+                            score = weather.beachDayScore(item.distanceKm),
+                        )
+                    }
+                }.awaitAll().filterNotNull()
+            }
+            val top3 = evaluated
+                .sortedByDescending { it.score }
+                .take(3)
+            isRecommendingFlow.value = false
+            if (top3.isNotEmpty()) {
+                recommendationsFlow.value = top3
+            } else {
+                onUnavailable()
+            }
+        }
+    }
+
+    fun dismissRecommendation() {
+        recommendationsFlow.value = emptyList()
+    }
+
+    fun onWeatherSeaFilterChange(filter: WeatherSeaFilter) {
+        val next = if (weatherFilterFlow.value == filter) WeatherSeaFilter.NONE else filter
+        weatherFilterFlow.value = next
+        weatherJob?.cancel()
+        if (next == WeatherSeaFilter.NONE) {
+            isWeatherFilteringFlow.value = false
+            return
+        }
+        weatherJob = viewModelScope.launch {
+            isWeatherFilteringFlow.value = true
+            val top20 = baseBeachesFlow.first().take(TOP_N_WEATHER_BEACHES)
+            val fetched = coroutineScope {
+                top20.map { item ->
+                    async {
+                        val result = repository.getWeather(
+                            latitude = item.beach.latitude,
+                            longitude = item.beach.longitude,
+                        )
+                        result.getOrNull()?.let { item.beach.id to it }
+                    }
+                }.awaitAll().filterNotNull().toMap()
+            }
+            weatherSnapshotsFlow.value = weatherSnapshotsFlow.value + fetched
+            isWeatherFilteringFlow.value = false
+        }
+    }
+
     fun onLocationPermissionResult() {
         locationProvider.refreshLocation()
     }
@@ -83,5 +214,9 @@ class ExploreViewModel(
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
             ExploreViewModel(repository, locationProvider) as T
+    }
+
+    private companion object {
+        const val TOP_N_WEATHER_BEACHES = 20
     }
 }

@@ -70,6 +70,45 @@ object ExternalIntents {
         }
     }
 
+    fun openSupportEmail(
+        context: Context,
+        email: String,
+        appName: String,
+        versionName: String,
+    ) {
+        val subject = Uri.encode("$appName v$versionName")
+        val mailUri = Uri.parse("mailto:$email?subject=$subject")
+        val intent = Intent(Intent.ACTION_SENDTO, mailUri)
+        if (!tryStartActivity(context, intent)) {
+            Toast.makeText(context, context.getString(R.string.no_email_app), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun openReportBeachEmail(
+        context: Context,
+        email: String,
+        appName: String,
+        versionName: String,
+        beach: Beach,
+    ) {
+        val subject = Uri.encode(context.getString(R.string.report_email_subject, appName, versionName, beach.name))
+        val body = Uri.encode(
+            context.getString(
+                R.string.report_email_body,
+                beach.id,
+                beach.name,
+                beach.regionName,
+                beach.province,
+                String.format(Locale.US, "%.5f, %.5f", beach.latitude, beach.longitude),
+            ),
+        )
+        val mailUri = Uri.parse("mailto:$email?subject=$subject&body=$body")
+        val intent = Intent(Intent.ACTION_SENDTO, mailUri)
+        if (!tryStartActivity(context, intent)) {
+            Toast.makeText(context, context.getString(R.string.no_email_app), Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun openOsmWeb(context: Context, latitude: Double, longitude: Double) {
         val webUri = Uri.parse(
             String.format(Locale.US, "https://www.openstreetmap.org/?mlat=%.5f&mlon=%.5f#map=15/%.5f/%.5f", latitude, longitude, latitude, longitude),

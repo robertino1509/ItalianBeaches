@@ -49,4 +49,28 @@ data class BeachEntity(
     val thumbnailAsset: String,
     @ColumnInfo(name = "is_favorite", defaultValue = "0")
     val isFavorite: Boolean = false,
+    @ColumnInfo(name = "surface_it", defaultValue = "")
+    val surfaceIt: String = "",
+    @ColumnInfo(name = "surface_en", defaultValue = "")
+    val surfaceEn: String = "",
+    @ColumnInfo(name = "wiki_summary_it", defaultValue = "")
+    val wikiSummaryIt: String = "",
+    @ColumnInfo(name = "wiki_summary_en", defaultValue = "")
+    val wikiSummaryEn: String = "",
+    @ColumnInfo(name = "wiki_url_it", defaultValue = "")
+    val wikiUrlIt: String = "",
+    @ColumnInfo(name = "wiki_url_en", defaultValue = "")
+    val wikiUrlEn: String = "",
+    @ColumnInfo(name = "cover_image_url", defaultValue = "")
+    val coverImageUrl: String = "",
+    @ColumnInfo(name = "user_rating", defaultValue = "0")
+    val userRating: Int = 0,
+    @ColumnInfo(name = "user_notes", defaultValue = "")
+    val userNotes: String = "",
+    @ColumnInfo(name = "is_user_added", defaultValue = "0")
+    val isUserAdded: Boolean = false,
+    @ColumnInfo(name = "local_photo_path", defaultValue = "")
+    val localPhotoPath: String = "",
+    @ColumnInfo(name = "is_visited", defaultValue = "0")
+    val isVisited: Boolean = false,
 )

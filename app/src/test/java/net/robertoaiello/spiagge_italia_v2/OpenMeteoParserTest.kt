@@ -68,4 +68,24 @@ class OpenMeteoParserTest {
         assertNull(info.sunriseTime)
         assertEquals(WeatherCategory.RAIN, info.condition.category)
     }
+
+    @Test
+    fun `parses Open-Meteo Marine response`() {
+        val json = """
+            {
+              "current": {
+                "wave_height": 0.36,
+                "sea_surface_temperature": 12.5,
+                "wave_direction": 39,
+                "wave_period": 3.25
+              }
+            }
+        """.trimIndent()
+
+        val marine = OpenMeteoClient.parseMarineResponse(json)!!
+        assertEquals(0.36, marine.waveHeightMeters!!, 0.001)
+        assertEquals(12.5, marine.seaSurfaceTempCelsius!!, 0.001)
+        assertEquals("NE", marine.waveDirection)
+        assertEquals(3.25, marine.wavePeriodSeconds!!, 0.001)
+    }
 }

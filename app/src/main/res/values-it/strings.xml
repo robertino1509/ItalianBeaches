@@ -19,7 +19,7 @@
     <string name="filter_cove">Cala</string>
     <string name="filter_cliff">Scogliera</string>
     <string name="filter_free">Libera</string>
-    <string name="filter_managed">Gestita</string>
+    <string name="filter_managed">Attrezzata</string>
     <string name="filter_favorites_only">Solo preferiti</string>
 
     <!-- Counts & Units -->
@@ -41,6 +41,7 @@
 
     <!-- Detail Screen & Tabs -->
     <string name="tab_description">Descrizione</string>
+    <string name="tab_photos">Immagini</string>
     <string name="tab_details">Dettagli</string>
     <string name="tab_weather">Meteo</string>
     <string name="tab_map">Mappa</string>
@@ -74,7 +75,7 @@
 
     <!-- Weather -->
     <string name="weather_loading">Caricamento meteo in corso…</string>
-    <string name="weather_error">Impossibile caricare il meteo ora. Verifica la connessione internet.</string>
+    <string name="weather_error">Impossibile caricare il meteo al momento. Controlla la connessione internet.</string>
     <string name="weather_retry">Riprova</string>
     <string name="weather_refresh">Aggiorna</string>
     <string name="weather_feels_like">Percepiti %1$d°C</string>
@@ -108,7 +109,8 @@
     <string name="map_all_regions">Tutte le regioni</string>
 
     <!-- Nearby Services -->
-    <string name="nearby_subtitle">Cerca servizi nelle vicinanze tramite la tua app mappe intorno a %1$s</string>
+    <string name="nearby_subtitle">Scopri i servizi nei dintorni di %1$s nella tua app mappe</string>
+    <string name="service_parking">Parcheggi</string>
     <string name="service_hotels">Hotel</string>
     <string name="service_resorts">Residence</string>
     <string name="service_camping">Campeggi</string>
@@ -123,9 +125,157 @@
     <!-- Info Screen -->
     <string name="info_version">Versione %1$s</string>
     <string name="info_catalog_title">Catalogo Spiagge Offline</string>
-    <string name="info_catalog_body">Include 1.276 spiagge in 15 regioni costiere italiane, consultabili anche offline con descrizioni, coordinate e preferiti.</string>
+    <string name="info_catalog_body">Include 1.291 spiagge in 15 regioni costiere italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
     <string name="info_services_title">Dati Aperti e Servizi</string>
-    <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API</string>
-    <string name="info_website">Visita robertoaiello.net</string>
-    <string name="info_website_url">https://www.robertoaiello.net/</string>
+    <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API\n• Contenuti enciclopedici: Wikipedia (CC BY-SA 4.0)\n• Foto: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
+    <string name="info_developer_title">Sviluppatore e Licenza</string>
+    <string name="info_developer_body">Spiagge Italia è stata sviluppata da Roberto Aiello (robi.aiello@gmail.com).\nÈ un\'app gratuita e di libero utilizzo rilasciata sotto licenza open-source MIT.</string>
+    <string name="info_email_action">Contatta sviluppatore</string>
+    <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
+    <string name="info_github_action">Codice sorgente su GitHub</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches-Android</string>
+    <string name="info_support_title">Supporta il progetto</string>
+    <string name="info_support_body">Se l\'app ti è utile, puoi fare una donazione libera tramite PayPal o GoFundMe per supportare il progetto e lo sviluppatore.</string>
+    <string name="info_paypal_action">Dona con PayPal</string>
+    <string name="info_paypal_url">https://www.paypal.com/donate/?business=robi.aiello%40gmail.com&amp;currency_code=EUR&amp;item_name=Support+Spiagge+Italia+App</string>
+    <string name="info_gofundme_action">Sostieni su GoFundMe</string>
+    <string name="info_gofundme_url">https://gofund.me/bb5040948</string>
+
+    <!-- Practical Info & Sea Basins -->
+    <string name="section_practical_info">Informazioni utili</string>
+    <string name="section_onsite_services">Servizi in loco</string>
+    <string name="info_sea_label">Mare</string>
+    <string name="sea_adriatic">Mar Adriatico</string>
+    <string name="sea_tyrrhenian">Mar Tirreno</string>
+    <string name="sea_ionian">Mar Ionio</string>
+    <string name="sea_ligurian">Mar Ligure</string>
+    <string name="sea_sardinia">Mar di Sardegna</string>
+    <string name="sea_sicily">Mare di Sicilia</string>
+    <string name="tip_management_both">Spiaggia attrezzata e libera: disponibili sia stabilimenti balneari che tratti ad accesso gratuito.</string>
+    <string name="tip_management_free">Spiaggia libera: consigliato portare ombrellone, acqua e il necessario per la giornata.</string>
+    <string name="tip_management_serviced">Spiaggia attrezzata con stabilimenti balneari e servizi dedicati.</string>
+    <string name="tip_crowding_high">Molto frequentata in alta stagione: consigliato arrivare al mattino presto.</string>
+    <string name="tip_crowding_medium">Frequentazione moderata: buon equilibrio tra servizi e tranquillità.</string>
+    <string name="tip_crowding_low">Poco affollata: ideale per chi cerca tranquillità e contatto con la natura.</string>
+    <string name="detail_surface">Fondale / Superficie</string>
+    <string name="section_wikipedia">Approfondimento (Wikipedia)</string>
+    <string name="action_read_wikipedia">Leggi su Wikipedia</string>
+    <string name="photos_loading">Caricamento foto ad alta risoluzione…</string>
+    <string name="photos_empty">Nessuna foto online trovata per questa spiaggia. Viene mostrata l\'immagine offline.</string>
+    <string name="photos_offline_badge">Immagine offline</string>
+    <string name="photos_attribution">Foto ad alta risoluzione da Wikimedia Commons</string>
+    <string name="photos_close">Chiudi</string>
+    <string name="photos_refresh">Aggiorna foto</string>
+
+    <!-- Personal Diary -->
+    <string name="section_my_diary">Le mie note e valutazione</string>
+    <string name="notes_placeholder">Aggiungi note personali (parcheggio, vento, consigli…)</string>
+    <string name="action_save_notes">Salva note</string>
+    <string name="notes_saved">Note salvate</string>
+    <string name="rating_cd">Valuta %1$d su 5</string>
+
+    <!-- Marine Conditions -->
+    <string name="section_marine_conditions">Condizioni del mare</string>
+    <string name="marine_wave_height">Onde</string>
+    <string name="marine_water_temp">Acqua</string>
+    <string name="marine_sea_state">Stato del mare</string>
+    <string name="sea_state_calm">Calmo</string>
+    <string name="sea_state_smooth">Poco mosso</string>
+    <string name="sea_state_moderate">Mosso</string>
+    <string name="sea_state_rough">Molto mosso</string>
+    <string name="sea_state_very_rough">Agitato</string>
+
+    <!-- Backup & Restore -->
+    <string name="section_backup_title">Backup e Ripristino</string>
+    <string name="section_backup_body">Salva preferiti, voti, spiagge visitate, note personali e tutti i luoghi aggiunti da te. Scegli Backup Lite (solo dati) oppure Backup Completo (dati + tutte le tue foto). Il ripristino riconosce automaticamente il file.</string>
+    <string name="action_export_backup">Esporta backup</string>
+    <string name="action_import_backup">Ripristina backup</string>
+    <string name="action_export_backup_lite">Backup Lite</string>
+    <string name="action_export_backup_full">Backup Completo</string>
+    <string name="action_import_backup_auto">Ripristina backup</string>
+    <string name="backup_export_success">Backup esportato (%1$d spiagge)</string>
+    <string name="backup_export_full_success">Backup completo esportato (%1$d spiagge, %2$d foto)</string>
+    <string name="backup_import_success">Ripristinate %1$d spiagge dal backup</string>
+    <string name="backup_import_full_success">Ripristinate %1$d spiagge e %2$d foto</string>
+    <string name="backup_error">Errore durante il backup o ripristino</string>
+
+    <!-- Polish Pass Additions -->
+    <string name="filter_rated">Valutate ★</string>
+    <string name="sort_distance">Distanza</string>
+    <string name="sort_rating">Valutazione ★</string>
+    <string name="sort_name">A–Z</string>
+    <string name="view_list">Elenco</string>
+    <string name="view_map">Mappa</string>
+    <string name="info_support_badge">Gratis · Open Source</string>
+    <string name="info_developer_email">robi.aiello@gmail.com</string>
+    <string name="no_email_app">Nessuna app email trovata</string>
+    <string name="favorites_group_by_region">Per regione</string>
+
+    <!-- Custom Beaches, Report & Weather Filter -->
+    <string name="badge_user_added">Personale</string>
+    <string name="action_report_beach">Segnala spiaggia</string>
+    <string name="action_edit_beach">Modifica</string>
+    <string name="action_delete_beach">Elimina</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="delete_beach_confirm_title">Eliminare il luogo?</string>
+    <string name="delete_beach_confirm_body">Vuoi davvero eliminare \"%1$s\" dai tuoi luoghi locali?</string>
+    <string name="report_email_subject">[%1$s v%2$s] Segnalazione: %3$s</string>
+    <string name="report_email_body">ID Spiaggia: %1$d\nNome: %2$s\nRegione: %3$s\nProvincia: %4$s\nCoordinate: %5$s\n\nDescrivi la segnalazione o l\'aggiornamento:\n</string>
+    <string name="add_beach_title">Aggiungi spiaggia / luogo</string>
+    <string name="edit_beach_title">Modifica luogo</string>
+    <string name="add_beach_name_label">Nome *</string>
+    <string name="add_beach_province_label">Provincia / Località</string>
+    <string name="add_beach_services_label">Servizi (separati da virgola)</string>
+    <string name="add_beach_description_label">Descrizione / Note</string>
+    <string name="add_beach_location_title">Posizione</string>
+    <string name="add_beach_use_gps">Usa GPS</string>
+    <string name="add_beach_gps_unavailable">Posizione GPS non disponibile</string>
+    <string name="add_beach_map_tap_hint">Tocca un punto sulla mappa per posizionare il segnaposto oppure modifica le coordinate.</string>
+    <string name="add_beach_lat_label">Latitudine</string>
+    <string name="add_beach_lon_label">Longitudine</string>
+    <string name="add_beach_photo_title">Foto</string>
+    <string name="add_beach_photo_hint">Se non scatti una foto, l\'app cercherà automaticamente immagini su Wikimedia Commons se disponibili.</string>
+    <string name="add_beach_take_photo">Scatta foto</string>
+    <string name="add_beach_name_required">Inserisci un nome</string>
+    <string name="add_beach_saved">Luogo salvato localmente</string>
+    <string name="action_save_beach">Salva luogo</string>
+    <string name="type_place">Luogo</string>
+    <string name="management_both">Libera / Attrezzata</string>
+    <string name="section_custom_backup_title">Spiagge aggiunte da te</string>
+    <string name="section_custom_backup_body">Esporta o importa solo le spiagge e i luoghi che hai aggiunto localmente su questo dispositivo.</string>
+    <string name="custom_backup_export_success">Esportati %1$d luoghi personali</string>
+    <string name="custom_backup_import_success">Importati %1$d luoghi personali</string>
+    <string name="weather_filter_sunny">Soleggiato</string>
+    <string name="weather_filter_calm_sea">Mare calmo</string>
+    <string name="weather_filter_sunny_calm">Sole + Mare calmo</string>
+    <string name="weather_filter_top20_hint">Filtrato sulle 20 spiagge più vicine (Open-Meteo live)</string>
+    <string name="action_filters">Filtri</string>
+    <string name="action_filters_count">Filtri (%1$d)</string>
+    <string name="action_reset_filters">Reimposta</string>
+    <string name="action_done">Fatto</string>
+    <string name="filter_section_type">Tipologia e Gestione</string>
+    <string name="filter_section_weather">Meteo e Mare</string>
+    <string name="filter_section_sort">Ordina per</string>
+    <string name="weather_filter_any">Qualsiasi meteo</string>
+    <string name="filter_user_added">Personali</string>
+    <string name="favorites_tab_saved">Preferiti (%1$d)</string>
+    <string name="favorites_tab_user_added">Aggiunte da te (%1$d)</string>
+    <string name="empty_user_added_title">Nessun luogo aggiunto</string>
+    <string name="empty_user_added_body">Tocca il pulsante + in Esplora per aggiungere spiagge e luoghi costieri personali.</string>
+    <string name="action_pick_gallery">Galleria</string>
+    <string name="section_my_photos">Le mie foto</string>
+    <string name="my_photos_empty_hint">Scatta una foto o scegline una dalla galleria per conservare i tuoi ricordi offline.</string>
+    <string name="photo_added_toast">Foto aggiunta</string>
+    <string name="filter_visited">Visitate ✓</string>
+    <string name="badge_visited">Visitata ✓</string>
+    <string name="action_mark_visited">Visitata</string>
+    <string name="favorites_visited_counter">Visitate: %1$d / %2$d spiagge</string>
+    <string name="action_more_options">Altre opzioni</string>
+    <string name="action_autofill_from_map">Compila auto</string>
+    <string name="autofill_success">Dettagli compilati dalla mappa</string>
+    <string name="autofill_empty">Nessun dato trovato per questo punto</string>
+    <string name="action_recommend_today">Consigliami oggi</string>
+    <string name="recommend_today_title">Spiagge consigliate oggi</string>
+    <string name="recommend_today_subtitle">Le 3 spiagge vicine con il meteo migliore e le condizioni del mare più favorevoli oggi:</string>
+    <string name="recommend_today_unavailable">Impossibile verificare il meteo live al momento</string>
 </resources>

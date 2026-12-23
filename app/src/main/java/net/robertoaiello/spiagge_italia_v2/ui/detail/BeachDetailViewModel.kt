@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachPhoto
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 
@@ -21,9 +22,16 @@ sealed interface WeatherUiState {
     data object Error : WeatherUiState
 }
 
+sealed interface PhotosUiState {
+    data object Loading : PhotosUiState
+    data class Success(val photos: List<BeachPhoto>) : PhotosUiState
+    data object Error : PhotosUiState
+}
+
 data class BeachDetailUiState(
     val beachWithDistance: BeachWithDistance? = null,
     val weatherState: WeatherUiState = WeatherUiState.Loading,
+    val photosState: PhotosUiState = PhotosUiState.Loading,
     val isLoading: Boolean = true,
 )
 
@@ -33,14 +41,17 @@ class BeachDetailViewModel(
 ) : ViewModel() {
 
     private val weatherStateFlow = MutableStateFlow<WeatherUiState>(WeatherUiState.Loading)
+    private val photosStateFlow = MutableStateFlow<PhotosUiState>(PhotosUiState.Loading)
 
     val uiState: StateFlow<BeachDetailUiState> = combine(
         repository.observeBeachDetail(beachId),
         weatherStateFlow,
-    ) { detail, weather ->
+        photosStateFlow,
+    ) { detail, weather, photos ->
         BeachDetailUiState(
             beachWithDistance = detail,
             weatherState = weather,
+            photosState = photos,
             isLoading = detail == null,
         )
     }.stateIn(
@@ -51,6 +62,7 @@ class BeachDetailViewModel(
 
     init {
         loadWeather(forceRefresh = false)
+        loadPhotos(forceRefresh = false)
     }
 
     fun loadWeather(forceRefresh: Boolean) {
@@ -69,10 +81,75 @@ class BeachDetailViewModel(
         }
     }
 
+    fun loadPhotos(forceRefresh: Boolean) {
+        viewModelScope.launch {
+            photosStateFlow.value = PhotosUiState.Loading
+            val detail = repository.observeBeachDetail(beachId).filterNotNull().first()
+            val result = repository.getBeachPhotos(detail.beach, forceRefresh)
+            photosStateFlow.value = result.fold(
+                onSuccess = { PhotosUiState.Success(it) },
+                onFailure = { PhotosUiState.Error },
+            )
+        }
+    }
+
     fun toggleFavorite() {
         val current = uiState.value.beachWithDistance?.beach ?: return
         viewModelScope.launch {
             repository.toggleFavorite(current.id, current.isFavorite)
+        }
+    }
+
+    fun toggleVisited() {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.toggleVisited(current.id, current.isVisited)
+        }
+    }
+
+    fun setRating(rating: Int) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        val next = if (current.userRating == rating) 0 else rating
+        viewModelScope.launch {
+            repository.updateUserRating(current.id, next)
+        }
+    }
+
+    fun saveNotes(notes: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.updateUserNotes(current.id, notes)
+        }
+    }
+
+    fun deleteUserBeach(onDeleted: () -> Unit) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        if (!current.isUserAdded) return
+        viewModelScope.launch {
+            repository.deleteUserBeach(current.id)
+            onDeleted()
+        }
+    }
+
+    fun addLocalPhoto(path: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.addLocalPhoto(
+                beachId = current.id,
+                currentPaths = current.localPhotoPaths,
+                newPath = path,
+            )
+        }
+    }
+
+    fun removeLocalPhoto(path: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.removeLocalPhoto(
+                beachId = current.id,
+                currentPaths = current.localPhotoPaths,
+                pathToRemove = path,
+            )
         }
     }
 

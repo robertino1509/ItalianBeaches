@@ -1,7 +1,12 @@
 package net.robertoaiello.spiagge_italia_v2.ui.navigation
 
+import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Favorite
@@ -12,14 +17,20 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -32,6 +43,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import net.robertoaiello.spiagge_italia_v2.R
 import net.robertoaiello.spiagge_italia_v2.di.AppContainer
+import net.robertoaiello.spiagge_italia_v2.ui.custom.AddEditBeachScreen
+import net.robertoaiello.spiagge_italia_v2.ui.custom.AddEditBeachViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.detail.BeachDetailScreen
 import net.robertoaiello.spiagge_italia_v2.ui.detail.BeachDetailViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.explore.ExploreScreen
@@ -53,10 +66,13 @@ private object Routes {
     const val FAVORITES = "favorites"
     const val REGION_BEACHES = "region/{regionId}"
     const val BEACH_DETAIL = "beach/{beachId}"
+    const val ADD_EDIT_BEACH = "add_beach?beachId={beachId}"
     const val INFO = "info"
 
     fun regionBeaches(regionId: Int): String = "region/$regionId"
     fun beachDetail(beachId: Int): String = "beach/$beachId"
+    fun addBeach(): String = "add_beach?beachId=-1"
+    fun editBeach(beachId: Int): String = "add_beach?beachId=$beachId"
 }
 
 private data class TopLevelDestination(
@@ -81,11 +97,14 @@ fun SpiaggeNavHost(container: AppContainer) {
     val showBottomBar = topLevelDestinations.any { dest ->
         currentDestination?.hierarchy?.any { it.route == dest.route } == true
     }
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Scaffold(
         bottomBar = {
-            if (showBottomBar) {
-                NavigationBar {
+            if (showBottomBar && !isLandscape) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                ) {
                     topLevelDestinations.forEach { dest ->
                         val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
                         NavigationBarItem(
@@ -106,17 +125,69 @@ fun SpiaggeNavHost(container: AppContainer) {
                                 )
                             },
                             label = { Text(stringResource(dest.labelRes)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
                         )
                     }
                 }
             }
         },
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = Routes.EXPLORE,
-            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()),
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = innerPadding.calculateBottomPadding()),
         ) {
+            if (showBottomBar && isLandscape) {
+                NavigationRail(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .statusBarsPadding(),
+                ) {
+                    topLevelDestinations.forEach { dest ->
+                        val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
+                        NavigationRailItem(
+                            selected = selected,
+                            onClick = {
+                                navController.navigate(dest.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
+                                    contentDescription = stringResource(dest.labelRes),
+                                )
+                            },
+                            label = { Text(stringResource(dest.labelRes)) },
+                            colors = NavigationRailItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                        )
+                    }
+                }
+            }
+            NavHost(
+                navController = navController,
+                startDestination = Routes.EXPLORE,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            ) {
             composable(Routes.EXPLORE) {
                 val vm: ExploreViewModel = viewModel(
                     factory = ExploreViewModel.Factory(container.repository, container.locationProvider),
@@ -125,6 +196,7 @@ fun SpiaggeNavHost(container: AppContainer) {
                     viewModel = vm,
                     onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
                     onInfoClick = { navController.navigate(Routes.INFO) },
+                    onAddBeachClick = { navController.navigate(Routes.addBeach()) },
                 )
             }
 
@@ -187,12 +259,46 @@ fun SpiaggeNavHost(container: AppContainer) {
                 BeachDetailScreen(
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
+                    onEditBeach = { id -> navController.navigate(Routes.editBeach(id)) },
+                )
+            }
+
+            composable(
+                route = Routes.ADD_EDIT_BEACH,
+                arguments = listOf(
+                    navArgument("beachId") {
+                        type = NavType.IntType
+                        defaultValue = -1
+                    },
+                ),
+            ) { entry ->
+                val beachId = entry.arguments?.getInt("beachId")?.takeIf { it > 0 }
+                val vm: AddEditBeachViewModel = viewModel(
+                    factory = AddEditBeachViewModel.Factory(
+                        beachId = beachId,
+                        repository = container.repository,
+                        locationProvider = container.locationProvider,
+                    ),
+                )
+                AddEditBeachScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { savedId ->
+                        navController.popBackStack()
+                        if (beachId == null) {
+                            navController.navigate(Routes.beachDetail(savedId))
+                        }
+                    },
                 )
             }
 
             composable(Routes.INFO) {
-                InfoScreen(onBack = { navController.popBackStack() })
+                InfoScreen(
+                    repository = container.repository,
+                    onBack = { navController.popBackStack() },
+                )
             }
+        }
         }
     }
 }

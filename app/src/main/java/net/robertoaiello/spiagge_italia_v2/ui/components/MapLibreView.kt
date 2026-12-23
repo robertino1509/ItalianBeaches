@@ -35,17 +35,30 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression.eq
 import org.maplibre.android.style.expressions.Expression.get
+import org.maplibre.android.style.expressions.Expression.has
 import org.maplibre.android.style.expressions.Expression.literal
+import org.maplibre.android.style.expressions.Expression.not
+import org.maplibre.android.style.expressions.Expression.step
+import org.maplibre.android.style.expressions.Expression.stop
 import org.maplibre.android.style.expressions.Expression.switchCase
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory.circleColor
 import org.maplibre.android.style.layers.PropertyFactory.circleRadius
 import org.maplibre.android.style.layers.PropertyFactory.circleStrokeColor
 import org.maplibre.android.style.layers.PropertyFactory.circleStrokeWidth
+import org.maplibre.android.style.layers.PropertyFactory.textAllowOverlap
+import org.maplibre.android.style.layers.PropertyFactory.textColor
+import org.maplibre.android.style.layers.PropertyFactory.textField
+import org.maplibre.android.style.layers.PropertyFactory.textIgnorePlacement
+import org.maplibre.android.style.layers.PropertyFactory.textSize
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.android.style.sources.GeoJsonSource
 
 private const val BEACHES_SOURCE_ID = "beaches-source"
 private const val BEACHES_LAYER_ID = "beaches-circle-layer"
+private const val CLUSTERS_CIRCLE_LAYER_ID = "clusters-circle-layer"
+private const val CLUSTERS_COUNT_LAYER_ID = "clusters-count-layer"
 private const val SELECTED_SOURCE_ID = "selected-beach-source"
 private const val SELECTED_LAYER_ID = "selected-beach-layer"
 
@@ -61,10 +74,11 @@ fun MapLibreBeachMap(
     beaches: List<Beach>,
     initialCenter: LatLng,
     initialZoom: Double,
+    modifier: Modifier = Modifier,
     selectedBeachId: Int? = null,
     cameraTarget: MapCameraTarget? = null,
+    enableClustering: Boolean = false,
     onBeachClick: ((Int) -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -141,21 +155,71 @@ fun MapLibreBeachMap(
 
                         map.setStyle(Style.Builder().fromUri("asset://osm_raster_style.json")) { style ->
                             val initialAllJson = buildBeachesGeoJson(beaches)
-                            style.addSource(GeoJsonSource(BEACHES_SOURCE_ID, initialAllJson))
+                            val sourceOptions = if (enableClustering) {
+                                GeoJsonOptions()
+                                    .withCluster(true)
+                                    .withClusterMaxZoom(12)
+                                    .withClusterRadius(48)
+                            } else {
+                                GeoJsonOptions()
+                            }
+                            style.addSource(GeoJsonSource(BEACHES_SOURCE_ID, initialAllJson, sourceOptions))
 
-                            val circleLayer = CircleLayer(BEACHES_LAYER_ID, BEACHES_SOURCE_ID).withProperties(
-                                circleRadius(7f),
-                                circleColor(
-                                    switchCase(
-                                        eq(get("isFavorite"), literal(true)),
-                                        literal("#E53935"),
-                                        literal("#00668B"),
+                            val circleLayer = CircleLayer(BEACHES_LAYER_ID, BEACHES_SOURCE_ID).apply {
+                                if (enableClustering) {
+                                    withFilter(not(has("point_count")))
+                                }
+                                withProperties(
+                                    circleRadius(7f),
+                                    circleColor(
+                                        switchCase(
+                                            eq(get("isFavorite"), literal(true)),
+                                            literal("#E53935"),
+                                            literal("#00668B"),
+                                        ),
                                     ),
-                                ),
-                                circleStrokeWidth(2f),
-                                circleStrokeColor("#FFFFFF"),
-                            )
+                                    circleStrokeWidth(2f),
+                                    circleStrokeColor("#FFFFFF"),
+                                )
+                            }
                             style.addLayer(circleLayer)
+
+                            if (enableClustering) {
+                                val clusterCircleLayer = CircleLayer(CLUSTERS_CIRCLE_LAYER_ID, BEACHES_SOURCE_ID)
+                                    .withFilter(has("point_count"))
+                                    .withProperties(
+                                        circleColor(
+                                            step(
+                                                get("point_count"),
+                                                literal("#00838F"),
+                                                stop(20, literal("#00668B")),
+                                                stop(100, literal("#004E7C")),
+                                            ),
+                                        ),
+                                        circleRadius(
+                                            step(
+                                                get("point_count"),
+                                                literal(18f),
+                                                stop(20, literal(22f)),
+                                                stop(100, literal(26f)),
+                                            ),
+                                        ),
+                                        circleStrokeWidth(2.5f),
+                                        circleStrokeColor("#FFFFFF"),
+                                    )
+                                style.addLayer(clusterCircleLayer)
+
+                                val clusterCountLayer = SymbolLayer(CLUSTERS_COUNT_LAYER_ID, BEACHES_SOURCE_ID)
+                                    .withFilter(has("point_count"))
+                                    .withProperties(
+                                        textField(get("point_count_abbreviated")),
+                                        textSize(12f),
+                                        textColor("#FFFFFF"),
+                                        textIgnorePlacement(true),
+                                        textAllowOverlap(true),
+                                    )
+                                style.addLayer(clusterCountLayer)
+                            }
 
                             val selectedList = currentSelectedId?.let { id ->
                                 beaches.filter { it.id == id }
@@ -177,6 +241,17 @@ fun MapLibreBeachMap(
                                     screenPoint.x + 32f,
                                     screenPoint.y + 32f,
                                 )
+                                if (enableClustering) {
+                                    val clusterFeatures = map.queryRenderedFeatures(hitBox, CLUSTERS_CIRCLE_LAYER_ID)
+                                    if (clusterFeatures.isNotEmpty()) {
+                                        val targetZoom = (map.cameraPosition.zoom + 2.2).coerceAtMost(15.0)
+                                        map.animateCamera(
+                                            CameraUpdateFactory.newLatLngZoom(point, targetZoom),
+                                            450,
+                                        )
+                                        return@addOnMapClickListener true
+                                    }
+                                }
                                 val features = map.queryRenderedFeatures(hitBox, BEACHES_LAYER_ID)
                                 val first = features.firstOrNull()
                                 if (first != null && first.hasProperty("id")) {
@@ -239,5 +314,129 @@ private fun buildBeachesGeoJson(beaches: List<Beach>): String {
     return JSONObject().apply {
         put("type", "FeatureCollection")
         put("features", features)
+    }.toString()
+}
+
+@Composable
+fun MapLibreLocationPicker(
+    selectedLatLng: LatLng,
+    onLocationSelected: (LatLng) -> Unit,
+    modifier: Modifier = Modifier,
+    initialZoom: Double = 6.0,
+    cameraTarget: MapCameraTarget? = null,
+) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val currentOnLocationSelected by rememberUpdatedState(onLocationSelected)
+
+    val mapView = remember {
+        MapView(context).apply {
+            onCreate(null)
+        }
+    }
+
+    var mapLibreMap by remember { mutableStateOf<MapLibreMap?>(null) }
+    var styleReady by remember { mutableStateOf(false) }
+
+    DisposableEffect(lifecycleOwner, mapView) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> mapView.onStart()
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                Lifecycle.Event.ON_DESTROY -> mapView.onDestroy()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            mapView.onDestroy()
+        }
+    }
+
+    DisposableEffect(styleReady, selectedLatLng) {
+        val style = mapLibreMap?.style
+        if (styleReady && style != null && style.isFullyLoaded) {
+            style.getSourceAs<GeoJsonSource>("picker-pin-source")?.setGeoJson(
+                buildSinglePinGeoJson(selectedLatLng),
+            )
+        }
+        onDispose { }
+    }
+
+    DisposableEffect(styleReady, cameraTarget) {
+        val map = mapLibreMap
+        if (styleReady && map != null && cameraTarget != null) {
+            val pos = CameraPosition.Builder()
+                .target(LatLng(cameraTarget.latitude, cameraTarget.longitude))
+                .zoom(cameraTarget.zoom)
+                .build()
+            map.animateCamera(CameraUpdateFactory.newCameraPosition(pos), 500)
+        }
+        onDispose { }
+    }
+
+    Box(modifier = modifier) {
+        AndroidView(
+            factory = {
+                mapView.apply {
+                    getMapAsync { map ->
+                        mapLibreMap = map
+                        map.uiSettings.isAttributionEnabled = false
+                        map.uiSettings.isLogoEnabled = false
+                        map.cameraPosition = CameraPosition.Builder()
+                            .target(selectedLatLng)
+                            .zoom(initialZoom)
+                            .build()
+
+                        map.setStyle(Style.Builder().fromUri("asset://osm_raster_style.json")) { style ->
+                            style.addSource(
+                                GeoJsonSource(
+                                    "picker-pin-source",
+                                    buildSinglePinGeoJson(selectedLatLng),
+                                ),
+                            )
+                            style.addLayer(
+                                CircleLayer("picker-pin-layer", "picker-pin-source").withProperties(
+                                    circleRadius(10f),
+                                    circleColor("#FF8F00"),
+                                    circleStrokeWidth(3f),
+                                    circleStrokeColor("#FFFFFF"),
+                                ),
+                            )
+
+                            map.addOnMapClickListener { point ->
+                                currentOnLocationSelected(point)
+                                true
+                            }
+                            styleReady = true
+                        }
+                    }
+                }
+            },
+            modifier = Modifier.matchParentSize(),
+        )
+    }
+}
+
+private fun buildSinglePinGeoJson(latLng: LatLng): String {
+    val coords = JSONArray().apply {
+        put(latLng.longitude)
+        put(latLng.latitude)
+    }
+    val geometry = JSONObject().apply {
+        put("type", "Point")
+        put("coordinates", coords)
+    }
+    val feature = JSONObject().apply {
+        put("type", "Feature")
+        put("geometry", geometry)
+        put("properties", JSONObject())
+    }
+    return JSONObject().apply {
+        put("type", "FeatureCollection")
+        put("features", JSONArray().apply { put(feature) })
     }.toString()
 }

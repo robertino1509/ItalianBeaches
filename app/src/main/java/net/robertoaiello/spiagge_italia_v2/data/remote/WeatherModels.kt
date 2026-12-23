@@ -44,3 +44,21 @@ data class DailyWeatherDto(
     @SerialName("sunset")
     val sunset: List<String>? = null,
 )
+
+@Serializable
+data class OpenMeteoMarineResponse(
+    @SerialName("current")
+    val current: CurrentMarineDto? = null,
+)
+
+@Serializable
+data class CurrentMarineDto(
+    @SerialName("wave_height")
+    val waveHeight: Double? = null,
+    @SerialName("sea_surface_temperature")
+    val seaSurfaceTemperature: Double? = null,
+    @SerialName("wave_direction")
+    val waveDirection: Int? = null,
+    @SerialName("wave_period")
+    val wavePeriod: Double? = null,
+)

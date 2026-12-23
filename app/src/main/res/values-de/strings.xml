@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiagge Italia</string>
+    <string name="app_subtitle">Offline-Reiseführer für Italiens Strände</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Entdecken</string>
+    <string name="nav_regions">Regionen</string>
+    <string name="nav_map">Karte</string>
+    <string name="nav_favorites">Favoriten</string>
+    <string name="nav_info">Info</string>
+    <string name="cd_back">Zurück</string>
+    <string name="cd_clear_search">Suche löschen</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">Strände, Provinzen, Regionen suchen…</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_beach">Strand</string>
+    <string name="filter_cove">Bucht</string>
+    <string name="filter_cliff">Klippen &amp; Felsen</string>
+    <string name="filter_free">Frei</string>
+    <string name="filter_managed">Ausgestattet</string>
+    <string name="filter_favorites_only">Nur Favoriten</string>
+
+    <!-- Counts & Units -->
+    <string name="beaches_count">%1$d Strände</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="visibility_km">%1$.1f km</string>
+
+    <!-- Location Permission Banner -->
+    <string name="location_banner_title">Strände nach Entfernung sortieren</string>
+    <string name="location_banner_body">Erlaube den Standortzugriff, um die nächstgelegenen Strände zuerst zu sehen.</string>
+    <string name="location_banner_action">Aktivieren</string>
+    <string name="location_refresh">Standort aktualisieren</string>
+
+    <!-- Empty States -->
+    <string name="empty_search_title">Keine Strände gefunden</string>
+    <string name="empty_search_body">Versuche einen anderen Namen oder eine Provinz, oder setze die aktiven Filter zurück.</string>
+    <string name="empty_favorites_title">Noch keine Favoriten</string>
+    <string name="empty_favorites_body">Tippe auf das Herzsymbol eines Strandes, um ihn für den Offline-Zugriff zu speichern.</string>
+
+    <!-- Detail Screen & Tabs -->
+    <string name="tab_description">Beschreibung</string>
+    <string name="tab_photos">Fotos</string>
+    <string name="tab_details">Details</string>
+    <string name="tab_weather">Wetter</string>
+    <string name="tab_map">Karte</string>
+    <string name="tab_nearby">In der Nähe</string>
+
+    <string name="action_navigate">Navigieren</string>
+    <string name="action_open_in_maps">In Karten öffnen</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_add_favorite">Zu Favoriten hinzufügen</string>
+    <string name="action_remove_favorite">Aus Favoriten entfernen</string>
+    <string name="action_copy_coordinates">Koordinaten kopieren</string>
+    <string name="copied_to_clipboard">Koordinaten kopiert</string>
+    <string name="share_beach_text">%1$s (%2$s, %3$s) — %4$.5f, %5$.5f</string>
+    <string name="no_maps_app">Keine Karten-App verfügbar</string>
+    <string name="no_browser_app">Kein Browser verfügbar</string>
+
+    <!-- Detail Fields -->
+    <string name="detail_region">Region</string>
+    <string name="detail_province">Provinz</string>
+    <string name="detail_distance">Entfernung</string>
+    <string name="detail_distance_unavailable">Standort nicht verfügbar</string>
+    <string name="detail_type">Typ</string>
+    <string name="detail_management">Zugang</string>
+    <string name="detail_crowding">Besucheraufkommen</string>
+    <string name="detail_services">Ausstattung</string>
+    <string name="detail_coordinates">Koordinaten</string>
+    <string name="detail_not_available">Nicht angegeben</string>
+    <string name="crowding_high">Hoch</string>
+    <string name="crowding_medium">Mittel</string>
+    <string name="crowding_low">Niedrig</string>
+
+    <!-- Weather -->
+    <string name="weather_loading">Live-Wetter wird geladen…</string>
+    <string name="weather_error">Wetter konnte derzeit nicht geladen werden. Bitte Internetverbindung prüfen.</string>
+    <string name="weather_retry">Erneut versuchen</string>
+    <string name="weather_refresh">Aktualisieren</string>
+    <string name="weather_feels_like">Gefühlt %1$d°C</string>
+    <string name="weather_min_max">Min %1$d° / Max %2$d°</string>
+    <string name="weather_humidity">Luftfeuchtigkeit</string>
+    <string name="weather_pressure">Luftdruck</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_visibility">Sichtweite</string>
+    <string name="weather_sunrise">Sonnenaufgang</string>
+    <string name="weather_sunset">Sonnenuntergang</string>
+    <string name="weather_attribution">Wetterdaten von Open-Meteo.com</string>
+
+    <!-- WMO Weather Codes -->
+    <string name="wmo_clear">Klarer Himmel</string>
+    <string name="wmo_mainly_clear">Überwiegend klar</string>
+    <string name="wmo_partly_cloudy">Teilweise bewölkt</string>
+    <string name="wmo_overcast">Bedeckt</string>
+    <string name="wmo_fog">Nebel</string>
+    <string name="wmo_drizzle">Nieselregen</string>
+    <string name="wmo_rain">Regen</string>
+    <string name="wmo_freezing_rain">Gefrierender Regen</string>
+    <string name="wmo_snow">Schnee</string>
+    <string name="wmo_showers">Regenschauer</string>
+    <string name="wmo_thunderstorm">Gewitter</string>
+    <string name="wmo_unknown">Wechselhaft</string>
+
+    <!-- Map -->
+    <string name="map_attribution">© OpenStreetMap-Mitwirkende</string>
+    <string name="map_my_location">Mein Standort</string>
+    <string name="map_view_details">Details</string>
+    <string name="map_all_regions">Alle Regionen</string>
+
+    <!-- Nearby Services -->
+    <string name="nearby_subtitle">Orte in der Nähe von %1$s in deiner Karten-App finden</string>
+    <string name="service_parking">Parkplätze</string>
+    <string name="service_hotels">Hotels</string>
+    <string name="service_resorts">Ferienanlagen &amp; Apartments</string>
+    <string name="service_camping">Campingplätze</string>
+    <string name="service_spa">Wellness &amp; Spa</string>
+    <string name="service_bars">Bars &amp; Cafés</string>
+    <string name="service_restaurants">Restaurants</string>
+    <string name="service_pubs">Pubs</string>
+    <string name="service_nightlife">Nachtclubs</string>
+    <string name="service_shops">Geschäfte</string>
+    <string name="service_transport">Öffentlicher Nahverkehr</string>
+
+    <!-- Info Screen -->
+    <string name="info_version">Version %1$s</string>
+    <string name="info_catalog_title">Offline-Strandkatalog</string>
+    <string name="info_catalog_body">Enthält 1.291 Strände in 15 italienischen Küstenregionen, offline verfügbar mit Beschreibungen, GPS-Koordinaten und Favoriten.</string>
+    <string name="info_services_title">Open Data &amp; Dienste</string>
+    <string name="info_services_body">• Karten: MapLibre Native &amp; OpenStreetMap-Mitwirkende\n• Wetter: Open-Meteo Forecast API\n• Enzyklopädische Hinweise: Wikipedia (CC BY-SA 4.0)\n• Fotos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
+    <string name="info_developer_title">Entwickler &amp; Lizenz</string>
+    <string name="info_developer_body">Spiagge Italia wurde von Roberto Aiello (robi.aiello@gmail.com) entwickelt.\nEs ist eine kostenlose Open-Source-App unter der MIT-Lizenz.</string>
+    <string name="info_email_action">Entwickler kontaktieren</string>
+    <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
+    <string name="info_github_action">Auf GitHub ansehen</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches-Android</string>
+    <string name="info_support_title">Projekt unterstützen</string>
+    <string name="info_support_body">Wenn dir diese App gefällt, kannst du das Projekt und den Entwickler freiwillig über PayPal oder GoFundMe unterstützen.</string>
+    <string name="info_paypal_action">Mit PayPal spenden</string>
+    <string name="info_paypal_url">https://www.paypal.com/donate/?business=robi.aiello%40gmail.com&amp;currency_code=EUR&amp;item_name=Support+Spiagge+Italia+App</string>
+    <string name="info_gofundme_action">Auf GoFundMe unterstützen</string>
+    <string name="info_gofundme_url">https://gofund.me/bb5040948</string>
+
+    <!-- Practical Info & Sea Basins -->
+    <string name="section_practical_info">Praktische Infos</string>
+    <string name="section_onsite_services">Einrichtungen vor Ort</string>
+    <string name="info_sea_label">Meer</string>
+    <string name="sea_adriatic">Adriatisches Meer</string>
+    <string name="sea_tyrrhenian">Tyrrhenisches Meer</string>
+    <string name="sea_ionian">Ionisches Meer</string>
+    <string name="sea_ligurian">Ligurisches Meer</string>
+    <string name="sea_sardinia">Sardinisches Meer</string>
+    <string name="sea_sicily">Sizilianisches Meer</string>
+    <string name="tip_management_both">Sowohl ausgestattete als auch freie Bereiche: Strandbäder neben frei zugänglichen Abschnitten.</string>
+    <string name="tip_management_free">Frei zugänglicher Strand: Bringe deinen eigenen Sonnenschirm, Wasser und Verpflegung mit.</string>
+    <string name="tip_management_serviced">Ausgestatteter Strand mit organisierten Strandbädern und Einrichtungen.</string>
+    <string name="tip_crowding_high">In der Hochsaison sehr beliebt: Frühes Erscheinen am Morgen empfohlen.</string>
+    <string name="tip_crowding_medium">Mäßiges Besucheraufkommen: Gute Balance zwischen Service und Erholung.</string>
+    <string name="tip_crowding_low">Meist ruhig: Ideal für Entspannung und unberührte Natur.</string>
+    <string name="detail_surface">Untergrund</string>
+    <string name="section_wikipedia">Mehr erfahren (Wikipedia)</string>
+    <string name="action_read_wikipedia">Auf Wikipedia lesen</string>
+    <string name="photos_loading">Hochauflösende Fotos werden geladen…</string>
+    <string name="photos_empty">Keine Online-Fotos für diesen Strand gefunden. Offline-Bild wird angezeigt.</string>
+    <string name="photos_offline_badge">Offline-Bild</string>
+    <string name="photos_attribution">Hochauflösende Fotos über Wikimedia Commons</string>
+    <string name="photos_close">Schließen</string>
+    <string name="photos_refresh">Fotos aktualisieren</string>
+
+    <!-- Personal Diary -->
+    <string name="section_my_diary">Meine Bewertung &amp; Notizen</string>
+    <string name="notes_placeholder">Persönliche Notizen (Parkplatz, Wind, Tipps…)</string>
+    <string name="action_save_notes">Notizen speichern</string>
+    <string name="notes_saved">Notizen gespeichert</string>
+    <string name="rating_cd">%1$d von 5 bewerten</string>
+
+    <!-- Marine Conditions -->
+    <string name="section_marine_conditions">Meeresbedingungen</string>
+    <string name="marine_wave_height">Wellen</string>
+    <string name="marine_water_temp">Wassertemp.</string>
+    <string name="marine_sea_state">Seegang</string>
+    <string name="sea_state_calm">Ruhig</string>
+    <string name="sea_state_smooth">Schwach bewegt</string>
+    <string name="sea_state_moderate">Mäßig bewegt</string>
+    <string name="sea_state_rough">Bewegt</string>
+    <string name="sea_state_very_rough">Stark bewegt</string>
+
+    <!-- Backup & Restore -->
+    <string name="section_backup_title">Sicherung &amp; Wiederherstellung</string>
+    <string name="section_backup_body">Sichert Favoriten, Bewertungen, besuchte Strände, Notizen und eigene Orte. Wähle Lite (nur Daten) oder Vollständig (Daten + alle persönlichen Fotos). Die Wiederherstellung erkennt das Format automatisch.</string>
+    <string name="action_export_backup">Sicherung exportieren</string>
+    <string name="action_import_backup">Sicherung laden</string>
+    <string name="action_export_backup_lite">Lite-Sicherung</string>
+    <string name="action_export_backup_full">Vollständig</string>
+    <string name="action_import_backup_auto">Wiederherstellen</string>
+    <string name="backup_export_success">Sicherung exportiert (%1$d Strände)</string>
+    <string name="backup_export_full_success">Vollständige Sicherung exportiert (%1$d Strände, %2$d Fotos)</string>
+    <string name="backup_import_success">%1$d Strände aus Sicherung wiederhergestellt</string>
+    <string name="backup_import_full_success">%1$d Strände und %2$d Fotos wiederhergestellt</string>
+    <string name="backup_error">Sicherung oder Wiederherstellung fehlgeschlagen</string>
+
+    <!-- Polish Pass Additions -->
+    <string name="filter_rated">Bewertet ★</string>
+    <string name="sort_distance">Entfernung</string>
+    <string name="sort_rating">Bewertung ★</string>
+    <string name="sort_name">A–Z</string>
+    <string name="view_list">Liste</string>
+    <string name="view_map">Karte</string>
+    <string name="info_support_badge">Gratis · Open Source</string>
+    <string name="info_developer_email">robi.aiello@gmail.com</string>
+    <string name="no_email_app">Keine E-Mail-App gefunden</string>
+    <string name="favorites_group_by_region">Nach Region</string>
+
+    <!-- Custom Beaches, Report & Weather Filter -->
+    <string name="badge_user_added">Persönlich</string>
+    <string name="action_report_beach">Strand melden</string>
+    <string name="action_edit_beach">Bearbeiten</string>
+    <string name="action_delete_beach">Löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="delete_beach_confirm_title">Ort löschen?</string>
+    <string name="delete_beach_confirm_body">Möchtest du \"%1$s\" wirklich aus deinen lokalen Orten löschen?</string>
+    <string name="report_email_subject">[%1$s v%2$s] Meldung: %3$s</string>
+    <string name="report_email_body">Strand-ID: %1$d\nName: %2$s\nRegion: %3$s\nProvinz: %4$s\nKoordinaten: %5$s\n\nBeschreibe das Problem oder die Aktualisierung:\n</string>
+    <string name="add_beach_title">Strand / Ort hinzufügen</string>
+    <string name="edit_beach_title">Ort bearbeiten</string>
+    <string name="add_beach_name_label">Name *</string>
+    <string name="add_beach_province_label">Provinz / Ortschaft</string>
+    <string name="add_beach_services_label">Ausstattung (kommagetrennt)</string>
+    <string name="add_beach_description_label">Beschreibung / Notizen</string>
+    <string name="add_beach_location_title">Standort</string>
+    <string name="add_beach_use_gps">GPS nutzen</string>
+    <string name="add_beach_gps_unavailable">GPS-Standort nicht verfügbar</string>
+    <string name="add_beach_map_tap_hint">Tippe auf die Karte, um die Markierung zu setzen, oder bearbeite die Koordinaten.</string>
+    <string name="add_beach_lat_label">Breitengrad</string>
+    <string name="add_beach_lon_label">Längengrad</string>
+    <string name="add_beach_photo_title">Foto</string>
+    <string name="add_beach_photo_hint">Wenn du kein Foto aufnimmst, sucht die App automatisch auf Wikimedia Commons, sofern verfügbar.</string>
+    <string name="add_beach_take_photo">Foto aufnehmen</string>
+    <string name="add_beach_name_required">Bitte gib einen Namen ein</string>
+    <string name="add_beach_saved">Ort lokal gespeichert</string>
+    <string name="action_save_beach">Ort speichern</string>
+    <string name="type_place">Ort</string>
+    <string name="management_both">Frei / Ausgestattet</string>
+    <string name="section_custom_backup_title">Eigene hinzugefügte Orte</string>
+    <string name="section_custom_backup_body">Exportiere oder importiere nur die Strände und Orte, die du lokal auf diesem Gerät hinzugefügt hast.</string>
+    <string name="custom_backup_export_success">%1$d eigene Orte exportiert</string>
+    <string name="custom_backup_import_success">%1$d eigene Orte importiert</string>
+    <string name="weather_filter_sunny">Sonnig</string>
+    <string name="weather_filter_calm_sea">Ruhiges Meer</string>
+    <string name="weather_filter_sunny_calm">Sonne &amp; ruhiges Meer</string>
+    <string name="weather_filter_top20_hint">Gefiltert auf die 20 nächsten Strände (Open-Meteo live)</string>
+    <string name="action_filters">Filter</string>
+    <string name="action_filters_count">Filter (%1$d)</string>
+    <string name="action_reset_filters">Zurücksetzen</string>
+    <string name="action_done">Fertig</string>
+    <string name="filter_section_type">Typ &amp; Zugang</string>
+    <string name="filter_section_weather">Wetter &amp; Meer</string>
+    <string name="filter_section_sort">Sortieren nach</string>
+    <string name="weather_filter_any">Jedes Wetter</string>
+    <string name="filter_user_added">Persönlich</string>
+    <string name="favorites_tab_saved">Gespeichert (%1$d)</string>
+    <string name="favorites_tab_user_added">Von dir (%1$d)</string>
+    <string name="empty_user_added_title">Noch keine eigenen Orte</string>
+    <string name="empty_user_added_body">Tippe auf das + Symbol unter Entdecken, um eigene Strände und Küstenorte hinzuzufügen.</string>
+    <string name="action_pick_gallery">Galerie</string>
+    <string name="section_my_photos">Meine Fotos</string>
+    <string name="my_photos_empty_hint">Nimm ein Foto auf oder wähle eines aus der Galerie, um deine Erinnerungen offline zu speichern.</string>
+    <string name="photo_added_toast">Foto hinzugefügt</string>
+    <string name="filter_visited">Besucht ✓</string>
+    <string name="badge_visited">Besucht ✓</string>
+    <string name="action_mark_visited">Besucht</string>
+    <string name="favorites_visited_counter">Besucht: %1$d / %2$d Strände</string>
+    <string name="action_more_options">Weitere Optionen</string>
+    <string name="action_autofill_from_map">Auto-Ausfüllen</string>
+    <string name="autofill_success">Details von der Karte ausgefüllt</string>
+    <string name="autofill_empty">Keine Details für diesen Punkt gefunden</string>
+    <string name="action_recommend_today">Empfehlung heute</string>
+    <string name="recommend_today_title">Empfohlene Strände heute</string>
+    <string name="recommend_today_subtitle">Die 3 nächsten Strände mit bestem Live-Wetter und ruhigen Meeresbedingungen heute:</string>
+    <string name="recommend_today_unavailable">Live-Wetter konnte derzeit nicht geprüft werden</string>
+</resources>
