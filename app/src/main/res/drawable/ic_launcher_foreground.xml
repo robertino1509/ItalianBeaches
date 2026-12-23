@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm sun -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M54,28a12,12 0 1,0 0,24a12,12 0 1,0 0,-24z" />
+    <!-- Coastal sand dune -->
+    <path
+        android:fillColor="#F4E3B2"
+        android:pathData="M24,62c10,-8 22,-8 36,0c10,6 18,6 24,2v12H24z" />
+    <!-- Ocean wave 1 -->
+    <path
+        android:fillColor="#4FD8EB"
+        android:pathData="M22,68c8,-4 16,-4 24,0c8,4 16,4 24,0c6,-3 12,-3 16,-1v10H22z" />
+    <!-- Ocean wave 2 -->
+    <path
+        android:fillColor="#00A6C7"
+        android:pathData="M22,74c9,-3 17,-3 26,0c9,3 17,3 26,0c5,-2 9,-2 12,-1v11H22z" />
+</vector>

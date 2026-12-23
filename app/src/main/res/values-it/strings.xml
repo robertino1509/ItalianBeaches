@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiagge Italia</string>
+    <string name="app_subtitle">Guida offline alle spiagge italiane</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Esplora</string>
+    <string name="nav_regions">Regioni</string>
+    <string name="nav_map">Mappa</string>
+    <string name="nav_favorites">Preferiti</string>
+    <string name="nav_info">Info</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_clear_search">Cancella ricerca</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">Cerca spiagge, province, regioni…</string>
+    <string name="filter_all">Tutte</string>
+    <string name="filter_beach">Spiaggia</string>
+    <string name="filter_cove">Cala</string>
+    <string name="filter_cliff">Scogliera</string>
+    <string name="filter_free">Libera</string>
+    <string name="filter_managed">Gestita</string>
+    <string name="filter_favorites_only">Solo preferiti</string>
+
+    <!-- Counts & Units -->
+    <string name="beaches_count">%1$d spiagge</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="visibility_km">%1$.1f km</string>
+
+    <!-- Location Permission Banner -->
+    <string name="location_banner_title">Ordina le spiagge per distanza</string>
+    <string name="location_banner_body">Consenti l\'accesso alla posizione per vedere subito le spiagge più vicine a te.</string>
+    <string name="location_banner_action">Consenti</string>
+    <string name="location_refresh">Aggiorna posizione</string>
+
+    <!-- Empty States -->
+    <string name="empty_search_title">Nessuna spiaggia trovata</string>
+    <string name="empty_search_body">Prova con un altro nome, provincia o rimuovi i filtri attivi.</string>
+    <string name="empty_favorites_title">Nessuna spiaggia nei preferiti</string>
+    <string name="empty_favorites_body">Tocca il cuore su una spiaggia per salvarla qui e consultarla rapidamente anche offline.</string>
+
+    <!-- Detail Screen & Tabs -->
+    <string name="tab_description">Descrizione</string>
+    <string name="tab_details">Dettagli</string>
+    <string name="tab_weather">Meteo</string>
+    <string name="tab_map">Mappa</string>
+    <string name="tab_nearby">Nelle vicinanze</string>
+
+    <string name="action_navigate">Naviga</string>
+    <string name="action_open_in_maps">Apri in Mappe</string>
+    <string name="action_share">Condividi</string>
+    <string name="action_add_favorite">Aggiungi ai preferiti</string>
+    <string name="action_remove_favorite">Rimuovi dai preferiti</string>
+    <string name="action_copy_coordinates">Copia coordinate</string>
+    <string name="copied_to_clipboard">Coordinate copiate</string>
+    <string name="share_beach_text">%1$s (%2$s, %3$s) — %4$.5f, %5$.5f</string>
+    <string name="no_maps_app">Nessuna app di mappe disponibile</string>
+    <string name="no_browser_app">Nessun browser disponibile</string>
+
+    <!-- Detail Fields -->
+    <string name="detail_region">Regione</string>
+    <string name="detail_province">Provincia</string>
+    <string name="detail_distance">Distanza</string>
+    <string name="detail_distance_unavailable">Posizione non disponibile</string>
+    <string name="detail_type">Tipologia</string>
+    <string name="detail_management">Gestione</string>
+    <string name="detail_crowding">Frequentazione</string>
+    <string name="detail_services">Servizi</string>
+    <string name="detail_coordinates">Coordinate</string>
+    <string name="detail_not_available">Non specificato</string>
+    <string name="crowding_high">Alta</string>
+    <string name="crowding_medium">Media</string>
+    <string name="crowding_low">Bassa</string>
+
+    <!-- Weather -->
+    <string name="weather_loading">Caricamento meteo in corso…</string>
+    <string name="weather_error">Impossibile caricare il meteo ora. Verifica la connessione internet.</string>
+    <string name="weather_retry">Riprova</string>
+    <string name="weather_refresh">Aggiorna</string>
+    <string name="weather_feels_like">Percepiti %1$d°C</string>
+    <string name="weather_min_max">Min %1$d° / Max %2$d°</string>
+    <string name="weather_humidity">Umidità</string>
+    <string name="weather_pressure">Pressione</string>
+    <string name="weather_wind">Vento</string>
+    <string name="weather_visibility">Visibilità</string>
+    <string name="weather_sunrise">Alba</string>
+    <string name="weather_sunset">Tramonto</string>
+    <string name="weather_attribution">Dati meteo di Open-Meteo.com</string>
+
+    <!-- WMO Weather Codes -->
+    <string name="wmo_clear">Cielo sereno</string>
+    <string name="wmo_mainly_clear">Prevalentemente sereno</string>
+    <string name="wmo_partly_cloudy">Parzialmente nuvoloso</string>
+    <string name="wmo_overcast">Coperto</string>
+    <string name="wmo_fog">Nebbia</string>
+    <string name="wmo_drizzle">Pioviggine</string>
+    <string name="wmo_rain">Pioggia</string>
+    <string name="wmo_freezing_rain">Pioggia gelata</string>
+    <string name="wmo_snow">Neve</string>
+    <string name="wmo_showers">Rovesci</string>
+    <string name="wmo_thunderstorm">Temporale</string>
+    <string name="wmo_unknown">Condizioni variabili</string>
+
+    <!-- Map -->
+    <string name="map_attribution">© OpenStreetMap contributors</string>
+    <string name="map_my_location">La mia posizione</string>
+    <string name="map_view_details">Dettagli</string>
+    <string name="map_all_regions">Tutte le regioni</string>
+
+    <!-- Nearby Services -->
+    <string name="nearby_subtitle">Cerca servizi nelle vicinanze tramite la tua app mappe intorno a %1$s</string>
+    <string name="service_hotels">Hotel</string>
+    <string name="service_resorts">Residence</string>
+    <string name="service_camping">Campeggi</string>
+    <string name="service_spa">Centri benessere</string>
+    <string name="service_bars">Bar</string>
+    <string name="service_restaurants">Ristoranti</string>
+    <string name="service_pubs">Pub</string>
+    <string name="service_nightlife">Discoteche</string>
+    <string name="service_shops">Negozi</string>
+    <string name="service_transport">Trasporti</string>
+
+    <!-- Info Screen -->
+    <string name="info_version">Versione %1$s</string>
+    <string name="info_catalog_title">Catalogo Spiagge Offline</string>
+    <string name="info_catalog_body">Include 1.276 spiagge in 15 regioni costiere italiane, consultabili anche offline con descrizioni, coordinate e preferiti.</string>
+    <string name="info_services_title">Dati Aperti e Servizi</string>
+    <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API</string>
+    <string name="info_website">Visita robertoaiello.net</string>
+    <string name="info_website_url">https://www.robertoaiello.net/</string>
+</resources>
