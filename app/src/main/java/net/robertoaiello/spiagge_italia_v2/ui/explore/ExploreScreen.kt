@@ -91,6 +91,8 @@ fun ExploreScreen(
     onInfoClick: () -> Unit,
     onAddBeachClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onFavoriteAdded: () -> Unit = {},
+    onVisitedAdded: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -432,7 +434,12 @@ fun ExploreScreen(
                                     item = item,
                                     onClick = { onBeachClick(item.beach.id) },
                                     onToggleFavorite = {
+                                        if (!item.beach.isFavorite) onFavoriteAdded()
                                         viewModel.toggleFavorite(item.beach.id, item.beach.isFavorite)
+                                    },
+                                    onToggleVisited = {
+                                        if (!item.beach.isVisited) onVisitedAdded()
+                                        viewModel.toggleVisited(item.beach.id, item.beach.isVisited)
                                     },
                                     weatherBadge = weatherBadge,
                                 )
@@ -460,7 +467,12 @@ fun ExploreScreen(
                                     item = item,
                                     onClick = { onBeachClick(item.beach.id) },
                                     onToggleFavorite = {
+                                        if (!item.beach.isFavorite) onFavoriteAdded()
                                         viewModel.toggleFavorite(item.beach.id, item.beach.isFavorite)
+                                    },
+                                    onToggleVisited = {
+                                        if (!item.beach.isVisited) onVisitedAdded()
+                                        viewModel.toggleVisited(item.beach.id, item.beach.isVisited)
                                     },
                                     weatherBadge = weatherBadge,
                                 )
@@ -528,8 +540,7 @@ fun ExploreScreen(
                                 Box {
                                     BeachThumbnailImage(
                                         thumbnailAsset = beach.thumbnailAsset,
-                                        hdUrl = beach.coverImageUrl,
-                                        localPhotoPath = beach.localPhotoPath,
+                                        hdUrl = beach.effectiveCoverUrl,
                                         contentDescription = beach.name,
                                         modifier = Modifier
                                             .size(56.dp)

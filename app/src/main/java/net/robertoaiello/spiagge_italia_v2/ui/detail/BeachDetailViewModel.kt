@@ -107,6 +107,13 @@ class BeachDetailViewModel(
         }
     }
 
+    fun setVisitedDate(epochMs: Long) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.updateVisitedDate(current.id, epochMs)
+        }
+    }
+
     fun setRating(rating: Int) {
         val current = uiState.value.beachWithDistance?.beach ?: return
         val next = if (current.userRating == rating) 0 else rating
@@ -149,7 +156,22 @@ class BeachDetailViewModel(
                 beachId = current.id,
                 currentPaths = current.localPhotoPaths,
                 pathToRemove = path,
+                currentCustomCoverUrl = current.customCoverUrl,
             )
+        }
+    }
+
+    fun setCustomCover(url: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.updateCustomCoverUrl(current.id, url)
+        }
+    }
+
+    fun restoreDefaultCover() {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.updateCustomCoverUrl(current.id, "")
         }
     }
 

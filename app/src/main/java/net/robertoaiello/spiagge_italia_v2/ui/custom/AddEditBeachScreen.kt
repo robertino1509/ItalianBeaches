@@ -180,6 +180,8 @@ class AddEditBeachViewModel(
                 userRating = existing?.userRating ?: 0,
                 userNotes = existing?.userNotes ?: "",
                 isVisited = existing?.isVisited ?: false,
+                customCoverUrl = existing?.customCoverUrl ?: "",
+                visitedAtEpochMs = existing?.visitedAtEpochMs ?: 0L,
             )
             onSaved(savedId)
         }

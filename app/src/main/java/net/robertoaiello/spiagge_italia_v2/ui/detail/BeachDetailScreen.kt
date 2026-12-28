@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -63,6 +65,7 @@ import net.robertoaiello.spiagge_italia_v2.ui.components.BeachThumbnailImage
 import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FavoriteCoral
+import net.robertoaiello.spiagge_italia_v2.ui.theme.FilterFreeSeafoam
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,6 +74,8 @@ fun BeachDetailScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     onEditBeach: ((Int) -> Unit)? = null,
+    onFavoriteAdded: () -> Unit = {},
+    onVisitedAdded: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -110,7 +115,24 @@ fun BeachDetailScreen(
                                 contentDescription = stringResource(R.string.action_share),
                             )
                         }
-                        IconButton(onClick = viewModel::toggleFavorite) {
+                        IconButton(
+                            onClick = {
+                                if (!beach.isVisited) onVisitedAdded()
+                                viewModel.toggleVisited()
+                            },
+                        ) {
+                            Icon(
+                                imageVector = if (beach.isVisited) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                contentDescription = stringResource(R.string.action_mark_visited),
+                                tint = if (beach.isVisited) FilterFreeSeafoam else Color.White,
+                            )
+                        }
+                        IconButton(
+                            onClick = {
+                                if (!beach.isFavorite) onFavoriteAdded()
+                                viewModel.toggleFavorite()
+                            },
+                        ) {
                             Icon(
                                 imageVector = if (beach.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                                 contentDescription = stringResource(
@@ -196,8 +218,7 @@ fun BeachDetailScreen(
             R.string.tab_nearby,
         )
 
-        val hdHeroUrl = (state.photosState as? PhotosUiState.Success)?.photos?.firstOrNull()?.fullUrl
-            ?: beach.coverImageUrl.takeIf { it.isNotBlank() }
+        val hdHeroUrl = beach.effectiveCoverUrl
 
         if (showDeleteConfirm && beach.isUserAdded) {
             AlertDialog(
@@ -249,7 +270,11 @@ fun BeachDetailScreen(
                         0 -> DescriptionTab(
                             detail = detail,
                             onRatingSelect = viewModel::setRating,
-                            onToggleVisited = viewModel::toggleVisited,
+                            onToggleVisited = {
+                                if (!beach.isVisited) onVisitedAdded()
+                                viewModel.toggleVisited()
+                            },
+                            onSetVisitedDate = viewModel::setVisitedDate,
                             onSaveNotes = { notes ->
                                 viewModel.saveNotes(notes)
                                 Toast.makeText(context, context.getString(R.string.notes_saved), Toast.LENGTH_SHORT).show()
@@ -261,6 +286,8 @@ fun BeachDetailScreen(
                             onRefresh = { viewModel.loadPhotos(forceRefresh = true) },
                             onAddLocalPhoto = viewModel::addLocalPhoto,
                             onRemoveLocalPhoto = viewModel::removeLocalPhoto,
+                            onSetAsCover = viewModel::setCustomCover,
+                            onRestoreDefaultCover = viewModel::restoreDefaultCover,
                         )
                         2 -> DetailsTab(detail = detail)
                         3 -> WeatherTab(
@@ -333,7 +360,6 @@ private fun BeachHeroHeader(
         BeachThumbnailImage(
             thumbnailAsset = beach.thumbnailAsset,
             hdUrl = hdHeroUrl,
-            localPhotoPath = beach.localPhotoPath,
             contentDescription = beach.name,
             modifier = Modifier.fillMaxSize(),
         )

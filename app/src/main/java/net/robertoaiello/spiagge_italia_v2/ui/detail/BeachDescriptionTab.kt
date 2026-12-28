@@ -20,7 +20,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.BeachAccess
+import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.StarOutline
@@ -28,7 +30,10 @@ import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -38,6 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,19 +65,24 @@ import net.robertoaiello.spiagge_italia_v2.ui.components.beachTypeAccentColor
 import net.robertoaiello.spiagge_italia_v2.ui.components.serviceBadgeAccentColor
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FilterFreeSeafoam
 import net.robertoaiello.spiagge_italia_v2.ui.theme.SunGold
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 internal fun DescriptionTab(
     detail: BeachWithDistance,
     onRatingSelect: (Int) -> Unit,
     onToggleVisited: () -> Unit,
+    onSetVisitedDate: (Long) -> Unit,
     onSaveNotes: (String) -> Unit,
 ) {
     val beach = detail.beach
     val context = LocalContext.current
     val darkTheme = isSystemInDarkTheme()
     var notesDraft by rememberSaveable(beach.id, beach.userNotes) { mutableStateOf(beach.userNotes) }
+    var showDatePicker by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -285,6 +296,55 @@ internal fun DescriptionTab(
                         ),
                     )
                 }
+                if (beach.isVisited) {
+                    val dateLabel = if (beach.visitedAtEpochMs > 0L) {
+                        val formatted = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
+                            .format(Date(beach.visitedAtEpochMs))
+                        stringResource(R.string.diary_visited_on, formatted)
+                    } else {
+                        stringResource(R.string.diary_date_unset)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.CalendarToday,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = dateLabel,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TextButton(onClick = { showDatePicker = true }) {
+                                Text(stringResource(R.string.diary_change_date))
+                            }
+                            if (beach.visitedAtEpochMs > 0L) {
+                                IconButton(
+                                    onClick = { onSetVisitedDate(0L) },
+                                    modifier = Modifier.size(32.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Close,
+                                        contentDescription = stringResource(R.string.diary_clear_date),
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
                 OutlinedTextField(
                     value = notesDraft,
                     onValueChange = { notesDraft = it },
@@ -345,6 +405,33 @@ internal fun DescriptionTab(
                     }
                 }
             }
+        }
+    }
+
+    if (showDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = beach.visitedAtEpochMs.takeIf { it > 0L }
+                ?: System.currentTimeMillis(),
+        )
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { onSetVisitedDate(it) }
+                        showDatePicker = false
+                    },
+                ) {
+                    Text(stringResource(R.string.action_done))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        ) {
+            DatePicker(state = datePickerState)
         }
     }
 }

@@ -64,6 +64,16 @@ object ExternalIntents {
         tryStartActivity(context, chooser)
     }
 
+    fun shareText(context: Context, subject: String, text: String) {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+        val chooser = Intent.createChooser(sendIntent, context.getString(R.string.action_share))
+        tryStartActivity(context, chooser)
+    }
+
     fun openUrl(context: Context, url: String) {
         if (!tryStartActivity(context, Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
             Toast.makeText(context, context.getString(R.string.no_browser_app), Toast.LENGTH_SHORT).show()

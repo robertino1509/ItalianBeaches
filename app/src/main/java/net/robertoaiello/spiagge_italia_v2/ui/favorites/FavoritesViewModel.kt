@@ -13,20 +13,38 @@ import net.robertoaiello.spiagge_italia_v2.data.local.BackupStats
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachSortMode
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
+import net.robertoaiello.spiagge_italia_v2.domain.model.ItalianSeaMapper
+import net.robertoaiello.spiagge_italia_v2.domain.model.Region
 import net.robertoaiello.spiagge_italia_v2.domain.model.sortedByMode
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
+enum class FavoritesTab {
+    SAVED,
+    VISITED,
+    USER_ADDED,
+}
+
+data class VisitedRegionStat(
+    val regionName: String,
+    val visitedCount: Int,
+    val totalCount: Int,
+)
+
 data class FavoritesUiState(
     val beaches: List<BeachWithDistance> = emptyList(),
     val favoritesCount: Int = 0,
-    val userAddedCount: Int = 0,
     val visitedCount: Int = 0,
+    val userAddedCount: Int = 0,
     val totalBeachCount: Int = 0,
-    val showUserAddedTab: Boolean = false,
+    val exploredSeasCount: Int = 0,
+    val selectedTab: FavoritesTab = FavoritesTab.SAVED,
+    val visitedRegionStats: List<VisitedRegionStat> = emptyList(),
+    val selectedVisitedRegion: String? = null,
     val sortMode: BeachSortMode = BeachSortMode.DISTANCE,
     val groupByRegion: Boolean = false,
+    val groupVisitedByYear: Boolean = false,
     val isLoading: Boolean = true,
 )
 
@@ -36,24 +54,94 @@ class FavoritesViewModel(
 
     private val sortFlow = MutableStateFlow(BeachSortMode.DISTANCE)
     private val groupByRegionFlow = MutableStateFlow(false)
-    private val showUserAddedTabFlow = MutableStateFlow(false)
+    private val groupByYearFlow = MutableStateFlow(false)
+    private val selectedTabFlow = MutableStateFlow(FavoritesTab.SAVED)
+    private val selectedVisitedRegionFlow = MutableStateFlow<String?>(null)
+
+    private data class FavoritesLists(
+        val favorites: List<BeachWithDistance>,
+        val visited: List<BeachWithDistance>,
+        val userAdded: List<BeachWithDistance>,
+        val regions: List<Region>,
+        val totalCount: Int,
+    )
+
+    private data class FavoritesFilters(
+        val sortMode: BeachSortMode,
+        val groupByRegion: Boolean,
+        val groupByYear: Boolean,
+        val selectedTab: FavoritesTab,
+        val selectedVisitedRegion: String?,
+    )
 
     val uiState: StateFlow<FavoritesUiState> = combine(
-        repository.observeFavorites(),
-        repository.observeUserAddedBeaches(),
-        combine(repository.observeVisitedCount(), repository.observeTotalBeachCount(), ::Pair),
-        combine(sortFlow, groupByRegionFlow, showUserAddedTabFlow, ::Triple),
-    ) { favorites, userAdded, (visitedCount, totalCount), (sortMode, groupByRegion, showUserAdded) ->
-        val activeList = if (showUserAdded) userAdded else favorites
+        combine(
+            repository.observeFavorites(),
+            repository.observeVisitedBeaches(),
+            repository.observeUserAddedBeaches(),
+            repository.observeRegions(),
+            repository.observeTotalBeachCount(),
+            ::FavoritesLists,
+        ),
+        combine(
+            sortFlow,
+            groupByRegionFlow,
+            groupByYearFlow,
+            selectedTabFlow,
+            selectedVisitedRegionFlow,
+            ::FavoritesFilters,
+        ),
+    ) { lists, filters ->
+        val regionTotalByName = lists.regions.associate { it.name.lowercase() to it.beachCount }
+        val regionStats = lists.visited
+            .groupingBy { it.beach.regionName }
+            .eachCount()
+            .entries
+            .map { (region, visitedInRegion) ->
+                val totalInRegion = regionTotalByName[region.lowercase()] ?: visitedInRegion
+                VisitedRegionStat(
+                    regionName = region,
+                    visitedCount = visitedInRegion,
+                    totalCount = totalInRegion,
+                )
+            }
+            .sortedWith(
+                compareByDescending<VisitedRegionStat> { it.visitedCount }
+                    .thenBy { it.regionName },
+            )
+
+        val exploredSeas = lists.visited
+            .map { ItalianSeaMapper.seaNameRes(it.beach) }
+            .distinct()
+            .size
+
+        val validSelectedRegion = filters.selectedVisitedRegion?.takeIf { selected ->
+            regionStats.any { it.regionName == selected }
+        }
+
+        val activeList = when (filters.selectedTab) {
+            FavoritesTab.SAVED -> lists.favorites
+            FavoritesTab.VISITED -> if (validSelectedRegion != null) {
+                lists.visited.filter { it.beach.regionName == validSelectedRegion }
+            } else {
+                lists.visited
+            }
+            FavoritesTab.USER_ADDED -> lists.userAdded
+        }
+
         FavoritesUiState(
-            beaches = activeList.sortedByMode(sortMode),
-            favoritesCount = favorites.size,
-            userAddedCount = userAdded.size,
-            visitedCount = visitedCount,
-            totalBeachCount = totalCount,
-            showUserAddedTab = showUserAdded,
-            sortMode = sortMode,
-            groupByRegion = groupByRegion,
+            beaches = activeList.sortedByMode(filters.sortMode),
+            favoritesCount = lists.favorites.size,
+            visitedCount = lists.visited.size,
+            userAddedCount = lists.userAdded.size,
+            totalBeachCount = lists.totalCount,
+            exploredSeasCount = exploredSeas,
+            selectedTab = filters.selectedTab,
+            visitedRegionStats = regionStats,
+            selectedVisitedRegion = validSelectedRegion,
+            sortMode = filters.sortMode,
+            groupByRegion = filters.groupByRegion,
+            groupVisitedByYear = filters.groupByYear,
             isLoading = false,
         )
     }.stateIn(
@@ -62,8 +150,16 @@ class FavoritesViewModel(
         initialValue = FavoritesUiState(),
     )
 
-    fun selectTab(userAdded: Boolean) {
-        showUserAddedTabFlow.value = userAdded
+    fun selectTab(tab: FavoritesTab) {
+        selectedTabFlow.value = tab
+    }
+
+    fun toggleVisitedRegion(regionName: String?) {
+        selectedVisitedRegionFlow.value = if (regionName == null || selectedVisitedRegionFlow.value == regionName) {
+            null
+        } else {
+            regionName
+        }
     }
 
     fun onSortChange(sortMode: BeachSortMode) {
@@ -71,12 +167,26 @@ class FavoritesViewModel(
     }
 
     fun toggleGroupByRegion() {
-        groupByRegionFlow.value = !groupByRegionFlow.value
+        val next = !groupByRegionFlow.value
+        groupByRegionFlow.value = next
+        if (next) groupByYearFlow.value = false
+    }
+
+    fun toggleGroupByYear() {
+        val next = !groupByYearFlow.value
+        groupByYearFlow.value = next
+        if (next) groupByRegionFlow.value = false
     }
 
     fun toggleFavorite(beachId: Int, currentFavorite: Boolean) {
         viewModelScope.launch {
             repository.toggleFavorite(beachId, currentFavorite)
+        }
+    }
+
+    fun toggleVisited(beachId: Int, currentVisited: Boolean) {
+        viewModelScope.launch {
+            repository.toggleVisited(beachId, currentVisited)
         }
     }
 

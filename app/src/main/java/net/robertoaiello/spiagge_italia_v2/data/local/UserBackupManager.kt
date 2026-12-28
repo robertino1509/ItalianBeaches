@@ -31,6 +31,8 @@ data class BeachUserEntry(
     val userNotes: String,
     val photoFileNames: List<String> = emptyList(),
     val isVisited: Boolean = false,
+    val customCoverUrl: String = "",
+    val visitedAtEpochMs: Long = 0L,
 )
 
 object UserBackupManager {
@@ -80,6 +82,36 @@ object UserBackupManager {
         return fileName
     }
 
+    fun resolveRestoredCoverUrl(
+        rawUrl: String,
+        extractedPhotos: Map<String, String>,
+    ): String {
+        val trimmed = rawUrl.trim()
+        if (trimmed.isEmpty()) return ""
+        if (trimmed.startsWith("http://", ignoreCase = true) ||
+            trimmed.startsWith("https://", ignoreCase = true)
+        ) {
+            return trimmed
+        }
+        val fileName = trimmed.substringAfterLast('/')
+        val extractedPath = extractedPhotos[fileName]
+        if (extractedPath != null) {
+            return File(extractedPath).toURI().toString()
+        }
+        val localFile = runCatching {
+            if (trimmed.startsWith("file:", ignoreCase = true)) {
+                File(java.net.URI(trimmed))
+            } else {
+                File(trimmed)
+            }
+        }.getOrNull()
+        return if (localFile != null && localFile.exists()) {
+            localFile.toURI().toString()
+        } else {
+            ""
+        }
+    }
+
     suspend fun exportToJson(dao: SpiaggeDao): Pair<String, Int> {
         val customized = dao.getUserCustomizedBeaches()
         val entries = customized.map { entity ->
@@ -89,6 +121,8 @@ object UserBackupManager {
                 userRating = entity.userRating,
                 userNotes = entity.userNotes,
                 isVisited = entity.isVisited,
+                customCoverUrl = entity.customCoverUrl,
+                visitedAtEpochMs = entity.visitedAtEpochMs,
             )
         }
         val customEntities = dao.getUserAddedBeaches()
@@ -125,6 +159,8 @@ object UserBackupManager {
                 userNotes = entity.userNotes,
                 photoFileNames = collectPhotos(entity.localPhotoPath),
                 isVisited = entity.isVisited,
+                customCoverUrl = entity.customCoverUrl,
+                visitedAtEpochMs = entity.visitedAtEpochMs,
             )
         }
         val customEntries = customEntities.map { entity ->
@@ -162,6 +198,8 @@ object UserBackupManager {
                 rating = entry.userRating.coerceIn(0, 5),
                 notes = entry.userNotes.trim(),
                 isVisited = entry.isVisited,
+                customCoverUrl = resolveRestoredCoverUrl(entry.customCoverUrl, emptyMap()),
+                visitedAtEpochMs = entry.visitedAtEpochMs.coerceAtLeast(0L),
             )
             count++
         }
@@ -218,6 +256,8 @@ object UserBackupManager {
                 rating = entry.userRating.coerceIn(0, 5),
                 notes = entry.userNotes.trim(),
                 isVisited = entry.isVisited,
+                customCoverUrl = resolveRestoredCoverUrl(entry.customCoverUrl, extractedPhotos),
+                visitedAtEpochMs = entry.visitedAtEpochMs.coerceAtLeast(0L),
             )
             val resolvedPaths = entry.photoFileNames.mapNotNull { extractedPhotos[it] }
             if (resolvedPaths.isNotEmpty()) {
@@ -259,6 +299,8 @@ private fun BeachEntity.toCustomBeachEntry(includePhotos: Boolean): CustomBeachE
         userRating = userRating,
         userNotes = userNotes,
         isVisited = isVisited,
+        customCoverUrl = customCoverUrl,
+        visitedAtEpochMs = visitedAtEpochMs,
         photoFileNames = if (includePhotos) {
             localPhotoPath.lineSequence()
                 .map { it.trim() }
@@ -296,6 +338,8 @@ data class CustomBeachEntry(
     val userNotes: String = "",
     val photoFileNames: List<String> = emptyList(),
     val isVisited: Boolean = false,
+    val customCoverUrl: String = "",
+    val visitedAtEpochMs: Long = 0L,
 )
 
 object CustomBeachesBackupManager {
@@ -377,6 +421,8 @@ object CustomBeachesBackupManager {
                     isUserAdded = true,
                     localPhotoPath = resolvedPhotoPath,
                     isVisited = entry.isVisited,
+                    customCoverUrl = UserBackupManager.resolveRestoredCoverUrl(entry.customCoverUrl, extractedPhotos),
+                    visitedAtEpochMs = entry.visitedAtEpochMs.coerceAtLeast(0L),
                 ),
             )
             imported++

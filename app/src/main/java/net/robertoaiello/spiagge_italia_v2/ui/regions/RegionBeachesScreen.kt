@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Navigation
@@ -35,6 +36,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -46,6 +49,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -62,10 +66,12 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachFilter
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherSeaFilter
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachCard
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachFiltersBottomSheet
@@ -85,6 +91,8 @@ fun RegionBeachesScreen(
     onBack: () -> Unit,
     onBeachClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onFavoriteAdded: () -> Unit = {},
+    onVisitedAdded: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -320,6 +328,23 @@ fun RegionBeachesScreen(
                         onSortSelected = viewModel::onSortChange,
                     )
                 }
+
+                if (state.regionTotalCount > 0 && state.regionVisitedCount > 0) {
+                    RegionDiaryCard(
+                        regionName = state.region?.name ?: "",
+                        visitedCount = state.regionVisitedCount,
+                        totalCount = state.regionTotalCount,
+                        visitedFilterActive = state.selectedFilter == BeachFilter.VISITED,
+                        onToggleVisitedFilter = {
+                            val next = if (state.selectedFilter == BeachFilter.VISITED) {
+                                BeachFilter.ALL
+                            } else {
+                                BeachFilter.VISITED
+                            }
+                            viewModel.onFilterChange(next)
+                        },
+                    )
+                }
             }
 
             if (state.isLoading) {
@@ -360,8 +385,7 @@ fun RegionBeachesScreen(
                                 ) {
                                     BeachThumbnailImage(
                                         thumbnailAsset = item.beach.thumbnailAsset,
-                                        hdUrl = item.beach.coverImageUrl,
-                                        localPhotoPath = item.beach.localPhotoPath,
+                                        hdUrl = item.beach.effectiveCoverUrl,
                                         contentDescription = item.beach.name,
                                         modifier = Modifier
                                             .size(64.dp)
@@ -452,7 +476,12 @@ fun RegionBeachesScreen(
                             item = item,
                             onClick = { onBeachClick(item.beach.id) },
                             onToggleFavorite = {
+                                if (!item.beach.isFavorite) onFavoriteAdded()
                                 viewModel.toggleFavorite(item.beach.id, item.beach.isFavorite)
+                            },
+                            onToggleVisited = {
+                                if (!item.beach.isVisited) onVisitedAdded()
+                                viewModel.toggleVisited(item.beach.id, item.beach.isVisited)
                             },
                             weatherBadge = weatherBadge,
                         )
@@ -480,7 +509,12 @@ fun RegionBeachesScreen(
                             item = item,
                             onClick = { onBeachClick(item.beach.id) },
                             onToggleFavorite = {
+                                if (!item.beach.isFavorite) onFavoriteAdded()
                                 viewModel.toggleFavorite(item.beach.id, item.beach.isFavorite)
+                            },
+                            onToggleVisited = {
+                                if (!item.beach.isVisited) onVisitedAdded()
+                                viewModel.toggleVisited(item.beach.id, item.beach.isVisited)
                             },
                             weatherBadge = weatherBadge,
                         )
@@ -501,5 +535,90 @@ fun RegionBeachesScreen(
             onReset = viewModel::resetFilters,
             onDismiss = { showFiltersSheet = false },
         )
+    }
+}
+
+@Composable
+private fun RegionDiaryCard(
+    regionName: String,
+    visitedCount: Int,
+    totalCount: Int,
+    visitedFilterActive: Boolean,
+    onToggleVisitedFilter: () -> Unit,
+) {
+    val safeTotal = totalCount.coerceAtLeast(1)
+    val progress = (visitedCount.toFloat() / safeTotal.toFloat()).coerceIn(0f, 1f)
+    val pctText = String.format(Locale.US, "%.1f%%", progress * 100f)
+
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        ),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.CheckCircle,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.diary_region_title, regionName),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                ) {
+                    Text(
+                        text = "$visitedCount / $totalCount · $pctText",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                }
+            }
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                FilterChip(
+                    selected = visitedFilterActive,
+                    onClick = onToggleVisitedFilter,
+                    label = { Text(stringResource(R.string.filter_visited_only)) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    ),
+                )
+            }
+        }
     }
 }

@@ -278,4 +278,43 @@
     <string name="recommend_today_title">Playas recomendadas hoy</string>
     <string name="recommend_today_subtitle">Las 3 playas cercanas con mejor tiempo y mejores condiciones del mar hoy:</string>
     <string name="recommend_today_unavailable">No se pudo comprobar el tiempo en vivo ahora</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">¿Te gusta Spiagge Italia?</string>
+    <string name="donation_dialog_body">Esta app es gratuita, sin anuncios y de código abierto. Si te ayuda a descubrir las playas de Italia, puedes apoyar al desarrollador con una donación voluntaria.</string>
+    <string name="donation_dialog_later">Más tarde</string>
+    <string name="donation_dialog_never">No mostrar más</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">Visitadas (%1$d)</string>
+    <string name="empty_visited_title">Aún no hay playas visitadas</string>
+    <string name="empty_visited_body">Marca una playa como visitada desde su ficha para crear tu diario del mar.</string>
+    <string name="snackbar_added_to_favorites">Añadida a favoritos</string>
+    <string name="snackbar_open_favorites">Abrir</string>
+    <string name="diary_stats_title">Diario del mar</string>
+    <string name="diary_stats_summary">%1$d / %2$d playas visitadas en %3$d regiones</string>
+    <string name="diary_stats_all_regions">Todas</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">Usar como portada</string>
+    <string name="action_restore_default_cover">Restaurar predeterminada</string>
+    <string name="badge_cover">Portada</string>
+    <string name="cover_updated_toast">Portada actualizada</string>
+    <string name="cover_restored_toast">Portada predeterminada restaurada</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">Marcada como visitada</string>
+    <string name="snackbar_open_diary">Diario</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d playas · %3$d regiones · %4$d/6 mares</string>
+    <string name="diary_region_title">Diario · %1$s</string>
+    <string name="diary_share_action">Compartir diario</string>
+    <string name="diary_share_subject">Mi Diario del Mar · Spiagge Italia</string>
+    <string name="diary_share_text">Mi Diario del Mar en Spiagge Italia:\n• %1$d / %2$d playas visitadas\n• %3$d regiones exploradas\n• %4$d / 6 mares de Italia\n• Región destacada: %5$s</string>
+    <string name="diary_visited_on">Visitada: %1$s</string>
+    <string name="diary_date_unset">Sin fecha</string>
+    <string name="diary_change_date">Cambiar fecha</string>
+    <string name="diary_clear_date">Quitar fecha</string>
+    <string name="favorites_group_by_year">Por año</string>
+    <string name="diary_year_undated">Sin fecha</string>
+    <string name="filter_visited_only">Solo visitadas ✓</string>
 </resources>

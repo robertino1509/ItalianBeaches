@@ -5,6 +5,7 @@ import net.robertoaiello.spiagge_italia_v2.data.local.RegionEntity
 import net.robertoaiello.spiagge_italia_v2.data.local.RegionWithCount
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCategory
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCondition
+import java.io.File
 import java.util.Locale
 
 fun isItalianLocale(locale: Locale = Locale.getDefault()): Boolean =
@@ -19,6 +20,7 @@ data class Region(
     val longitude: Double,
     val zoom: Int,
     val beachCount: Int,
+    val visitedCount: Int = 0,
 )
 
 data class Beach(
@@ -47,12 +49,28 @@ data class Beach(
     val isUserAdded: Boolean = false,
     val localPhotoPath: String = "",
     val isVisited: Boolean = false,
+    val customCoverUrl: String = "",
+    val visitedAtEpochMs: Long = 0L,
 ) {
     val localPhotoPaths: List<String>
         get() = localPhotoPath.lineSequence()
             .map { it.trim() }
             .filter { it.isNotEmpty() }
             .toList()
+
+    val effectiveCoverUrl: String?
+        get() = when {
+            customCoverUrl.isNotBlank() -> customCoverUrl
+            thumbnailAsset.isBlank() -> {
+                val firstLocalUri = localPhotoPaths
+                    .map { File(it) }
+                    .firstOrNull { it.exists() }
+                    ?.toURI()
+                    ?.toString()
+                firstLocalUri ?: coverImageUrl.takeIf { it.isNotBlank() }
+            }
+            else -> null
+        }
 }
 
 enum class WeatherSeaFilter {
@@ -201,7 +219,7 @@ data class BeachPhoto(
     val license: String,
 )
 
-fun RegionEntity.toDomain(beachCount: Int = 0): Region =
+fun RegionEntity.toDomain(beachCount: Int = 0, visitedCount: Int = 0): Region =
     Region(
         id = id,
         name = name,
@@ -211,9 +229,10 @@ fun RegionEntity.toDomain(beachCount: Int = 0): Region =
         longitude = longitude,
         zoom = zoom,
         beachCount = beachCount,
+        visitedCount = visitedCount,
     )
 
-fun RegionWithCount.toDomain(): Region = region.toDomain(beachCount = beachCount)
+fun RegionWithCount.toDomain(): Region = region.toDomain(beachCount = beachCount, visitedCount = visitedCount)
 
 fun BeachEntity.toDomain(locale: Locale = Locale.getDefault()): Beach {
     val italian = isItalianLocale(locale)
@@ -243,5 +262,7 @@ fun BeachEntity.toDomain(locale: Locale = Locale.getDefault()): Beach {
         isUserAdded = isUserAdded,
         localPhotoPath = localPhotoPath,
         isVisited = isVisited,
+        customCoverUrl = customCoverUrl,
+        visitedAtEpochMs = visitedAtEpochMs,
     )
 }

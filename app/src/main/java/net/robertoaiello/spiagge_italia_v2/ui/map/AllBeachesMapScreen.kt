@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,7 +17,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
@@ -52,6 +55,7 @@ import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.MapLibreBeachMap
 import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FavoriteCoral
+import net.robertoaiello.spiagge_italia_v2.ui.theme.FilterFreeSeafoam
 import org.maplibre.android.geometry.LatLng
 
 @Composable
@@ -60,6 +64,8 @@ fun AllBeachesMapScreen(
     onBeachClick: (Int) -> Unit,
     onInfoClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onFavoriteAdded: () -> Unit = {},
+    onVisitedAdded: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -69,6 +75,7 @@ fun AllBeachesMapScreen(
 
     Scaffold(
         modifier = modifier,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             SeaTopAppBar(
                 title = { Text(stringResource(R.string.nav_map)) },
@@ -142,6 +149,27 @@ fun AllBeachesMapScreen(
                 }
                 item {
                     FilterChip(
+                        selected = state.visitedOnly,
+                        onClick = viewModel::toggleVisitedOnly,
+                        label = { Text(stringResource(R.string.filter_visited_only)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (state.visitedOnly) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        colors = mapChipColors,
+                        elevation = mapChipElevation,
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = state.visitedOnly,
+                            borderColor = mapChipBorderColor,
+                        ),
+                    )
+                }
+                item {
+                    FilterChip(
                         selected = state.selectedRegionId == null,
                         onClick = { viewModel.selectRegion(null) },
                         label = { Text(stringResource(R.string.map_all_regions)) },
@@ -202,7 +230,12 @@ fun AllBeachesMapScreen(
                         )
                     },
                     onToggleFavorite = {
+                        if (!selected.beach.isFavorite) onFavoriteAdded()
                         viewModel.toggleFavorite(selected.beach.id, selected.beach.isFavorite)
+                    },
+                    onToggleVisited = {
+                        if (!selected.beach.isVisited) onVisitedAdded()
+                        viewModel.toggleVisited(selected.beach.id, selected.beach.isVisited)
                     },
                     onDismiss = { viewModel.selectBeach(null) },
                     modifier = Modifier
@@ -220,6 +253,7 @@ private fun MapBeachPreviewCard(
     onDetails: () -> Unit,
     onNavigate: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onToggleVisited: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -236,7 +270,7 @@ private fun MapBeachPreviewCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 BeachThumbnailImage(
                     thumbnailAsset = beach.thumbnailAsset,
-                    hdUrl = beach.coverImageUrl,
+                    hdUrl = beach.effectiveCoverUrl,
                     contentDescription = beach.name,
                     modifier = Modifier
                         .size(64.dp)
@@ -270,6 +304,13 @@ private fun MapBeachPreviewCard(
                         imageVector = if (beach.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                         contentDescription = null,
                         tint = if (beach.isFavorite) FavoriteCoral else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                IconButton(onClick = onToggleVisited) {
+                    Icon(
+                        imageVector = if (beach.isVisited) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                        contentDescription = stringResource(R.string.action_mark_visited),
+                        tint = if (beach.isVisited) FilterFreeSeafoam else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 IconButton(onClick = onDismiss) {

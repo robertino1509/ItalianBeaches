@@ -278,4 +278,43 @@
     <string name="recommend_today_title">Recommended beaches today</string>
     <string name="recommend_today_subtitle">Top 3 nearby beaches with the best live weather and sea conditions today:</string>
     <string name="recommend_today_unavailable">Could not check live weather right now</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">Enjoying Spiagge Italia?</string>
+    <string name="donation_dialog_body">This app is free, ad-free, and open source. If it helps you explore Italy\'s beaches, consider buying the developer a coffee with a voluntary donation.</string>
+    <string name="donation_dialog_later">Later</string>
+    <string name="donation_dialog_never">Don\'t show again</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">Visited (%1$d)</string>
+    <string name="empty_visited_title">No visited beaches yet</string>
+    <string name="empty_visited_body">Mark a beach as visited from its detail page to build your coastal diary.</string>
+    <string name="snackbar_added_to_favorites">Added to favorites</string>
+    <string name="snackbar_open_favorites">Open</string>
+    <string name="diary_stats_title">Sea Diary</string>
+    <string name="diary_stats_summary">%1$d / %2$d beaches visited across %3$d regions</string>
+    <string name="diary_stats_all_regions">All</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">Set as cover</string>
+    <string name="action_restore_default_cover">Restore default</string>
+    <string name="badge_cover">Cover</string>
+    <string name="cover_updated_toast">Cover photo updated</string>
+    <string name="cover_restored_toast">Default cover restored</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">Marked as visited</string>
+    <string name="snackbar_open_diary">Diary</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d beaches · %3$d regions · %4$d/6 seas</string>
+    <string name="diary_region_title">Diary · %1$s</string>
+    <string name="diary_share_action">Share diary</string>
+    <string name="diary_share_subject">My Sea Diary · Spiagge Italia</string>
+    <string name="diary_share_text">My Sea Diary on Spiagge Italia:\n• %1$d / %2$d beaches visited\n• %3$d regions explored\n• %4$d / 6 Italian seas\n• Top region: %5$s</string>
+    <string name="diary_visited_on">Visited: %1$s</string>
+    <string name="diary_date_unset">No date set</string>
+    <string name="diary_change_date">Change date</string>
+    <string name="diary_clear_date">Clear date</string>
+    <string name="favorites_group_by_year">By year</string>
+    <string name="diary_year_undated">No date</string>
+    <string name="filter_visited_only">Visited only ✓</string>
 </resources>

@@ -73,4 +73,8 @@ data class BeachEntity(
     val localPhotoPath: String = "",
     @ColumnInfo(name = "is_visited", defaultValue = "0")
     val isVisited: Boolean = false,
+    @ColumnInfo(name = "custom_cover_url", defaultValue = "")
+    val customCoverUrl: String = "",
+    @ColumnInfo(name = "visited_at_epoch_ms", defaultValue = "0")
+    val visitedAtEpochMs: Long = 0L,
 )

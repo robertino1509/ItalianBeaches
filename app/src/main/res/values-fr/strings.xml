@@ -278,4 +278,43 @@
     <string name="recommend_today_title">Plages conseillées aujourd\'hui</string>
     <string name="recommend_today_subtitle">Les 3 plages proches avec la meilleure météo et les conditions de mer les plus favorables :</string>
     <string name="recommend_today_unavailable">Impossible de vérifier la météo en direct</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">Vous aimez Spiagge Italia ?</string>
+    <string name="donation_dialog_body">Cette application est gratuite, sans publicité et open source. Si elle vous aide à découvrir les plages italiennes, vous pouvez soutenir le développeur avec un don libre.</string>
+    <string name="donation_dialog_later">Plus tard</string>
+    <string name="donation_dialog_never">Ne plus afficher</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">Visitées (%1$d)</string>
+    <string name="empty_visited_title">Aucune plage visitée</string>
+    <string name="empty_visited_body">Marquez une plage comme visitée depuis sa fiche pour créer votre carnet de mer.</string>
+    <string name="snackbar_added_to_favorites">Ajoutée aux favoris</string>
+    <string name="snackbar_open_favorites">Ouvrir</string>
+    <string name="diary_stats_title">Carnet de mer</string>
+    <string name="diary_stats_summary">%1$d / %2$d plages visitées dans %3$d régions</string>
+    <string name="diary_stats_all_regions">Toutes</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">Définir comme couverture</string>
+    <string name="action_restore_default_cover">Rétablir par défaut</string>
+    <string name="badge_cover">Couverture</string>
+    <string name="cover_updated_toast">Couverture mise à jour</string>
+    <string name="cover_restored_toast">Couverture par défaut rétablie</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">Marquée comme visitée</string>
+    <string name="snackbar_open_diary">Carnet</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d plages · %3$d régions · %4$d/6 mers</string>
+    <string name="diary_region_title">Carnet · %1$s</string>
+    <string name="diary_share_action">Partager le carnet</string>
+    <string name="diary_share_subject">Mon Carnet de Mer · Spiagge Italia</string>
+    <string name="diary_share_text">Mon Carnet de Mer sur Spiagge Italia :\n• %1$d / %2$d plages visitées\n• %3$d régions explorées\n• %4$d / 6 mers d\'Italie\n• Meilleure région : %5$s</string>
+    <string name="diary_visited_on">Visitée : %1$s</string>
+    <string name="diary_date_unset">Aucune date</string>
+    <string name="diary_change_date">Modifier la date</string>
+    <string name="diary_clear_date">Effacer la date</string>
+    <string name="favorites_group_by_year">Par année</string>
+    <string name="diary_year_undated">Sans date</string>
+    <string name="filter_visited_only">Visitées uniquement ✓</string>
 </resources>

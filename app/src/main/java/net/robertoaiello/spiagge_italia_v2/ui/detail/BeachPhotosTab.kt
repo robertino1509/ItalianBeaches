@@ -35,8 +35,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Restore
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
@@ -84,6 +88,8 @@ internal fun PhotosTab(
     onRefresh: () -> Unit,
     onAddLocalPhoto: (String) -> Unit,
     onRemoveLocalPhoto: (String) -> Unit,
+    onSetAsCover: (String) -> Unit,
+    onRestoreDefaultCover: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -91,6 +97,11 @@ internal fun PhotosTab(
         "file:///android_asset/${beach.thumbnailAsset}"
     } else {
         R.drawable.img_default
+    }
+    val defaultOfflineUrl = if (beach.thumbnailAsset.isNotEmpty()) {
+        "file:///android_asset/${beach.thumbnailAsset}"
+    } else {
+        ""
     }
     var lightboxPhotos by remember { mutableStateOf<List<BeachPhoto>?>(null) }
     var lightboxInitialIndex by remember { mutableIntStateOf(0) }
@@ -213,6 +224,22 @@ internal fun PhotosTab(
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                 }
+                                if (photo.fullUrl == beach.customCoverUrl) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier
+                                            .align(Alignment.BottomStart)
+                                            .padding(4.dp),
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.badge_cover),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onPrimary,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        )
+                                    }
+                                }
                                 Surface(
                                     onClick = { onRemoveLocalPhoto(path) },
                                     shape = CircleShape,
@@ -234,6 +261,31 @@ internal fun PhotosTab(
                             }
                         }
                     }
+                }
+            }
+        }
+
+        if (beach.customCoverUrl.isNotBlank()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End,
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        onRestoreDefaultCover()
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.cover_restored_toast),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    },
+                ) {
+                    Icon(Icons.Outlined.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.action_restore_default_cover))
                 }
             }
         }
@@ -325,19 +377,37 @@ internal fun PhotosTab(
                                     containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                                 ),
                             ) {
-                                AsyncImage(
-                                    model = ImageRequest.Builder(context)
-                                        .data(photo.thumbnailUrl)
-                                        .crossfade(true)
-                                        .build(),
-                                    contentDescription = photo.title,
-                                    placeholder = painterResource(R.drawable.img_default),
-                                    error = painterResource(R.drawable.img_default),
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .aspectRatio(1.3f),
-                                )
+                                Box {
+                                    AsyncImage(
+                                        model = ImageRequest.Builder(context)
+                                            .data(photo.thumbnailUrl)
+                                            .crossfade(true)
+                                            .build(),
+                                        contentDescription = photo.title,
+                                        placeholder = painterResource(R.drawable.img_default),
+                                        error = painterResource(R.drawable.img_default),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(1.3f),
+                                    )
+                                    if (photo.fullUrl == beach.customCoverUrl) {
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier
+                                                .align(Alignment.BottomStart)
+                                                .padding(6.dp),
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.badge_cover),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onPrimary,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -350,6 +420,16 @@ internal fun PhotosTab(
         PhotoLightboxDialog(
             photos = photos,
             initialIndex = lightboxInitialIndex,
+            currentCustomCoverUrl = beach.customCoverUrl,
+            defaultOfflineUrl = defaultOfflineUrl,
+            onSetAsCover = { url ->
+                onSetAsCover(url)
+                Toast.makeText(context, context.getString(R.string.cover_updated_toast), Toast.LENGTH_SHORT).show()
+            },
+            onRestoreDefaultCover = {
+                onRestoreDefaultCover()
+                Toast.makeText(context, context.getString(R.string.cover_restored_toast), Toast.LENGTH_SHORT).show()
+            },
             onDismiss = { lightboxPhotos = null },
         )
     }
@@ -359,6 +439,10 @@ internal fun PhotosTab(
 private fun PhotoLightboxDialog(
     photos: List<BeachPhoto>,
     initialIndex: Int,
+    currentCustomCoverUrl: String,
+    defaultOfflineUrl: String,
+    onSetAsCover: (String) -> Unit,
+    onRestoreDefaultCover: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val safeInitial = initialIndex.coerceIn(0, (photos.size - 1).coerceAtLeast(0))
@@ -422,6 +506,7 @@ private fun PhotoLightboxDialog(
                     .fillMaxWidth()
                     .background(Color.Black.copy(alpha = 0.6f))
                     .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (currentPhoto.title.isNotBlank()) {
                     Text(
@@ -439,6 +524,28 @@ private fun PhotoLightboxDialog(
                         style = MaterialTheme.typography.labelMedium,
                         color = Color.White.copy(alpha = 0.85f),
                     )
+                }
+                val isCurrentCover = currentCustomCoverUrl.isNotBlank() &&
+                    currentPhoto.fullUrl == currentCustomCoverUrl
+                val isDefaultOffline = defaultOfflineUrl.isNotBlank() &&
+                    currentPhoto.fullUrl == defaultOfflineUrl
+                if (isCurrentCover || (isDefaultOffline && currentCustomCoverUrl.isNotBlank())) {
+                    OutlinedButton(
+                        onClick = onRestoreDefaultCover,
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
+                    ) {
+                        Icon(Icons.Outlined.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_restore_default_cover))
+                    }
+                } else if (!isDefaultOffline && currentPhoto.fullUrl.isNotBlank()) {
+                    Button(
+                        onClick = { onSetAsCover(currentPhoto.fullUrl) },
+                    ) {
+                        Icon(Icons.Outlined.Image, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_set_as_cover))
+                    }
                 }
             }
         }

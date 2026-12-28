@@ -38,6 +38,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import kotlinx.coroutines.delay
+import net.robertoaiello.spiagge_italia_v2.data.local.DonationPromptManager
+import net.robertoaiello.spiagge_italia_v2.ui.components.DonationPromptDialog
 import net.robertoaiello.spiagge_italia_v2.ui.navigation.SpiaggeNavHost
 import net.robertoaiello.spiagge_italia_v2.ui.theme.SpiaggeItaliaTheme
 import net.robertoaiello.spiagge_italia_v2.ui.theme.seaHeaderBrush
@@ -51,10 +53,16 @@ class MainActivity : ComponentActivity() {
         )
 
         val container = (application as SpiaggeItaliaApp).container
+        val shouldShowDonationOnLaunch = if (savedInstanceState == null) {
+            DonationPromptManager.recordAppOpenAndShouldShow(this)
+        } else {
+            false
+        }
 
         setContent {
             SpiaggeItaliaTheme {
                 var showBrandedSplash by rememberSaveable { mutableStateOf(true) }
+                var showDonationPrompt by rememberSaveable { mutableStateOf(shouldShowDonationOnLaunch) }
 
                 LaunchedEffect(Unit) {
                     if (showBrandedSplash) {
@@ -65,6 +73,27 @@ class MainActivity : ComponentActivity() {
 
                 Box(modifier = Modifier.fillMaxSize()) {
                     SpiaggeNavHost(container = container)
+
+                    if (!showBrandedSplash && showDonationPrompt) {
+                        DonationPromptDialog(
+                            onDonatePayPal = {
+                                DonationPromptManager.markDonated(this@MainActivity)
+                                showDonationPrompt = false
+                            },
+                            onDonateGoFundMe = {
+                                DonationPromptManager.markDonated(this@MainActivity)
+                                showDonationPrompt = false
+                            },
+                            onLater = {
+                                DonationPromptManager.markSnoozed(this@MainActivity)
+                                showDonationPrompt = false
+                            },
+                            onDismissForever = {
+                                DonationPromptManager.markDismissedForever(this@MainActivity)
+                                showDonationPrompt = false
+                            },
+                        )
+                    }
 
                     AnimatedVisibility(
                         visible = showBrandedSplash,

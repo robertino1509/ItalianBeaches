@@ -34,6 +34,8 @@ data class RegionBeachesUiState(
     val isWeatherFiltering: Boolean = false,
     val weatherSnapshots: Map<Int, WeatherInfo> = emptyMap(),
     val beaches: List<BeachWithDistance> = emptyList(),
+    val regionVisitedCount: Int = 0,
+    val regionTotalCount: Int = 0,
     val isLoading: Boolean = true,
 )
 
@@ -51,8 +53,10 @@ class RegionBeachesViewModel(
 
     private var weatherJob: Job? = null
 
+    private val regionBeachesFlow = repository.observeBeachesByRegion(regionId)
+
     private val baseBeachesFlow = combine(
-        repository.observeBeachesByRegion(regionId),
+        regionBeachesFlow,
         queryFlow,
         filterFlow,
         sortFlow,
@@ -68,8 +72,9 @@ class RegionBeachesViewModel(
         repository.observeRegion(regionId),
         combine(queryFlow, filterFlow, sortFlow, ::Triple),
         combine(weatherFilterFlow, isWeatherFilteringFlow, weatherSnapshotsFlow, ::Triple),
+        regionBeachesFlow,
         baseBeachesFlow,
-    ) { region, (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), baseBeaches ->
+    ) { region, (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), allRegionBeaches, baseBeaches ->
         val finalBeaches = if (weatherFilter == WeatherSeaFilter.NONE) {
             baseBeaches
         } else {
@@ -88,6 +93,8 @@ class RegionBeachesViewModel(
             isWeatherFiltering = isWeatherFiltering,
             weatherSnapshots = snapshots,
             beaches = finalBeaches,
+            regionVisitedCount = allRegionBeaches.count { it.beach.isVisited },
+            regionTotalCount = allRegionBeaches.size,
             isLoading = false,
         )
     }.stateIn(
@@ -146,6 +153,12 @@ class RegionBeachesViewModel(
     fun toggleFavorite(beachId: Int, currentFavorite: Boolean) {
         viewModelScope.launch {
             repository.toggleFavorite(beachId, currentFavorite)
+        }
+    }
+
+    fun toggleVisited(beachId: Int, currentVisited: Boolean) {
+        viewModelScope.launch {
+            repository.toggleVisited(beachId, currentVisited)
         }
     }
 

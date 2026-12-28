@@ -30,7 +30,7 @@ class BeachLocalizationTest {
         managementEn = "Serviced & Free",
         servicesIt = "Parcheggio",
         servicesEn = "Parking",
-        thumbnailAsset = "1_s.jpg",
+        thumbnailAsset = "1.jpg",
         isFavorite = false,
     )
 

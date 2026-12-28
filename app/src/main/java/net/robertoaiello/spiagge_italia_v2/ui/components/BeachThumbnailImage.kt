@@ -11,7 +11,6 @@ import androidx.compose.ui.res.painterResource
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import net.robertoaiello.spiagge_italia_v2.R
-import java.io.File
 
 /**
  * Renders the local offline beach thumbnail as an instant base layer and
@@ -23,7 +22,6 @@ fun BeachThumbnailImage(
     hdUrl: String?,
     contentDescription: String,
     modifier: Modifier = Modifier,
-    localPhotoPath: String? = null,
 ) {
     val context = LocalContext.current
     val offlineModel: Any = if (thumbnailAsset.isNotEmpty()) {
@@ -31,12 +29,6 @@ fun BeachThumbnailImage(
     } else {
         R.drawable.img_default
     }
-    val localFile = localPhotoPath
-        ?.lineSequence()
-        ?.map { it.trim() }
-        ?.filter { it.isNotEmpty() }
-        ?.map { File(it) }
-        ?.firstOrNull { it.exists() }
 
     Box(
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant),
@@ -56,17 +48,6 @@ fun BeachThumbnailImage(
             AsyncImage(
                 model = ImageRequest.Builder(context)
                     .data(hdUrl)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = contentDescription,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
-        }
-        if (localFile != null) {
-            AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(localFile)
                     .crossfade(true)
                     .build(),
                 contentDescription = contentDescription,

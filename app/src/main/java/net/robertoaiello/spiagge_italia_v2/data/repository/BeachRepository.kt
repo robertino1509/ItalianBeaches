@@ -53,6 +53,9 @@ class BeachRepository(
     fun observeUserAddedBeaches(): Flow<List<BeachWithDistance>> =
         combineWithLocation(dao.observeUserAddedBeaches())
 
+    fun observeVisitedBeaches(): Flow<List<BeachWithDistance>> =
+        combineWithLocation(dao.observeVisitedBeaches())
+
     fun observeVisitedCount(): Flow<Int> = dao.observeVisitedCount()
 
     fun observeTotalBeachCount(): Flow<Int> = dao.observeTotalBeachCount()
@@ -79,8 +82,17 @@ class BeachRepository(
         dao.setFavorite(beachId, !currentFavorite)
     }
 
-    suspend fun toggleVisited(beachId: Int, currentVisited: Boolean) {
-        dao.setVisited(beachId, !currentVisited)
+    suspend fun toggleVisited(
+        beachId: Int,
+        currentVisited: Boolean,
+        nowMs: Long = System.currentTimeMillis(),
+    ) {
+        val nextVisited = !currentVisited
+        dao.setVisited(beachId, nextVisited, if (nextVisited) nowMs else 0L)
+    }
+
+    suspend fun updateVisitedDate(beachId: Int, visitedAtEpochMs: Long) {
+        dao.updateVisitedAt(beachId, visitedAtEpochMs.coerceAtLeast(0L))
     }
 
     suspend fun updateUserRating(beachId: Int, rating: Int) {
@@ -89,6 +101,10 @@ class BeachRepository(
 
     suspend fun updateUserNotes(beachId: Int, notes: String) {
         dao.updateUserNotes(beachId, notes.trim())
+    }
+
+    suspend fun updateCustomCoverUrl(beachId: Int, customCoverUrl: String) {
+        dao.updateCustomCoverUrl(beachId, customCoverUrl.trim())
     }
 
     suspend fun exportBackupJson(): Pair<String, Int> =
@@ -122,6 +138,8 @@ class BeachRepository(
         userRating: Int = 0,
         userNotes: String = "",
         isVisited: Boolean = false,
+        customCoverUrl: String = "",
+        visitedAtEpochMs: Long = 0L,
     ): Int {
         val targetId = if (id != null && id > 0) {
             id
@@ -157,6 +175,8 @@ class BeachRepository(
                 isUserAdded = true,
                 localPhotoPath = localPhotoPath,
                 isVisited = isVisited,
+                customCoverUrl = customCoverUrl,
+                visitedAtEpochMs = visitedAtEpochMs,
             ),
         )
         return targetId
@@ -181,11 +201,18 @@ class BeachRepository(
         beachId: Int,
         currentPaths: List<String>,
         pathToRemove: String,
+        currentCustomCoverUrl: String = "",
     ) {
         val updated = currentPaths
             .filterNot { it == pathToRemove }
             .joinToString("\n")
         dao.updateLocalPhotoPath(beachId, updated)
+        if (currentCustomCoverUrl.isNotBlank()) {
+            val removedFileUri = File(pathToRemove).toURI().toString()
+            if (currentCustomCoverUrl == pathToRemove || currentCustomCoverUrl == removedFileUri) {
+                dao.updateCustomCoverUrl(beachId, "")
+            }
+        }
         runCatching { File(pathToRemove).delete() }
     }
 

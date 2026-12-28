@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [RegionEntity::class, BeachEntity::class],
-    version = 13,
+    version = 16,
     exportSchema = false,
 )
 abstract class SpiaggeDatabase : RoomDatabase() {
@@ -91,6 +91,26 @@ abstract class SpiaggeDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "UPDATE beaches SET thumbnail_asset = REPLACE(thumbnail_asset, '_s.jpg', '.jpg') WHERE thumbnail_asset LIKE '%_s.jpg'",
+                )
+            }
+        }
+
+        val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE beaches ADD COLUMN custom_cover_url TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE beaches ADD COLUMN visited_at_epoch_ms INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun build(context: Context): SpiaggeDatabase =
             Room.databaseBuilder(
                 context.applicationContext,
@@ -98,7 +118,7 @@ abstract class SpiaggeDatabase : RoomDatabase() {
                 DB_NAME,
             )
                 .createFromAsset(ASSET_PATH)
-                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13)
+                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
                 .fallbackToDestructiveMigration()
                 .build()
     }

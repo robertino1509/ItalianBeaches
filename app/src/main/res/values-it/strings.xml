@@ -278,4 +278,43 @@
     <string name="recommend_today_title">Spiagge consigliate oggi</string>
     <string name="recommend_today_subtitle">Le 3 spiagge vicine con il meteo migliore e le condizioni del mare più favorevoli oggi:</string>
     <string name="recommend_today_unavailable">Impossibile verificare il meteo live al momento</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">Ti piace Spiagge Italia?</string>
+    <string name="donation_dialog_body">L\'app è gratuita, senza pubblicità e open source. Se ti è utile per scoprire le spiagge italiane, puoi offrire un caffè allo sviluppatore con una donazione libera.</string>
+    <string name="donation_dialog_later">Più tardi</string>
+    <string name="donation_dialog_never">Non mostrare più</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">Visitate (%1$d)</string>
+    <string name="empty_visited_title">Nessuna spiaggia visitata</string>
+    <string name="empty_visited_body">Segna come visitata una spiaggia dalla sua scheda per costruire il tuo diario di mare.</string>
+    <string name="snackbar_added_to_favorites">Aggiunta ai preferiti</string>
+    <string name="snackbar_open_favorites">Apri</string>
+    <string name="diary_stats_title">Diario del mare</string>
+    <string name="diary_stats_summary">%1$d / %2$d spiagge visitate in %3$d regioni</string>
+    <string name="diary_stats_all_regions">Tutte</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">Imposta come copertina</string>
+    <string name="action_restore_default_cover">Ripristina predefinita</string>
+    <string name="badge_cover">Copertina</string>
+    <string name="cover_updated_toast">Copertina aggiornata</string>
+    <string name="cover_restored_toast">Copertina predefinita ripristinata</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">Segnata come visitata</string>
+    <string name="snackbar_open_diary">Diario</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d spiagge · %3$d regioni · %4$d/6 mari</string>
+    <string name="diary_region_title">Diario · %1$s</string>
+    <string name="diary_share_action">Condividi diario</string>
+    <string name="diary_share_subject">Il mio Diario del Mare · Spiagge Italia</string>
+    <string name="diary_share_text">Il mio Diario del Mare su Spiagge Italia:\n• %1$d / %2$d spiagge visitate\n• %3$d regioni esplorate\n• %4$d / 6 mari d\'Italia\n• Top regione: %5$s</string>
+    <string name="diary_visited_on">Visitata: %1$s</string>
+    <string name="diary_date_unset">Data non impostata</string>
+    <string name="diary_change_date">Modifica data</string>
+    <string name="diary_clear_date">Rimuovi data</string>
+    <string name="favorites_group_by_year">Per anno</string>
+    <string name="diary_year_undated">Senza data</string>
+    <string name="filter_visited_only">Solo visitate ✓</string>
 </resources>

@@ -7,6 +7,7 @@ import net.robertoaiello.spiagge_italia_v2.data.local.UserBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.remote.PlaceSuggestion
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCategory
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCondition
+import net.robertoaiello.spiagge_italia_v2.domain.model.Beach
 import net.robertoaiello.spiagge_italia_v2.domain.model.MarineInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.Region
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
@@ -33,6 +34,8 @@ class UserBackupManagerTest {
                 userRating = 5,
                 userNotes = "Parcheggio gratuito vicino alla pineta",
                 isVisited = true,
+                customCoverUrl = "https://example.com/custom.jpg",
+                visitedAtEpochMs = 1755000000000L,
             ),
             BeachUserEntry(
                 beachId = 1278,
@@ -51,6 +54,9 @@ class UserBackupManagerTest {
         assertTrue(decoded.entries[0].isFavorite)
         assertTrue(decoded.entries[0].isVisited)
         assertEquals(5, decoded.entries[0].userRating)
+        assertEquals("https://example.com/custom.jpg", decoded.entries[0].customCoverUrl)
+        assertEquals(1755000000000L, decoded.entries[0].visitedAtEpochMs)
+        assertEquals(0L, decoded.entries[1].visitedAtEpochMs)
         assertEquals("Tramonto spettacolare", decoded.entries[1].userNotes)
     }
 
@@ -82,6 +88,8 @@ class UserBackupManagerTest {
                 isFavorite = true,
                 userRating = 5,
                 userNotes = "Ottima al mattino",
+                customCoverUrl = "https://example.com/caletta.jpg",
+                visitedAtEpochMs = 1756000000000L,
             ),
         )
 
@@ -92,6 +100,38 @@ class UserBackupManagerTest {
         assertEquals("Caletta Segreta", decoded.beaches[0].name)
         assertEquals(40.91234, decoded.beaches[0].latitude, 0.00001)
         assertEquals("Sardegna", decoded.beaches[0].regionName)
+        assertEquals("https://example.com/caletta.jpg", decoded.beaches[0].customCoverUrl)
+        assertEquals(1756000000000L, decoded.beaches[0].visitedAtEpochMs)
+    }
+
+    @Test
+    fun `effectiveCoverUrl keeps catalog thumbnail stable unless custom cover is set`() {
+        val baseCatalog = Beach(
+            id = 1,
+            regionId = 13,
+            name = "Laghetti di Marinello",
+            description = "",
+            latitude = 38.13,
+            longitude = 15.05,
+            regionName = "Sicilia",
+            province = "ME",
+            type = "Spiaggia",
+            typeRawEn = "Beach",
+            crowding = "Alta",
+            management = "Libera",
+            managementRawEn = "Free",
+            services = "",
+            thumbnailAsset = "1286.jpg",
+            isFavorite = false,
+            coverImageUrl = "https://example.com/wikimedia-default.jpg",
+        )
+        assertNull(baseCatalog.effectiveCoverUrl)
+
+        val withCustom = baseCatalog.copy(customCoverUrl = "https://example.com/user-chosen.jpg")
+        assertEquals("https://example.com/user-chosen.jpg", withCustom.effectiveCoverUrl)
+
+        val customPlaceNoAsset = baseCatalog.copy(thumbnailAsset = "")
+        assertEquals("https://example.com/wikimedia-default.jpg", customPlaceNoAsset.effectiveCoverUrl)
     }
 
     @Test

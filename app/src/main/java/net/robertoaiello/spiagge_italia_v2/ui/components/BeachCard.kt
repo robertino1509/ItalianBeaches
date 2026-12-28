@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.CardDefaults
@@ -47,6 +49,7 @@ fun BeachCard(
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
     weatherBadge: String? = null,
+    onToggleVisited: (() -> Unit)? = null,
 ) {
     val beach = item.beach
     val darkTheme = isSystemInDarkTheme()
@@ -67,8 +70,7 @@ fun BeachCard(
         ) {
             BeachThumbnailImage(
                 thumbnailAsset = beach.thumbnailAsset,
-                hdUrl = beach.coverImageUrl,
-                localPhotoPath = beach.localPhotoPath,
+                hdUrl = beach.effectiveCoverUrl,
                 contentDescription = beach.name,
                 modifier = Modifier
                     .size(84.dp)
@@ -217,14 +219,34 @@ fun BeachCard(
                 }
             }
 
-            IconButton(onClick = onToggleFavorite) {
-                Icon(
-                    imageVector = if (beach.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = stringResource(
-                        if (beach.isFavorite) R.string.action_remove_favorite else R.string.action_add_favorite,
-                    ),
-                    tint = if (beach.isFavorite) FavoriteCoral else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(
+                        imageVector = if (beach.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                        contentDescription = stringResource(
+                            if (beach.isFavorite) R.string.action_remove_favorite else R.string.action_add_favorite,
+                        ),
+                        tint = if (beach.isFavorite) FavoriteCoral else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (onToggleVisited != null) {
+                    IconButton(
+                        onClick = onToggleVisited,
+                        modifier = Modifier.size(40.dp),
+                    ) {
+                        Icon(
+                            imageVector = if (beach.isVisited) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                            contentDescription = stringResource(R.string.action_mark_visited),
+                            tint = if (beach.isVisited) FilterFreeSeafoam else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
     }

@@ -20,6 +20,7 @@ data class AllBeachesMapUiState(
     val visibleBeaches: List<BeachWithDistance> = emptyList(),
     val selectedRegionId: Int? = null,
     val favoritesOnly: Boolean = false,
+    val visitedOnly: Boolean = false,
     val selectedBeach: BeachWithDistance? = null,
     val cameraTarget: MapCameraTarget? = null,
 )
@@ -31,6 +32,7 @@ class AllBeachesMapViewModel(
 
     private val selectedRegionIdFlow = MutableStateFlow<Int?>(null)
     private val favoritesOnlyFlow = MutableStateFlow(false)
+    private val visitedOnlyFlow = MutableStateFlow(false)
     private val selectedBeachIdFlow = MutableStateFlow<Int?>(null)
     private val cameraTargetFlow = MutableStateFlow<MapCameraTarget?>(null)
     private var cameraRequestCounter = 0
@@ -38,14 +40,14 @@ class AllBeachesMapViewModel(
     val uiState: StateFlow<AllBeachesMapUiState> = combine(
         repository.observeRegions(),
         repository.observeAllBeaches(),
-        selectedRegionIdFlow,
-        favoritesOnlyFlow,
+        combine(selectedRegionIdFlow, favoritesOnlyFlow, visitedOnlyFlow, ::Triple),
         selectedBeachIdFlow,
-    ) { regions, allBeaches, regionId, favOnly, selectedId ->
+    ) { regions, allBeaches, (regionId, favOnly, visitedOnly), selectedId ->
         val filtered = allBeaches.filter { item ->
             val matchesRegion = regionId == null || item.beach.regionId == regionId
             val matchesFav = !favOnly || item.beach.isFavorite
-            matchesRegion && matchesFav
+            val matchesVisited = !visitedOnly || item.beach.isVisited
+            matchesRegion && matchesFav && matchesVisited
         }
         val selected = selectedId?.let { id -> allBeaches.find { it.beach.id == id } }
         AllBeachesMapUiState(
@@ -53,6 +55,7 @@ class AllBeachesMapViewModel(
             visibleBeaches = filtered,
             selectedRegionId = regionId,
             favoritesOnly = favOnly,
+            visitedOnly = visitedOnly,
             selectedBeach = selected,
             cameraTarget = cameraTargetFlow.value,
         )
@@ -89,6 +92,10 @@ class AllBeachesMapViewModel(
         favoritesOnlyFlow.value = !favoritesOnlyFlow.value
     }
 
+    fun toggleVisitedOnly() {
+        visitedOnlyFlow.value = !visitedOnlyFlow.value
+    }
+
     fun selectBeach(beachId: Int?) {
         selectedBeachIdFlow.value = beachId
     }
@@ -108,6 +115,12 @@ class AllBeachesMapViewModel(
     fun toggleFavorite(beachId: Int, currentFavorite: Boolean) {
         viewModelScope.launch {
             repository.toggleFavorite(beachId, currentFavorite)
+        }
+    }
+
+    fun toggleVisited(beachId: Int, currentVisited: Boolean) {
+        viewModelScope.launch {
+            repository.toggleVisited(beachId, currentVisited)
         }
     }
 

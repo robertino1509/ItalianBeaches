@@ -11,7 +11,8 @@ interface SpiaggeDao {
 
     @Query(
         """
-        SELECT r.*, COUNT(b.id) AS beach_count
+        SELECT r.*, COUNT(b.id) AS beach_count,
+               SUM(CASE WHEN b.is_visited = 1 THEN 1 ELSE 0 END) AS visited_count
         FROM regions r
         LEFT JOIN beaches b ON b.region_id = r.id
         GROUP BY r.id
@@ -68,14 +69,14 @@ interface SpiaggeDao {
         """
         SELECT * FROM beaches
         WHERE is_user_added = 0
-          AND (is_favorite = 1 OR user_rating > 0 OR user_notes != '' OR local_photo_path != '' OR is_visited = 1)
+          AND (is_favorite = 1 OR user_rating > 0 OR user_notes != '' OR local_photo_path != '' OR is_visited = 1 OR custom_cover_url != '')
         ORDER BY id ASC
         """,
     )
     suspend fun getUserCustomizedBeaches(): List<BeachEntity>
 
-    @Query("UPDATE beaches SET is_favorite = :isFavorite, user_rating = :rating, user_notes = :notes, is_visited = :isVisited WHERE id = :beachId")
-    suspend fun restoreUserEntry(beachId: Int, isFavorite: Boolean, rating: Int, notes: String, isVisited: Boolean = false)
+    @Query("UPDATE beaches SET is_favorite = :isFavorite, user_rating = :rating, user_notes = :notes, is_visited = :isVisited, custom_cover_url = :customCoverUrl, visited_at_epoch_ms = :visitedAtEpochMs WHERE id = :beachId")
+    suspend fun restoreUserEntry(beachId: Int, isFavorite: Boolean, rating: Int, notes: String, isVisited: Boolean = false, customCoverUrl: String = "", visitedAtEpochMs: Long = 0L)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertBeach(beach: BeachEntity)
@@ -95,8 +96,17 @@ interface SpiaggeDao {
     @Query("UPDATE beaches SET local_photo_path = :localPhotoPath WHERE id = :beachId")
     suspend fun updateLocalPhotoPath(beachId: Int, localPhotoPath: String)
 
-    @Query("UPDATE beaches SET is_visited = :isVisited WHERE id = :beachId")
-    suspend fun setVisited(beachId: Int, isVisited: Boolean)
+    @Query("UPDATE beaches SET is_visited = :isVisited, visited_at_epoch_ms = :visitedAtEpochMs WHERE id = :beachId")
+    suspend fun setVisited(beachId: Int, isVisited: Boolean, visitedAtEpochMs: Long = 0L)
+
+    @Query("UPDATE beaches SET visited_at_epoch_ms = :visitedAtEpochMs WHERE id = :beachId")
+    suspend fun updateVisitedAt(beachId: Int, visitedAtEpochMs: Long)
+
+    @Query("SELECT * FROM beaches WHERE is_visited = 1 ORDER BY name_it ASC")
+    fun observeVisitedBeaches(): Flow<List<BeachEntity>>
+
+    @Query("UPDATE beaches SET custom_cover_url = :customCoverUrl WHERE id = :beachId")
+    suspend fun updateCustomCoverUrl(beachId: Int, customCoverUrl: String)
 
     @Query("SELECT COUNT(*) FROM beaches WHERE is_visited = 1")
     fun observeVisitedCount(): Flow<Int>

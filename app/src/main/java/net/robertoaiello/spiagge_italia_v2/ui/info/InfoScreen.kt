@@ -57,6 +57,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.robertoaiello.spiagge_italia_v2.BuildConfig
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.data.local.DonationPromptManager
 import net.robertoaiello.spiagge_italia_v2.data.local.UserBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
 import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
@@ -272,7 +273,10 @@ fun InfoScreen(
                             color = Color.White.copy(alpha = 0.92f),
                         )
                         Button(
-                            onClick = { ExternalIntents.openUrl(context, paypalUrl) },
+                            onClick = {
+                                DonationPromptManager.markDonated(context)
+                                ExternalIntents.openUrl(context, paypalUrl)
+                            },
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Color.White,
@@ -287,7 +291,10 @@ fun InfoScreen(
                             )
                         }
                         OutlinedButton(
-                            onClick = { ExternalIntents.openUrl(context, gofundmeUrl) },
+                            onClick = {
+                                DonationPromptManager.markDonated(context)
+                                ExternalIntents.openUrl(context, gofundmeUrl)
+                            },
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.outlinedButtonColors(
                                 contentColor = Color.White,

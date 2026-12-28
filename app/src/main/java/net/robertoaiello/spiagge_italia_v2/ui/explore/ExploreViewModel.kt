@@ -207,6 +207,12 @@ class ExploreViewModel(
         }
     }
 
+    fun toggleVisited(beachId: Int, currentVisited: Boolean) {
+        viewModelScope.launch {
+            repository.toggleVisited(beachId, currentVisited)
+        }
+    }
+
     class Factory(
         private val repository: BeachRepository,
         private val locationProvider: LocationProvider,

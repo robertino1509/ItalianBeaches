@@ -25,13 +25,23 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.launch
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -50,6 +60,7 @@ import net.robertoaiello.spiagge_italia_v2.ui.detail.BeachDetailViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.explore.ExploreScreen
 import net.robertoaiello.spiagge_italia_v2.ui.explore.ExploreViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.favorites.FavoritesScreen
+import net.robertoaiello.spiagge_italia_v2.ui.favorites.FavoritesTab
 import net.robertoaiello.spiagge_italia_v2.ui.favorites.FavoritesViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.info.InfoScreen
 import net.robertoaiello.spiagge_italia_v2.ui.map.AllBeachesMapScreen
@@ -98,8 +109,52 @@ fun SpiaggeNavHost(container: AppContainer) {
         currentDestination?.hierarchy?.any { it.route == dest.route } == true
     }
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
+    var pendingFavoritesTab by remember { mutableStateOf<FavoritesTab?>(null) }
+
+    val navigateToFavoritesTab: (FavoritesTab) -> Unit = { tab ->
+        pendingFavoritesTab = tab
+        navController.navigate(Routes.FAVORITES) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    val showFavoriteAddedSnackbar: () -> Unit = {
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = context.getString(R.string.snackbar_added_to_favorites),
+                actionLabel = context.getString(R.string.snackbar_open_favorites),
+                duration = SnackbarDuration.Short,
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                navigateToFavoritesTab(FavoritesTab.SAVED)
+            }
+        }
+    }
+
+    val showVisitedAddedSnackbar: () -> Unit = {
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = context.getString(R.string.snackbar_marked_visited),
+                actionLabel = context.getString(R.string.snackbar_open_diary),
+                duration = SnackbarDuration.Short,
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                navigateToFavoritesTab(FavoritesTab.VISITED)
+            }
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
             if (showBottomBar && !isLandscape) {
                 NavigationBar(
@@ -197,6 +252,8 @@ fun SpiaggeNavHost(container: AppContainer) {
                     onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
                     onInfoClick = { navController.navigate(Routes.INFO) },
                     onAddBeachClick = { navController.navigate(Routes.addBeach()) },
+                    onFavoriteAdded = showFavoriteAddedSnackbar,
+                    onVisitedAdded = showVisitedAddedSnackbar,
                 )
             }
 
@@ -223,6 +280,8 @@ fun SpiaggeNavHost(container: AppContainer) {
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
                     onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
+                    onFavoriteAdded = showFavoriteAddedSnackbar,
+                    onVisitedAdded = showVisitedAddedSnackbar,
                 )
             }
 
@@ -234,6 +293,8 @@ fun SpiaggeNavHost(container: AppContainer) {
                     viewModel = vm,
                     onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
                     onInfoClick = { navController.navigate(Routes.INFO) },
+                    onFavoriteAdded = showFavoriteAddedSnackbar,
+                    onVisitedAdded = showVisitedAddedSnackbar,
                 )
             }
 
@@ -245,6 +306,10 @@ fun SpiaggeNavHost(container: AppContainer) {
                     viewModel = vm,
                     onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
                     onInfoClick = { navController.navigate(Routes.INFO) },
+                    onFavoriteAdded = showFavoriteAddedSnackbar,
+                    onVisitedAdded = showVisitedAddedSnackbar,
+                    pendingTab = pendingFavoritesTab,
+                    onPendingTabConsumed = { pendingFavoritesTab = null },
                 )
             }
 
@@ -260,6 +325,8 @@ fun SpiaggeNavHost(container: AppContainer) {
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
                     onEditBeach = { id -> navController.navigate(Routes.editBeach(id)) },
+                    onFavoriteAdded = showFavoriteAddedSnackbar,
+                    onVisitedAdded = showVisitedAddedSnackbar,
                 )
             }
 
