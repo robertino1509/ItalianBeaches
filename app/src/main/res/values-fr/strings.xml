@@ -133,7 +133,7 @@
     <string name="info_email_action">Contacter le développeur</string>
     <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
     <string name="info_github_action">Voir sur GitHub</string>
-    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches-Android</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches</string>
     <string name="info_support_title">Soutenir le projet</string>
     <string name="info_support_body">Si cette application vous est utile, vous pouvez faire un don libre via PayPal ou GoFundMe pour soutenir le projet et le développeur.</string>
     <string name="info_paypal_action">Faire un don PayPal</string>

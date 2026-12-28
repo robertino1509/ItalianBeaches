@@ -167,7 +167,7 @@ class PlaceLookupClient(
 
     companion object {
         private const val NOMINATIM_URL = "https://nominatim.openstreetmap.org/reverse"
-        private const val USER_AGENT = "SpiaggeItaliaAndroid/5.0 (https://github.com/robertino1509/ItalianBeaches-Android)"
+        private const val USER_AGENT = "SpiaggeItaliaAndroid/5.0 (https://github.com/robertino1509/ItalianBeaches)"
 
         private val ISO_REGION_MAP = mapOf(
             "IT-65" to "ABRUZZO",

@@ -1,11 +1,62 @@
-# Norme sulla privacy — Spiagge Italia
+# Privacy Policy — Spiagge Italia
+
+**Last updated:** December 28, 2026  
+**Developer:** Roberto Aiello (`robi.aiello@gmail.com`)  
+**Application:** Spiagge Italia (`net.robertoaiello.spiagge_italia_v2`)  
+**Repository:** https://github.com/robertino1509/ItalianBeaches
+
+---
+
+## 1. Overview
+**Spiagge Italia** is a free, open-source (MIT-licensed) Android application designed to work with no user accounts, no advertising, and no user tracking.
+
+- **No account required:** we do not collect your name, email address, phone number, or other personal identifiers.
+- **No ads and no profiling:** the app does not include advertising SDKs or analytics/tracking tools.
+- **No developer-operated servers:** your personal data is never sent to or stored on servers operated by the developer.
+
+## 2. Data Stored Locally on Your Device
+All user-created or customized information is stored **100% locally on your device** in the internal database (`Room`/`SQLite`) and local app storage:
+- **Favorite** beaches, **"Visited"** status, personal **ratings**, and **notes**;
+- custom **beaches or places added** manually by the user;
+- **personal photos** taken with the camera or selected from the device gallery.
+
+The **Backup & Restore** features (Lite or Full ZIP) read and write files only in folders explicitly chosen by you through the system file picker.
+
+## 3. App Permissions
+- **Location (`ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`) — optional:** used exclusively on-device to show your position on the map, calculate distances to beaches, and sort "Nearby" beaches. Location data is never logged or sent to developer servers. You can deny or revoke this permission anytime in Android Settings.
+- **Camera / Photo Picker:** used only when you explicitly choose to take or attach a photo to a beach. Photos remain stored locally on your device.
+- **Internet (`INTERNET`, `ACCESS_NETWORK_STATE`):** used only to load map tiles, weather data, public place info, and public images requested by the user.
+
+## 4. Third-Party Public Services
+To provide maps, weather, auto-fill, and public imagery, the app may query the following public services directly from your device:
+- **OpenStreetMap / Nominatim / Overpass API** and **MapLibre**: map display, place lookup, and nearby parking.
+- **Open-Meteo**: weather forecasts and sea conditions for the selected beach coordinates.
+- **Wikimedia Commons / Wikipedia**: free-license imagery and informational links.
+
+When querying these services, the respective provider receives your connection IP address and the requested coordinates/search terms under their own privacy policies.
+
+If you tap **"Report"** or the developer email link, the app simply opens your local email client (`mailto:`) with a pre-filled draft; nothing is sent without your explicit confirmation.
+
+## 5. Data Retention and Deletion
+Because all user data is stored locally on your device:
+- you can delete individual notes, photos, favorites, or user-added beaches inside the app;
+- you can erase all data anytime via **Android Settings → Apps → Spiagge Italia → Storage → Clear storage** or by uninstalling the app.
+
+## 6. Children's Privacy
+The app does not knowingly collect personal data from children or any other users.
+
+## 7. Contact
+For privacy questions or requests, contact:  
+**Roberto Aiello** — `robi.aiello@gmail.com`
+
+---
+
+# Norme sulla privacy — Spiagge Italia (Italiano)
 
 **Ultimo aggiornamento:** 28 dicembre 2026  
 **Sviluppatore:** Roberto Aiello (`robi.aiello@gmail.com`)  
 **Applicazione:** Spiagge Italia (`net.robertoaiello.spiagge_italia_v2`)  
-**Repository:** https://github.com/robertino1509/ItalianBeaches-Android
-
----
+**Repository:** https://github.com/robertino1509/ItalianBeaches
 
 ## 1. Principi generali
 **Spiagge Italia** è un'applicazione gratuita e open source (licenza MIT) progettata per funzionare senza registrazione, senza pubblicità e senza tracciamento degli utenti.
@@ -48,21 +99,3 @@ L'app non raccoglie consapevolmente dati personali da minori né da altri utenti
 ## 7. Contatti
 Per domande o richieste relative alla privacy puoi scrivere a:  
 **Roberto Aiello** — `robi.aiello@gmail.com`
-
----
-
-# Privacy Policy — Spiagge Italia (English)
-
-**Last updated:** December 28, 2026  
-**Developer:** Roberto Aiello (`robi.aiello@gmail.com`)  
-**Application:** Spiagge Italia (`net.robertoaiello.spiagge_italia_v2`)  
-**Repository:** https://github.com/robertino1509/ItalianBeaches-Android
-
-**Spiagge Italia** is a free, open-source (MIT-licensed) application with **no user accounts, no ads, no analytics/tracking SDKs, and no developer-operated servers**.
-
-- **Local-only user data:** favorites, visited status, personal ratings, notes, user-added beaches, personal photos, and local backup/restore files are stored **100% locally** on your device.
-- **Optional location permission:** used solely on-device to show your position on the map and find nearby beaches.
-- **Camera / Photo picker:** used only when you explicitly choose to take or attach a photo to a beach; photos remain stored locally.
-- **Public third-party APIs:** when browsing maps, weather, or public beach info, the app queries **OpenStreetMap / Nominatim / Overpass**, **Open-Meteo**, and **Wikimedia Commons / Wikipedia** directly from your device.
-- **Data deletion:** you can delete all local data anytime via Android App Settings ("Clear storage") or by uninstalling the app.
-- **Contact:** `robi.aiello@gmail.com`
