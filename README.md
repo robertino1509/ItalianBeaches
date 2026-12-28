@@ -1,6 +1,6 @@
 # Spiagge Italia
 
-![Spiagge Italia](store_assets/feature_graphic_1024x500.png)
+![Spiagge Italia](store_assets/en/feature_graphic_en_1024x500.png)
 
 **Spiagge Italia** is a free, ad-free, open-source Android app for discovering and tracking Italian beaches — with a full offline catalog, live weather and sea conditions, interactive maps, and a personal **Sea Diary**.
 
