@@ -9,3 +9,8 @@ captures/
 *.hprof
 *.jks
 *.keystore
+*.p12
+key1
+keystore.properties
+play_encrypted_private_key.zip
+*.pem
