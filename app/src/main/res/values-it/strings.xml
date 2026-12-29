@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Versione %1$s</string>
     <string name="info_catalog_title">Catalogo Spiagge Offline</string>
-    <string name="info_catalog_body">Include 1.291 spiagge in 15 regioni costiere italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
+    <string name="info_catalog_body">Include 1.397 spiagge di mare e lago in tutte le 20 regioni italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
     <string name="info_services_title">Dati Aperti e Servizi</string>
     <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API\n• Contenuti enciclopedici: Wikipedia (CC BY-SA 4.0)\n• Foto: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Sviluppatore e Licenza</string>
@@ -151,6 +151,7 @@
     <string name="sea_ligurian">Mar Ligure</string>
     <string name="sea_sardinia">Mar di Sardegna</string>
     <string name="sea_sicily">Mare di Sicilia</string>
+    <string name="sea_lake">Lago</string>
     <string name="tip_management_both">Spiaggia attrezzata e libera: disponibili sia stabilimenti balneari che tratti ad accesso gratuito.</string>
     <string name="tip_management_free">Spiaggia libera: consigliato portare ombrellone, acqua e il necessario per la giornata.</string>
     <string name="tip_management_serviced">Spiaggia attrezzata con stabilimenti balneari e servizi dedicati.</string>
@@ -259,7 +260,7 @@
     <string name="weather_filter_any">Qualsiasi meteo</string>
     <string name="filter_user_added">Personali</string>
     <string name="favorites_tab_saved">Preferiti (%1$d)</string>
-    <string name="favorites_tab_user_added">Aggiunte da te (%1$d)</string>
+    <string name="favorites_tab_user_added">Personali (%1$d)</string>
     <string name="empty_user_added_title">Nessun luogo aggiunto</string>
     <string name="empty_user_added_body">Tocca il pulsante + in Esplora per aggiungere spiagge e luoghi costieri personali.</string>
     <string name="action_pick_gallery">Galleria</string>
@@ -276,7 +277,7 @@
     <string name="autofill_empty">Nessun dato trovato per questo punto</string>
     <string name="action_recommend_today">Consigliami oggi</string>
     <string name="recommend_today_title">Spiagge consigliate oggi</string>
-    <string name="recommend_today_subtitle">Le 3 spiagge vicine con il meteo migliore e le condizioni del mare più favorevoli oggi:</string>
+    <string name="recommend_today_subtitle">Le 5 spiagge vicine con il meteo migliore e le condizioni del mare più favorevoli oggi:</string>
     <string name="recommend_today_unavailable">Impossibile verificare il meteo live al momento</string>
 
     <!-- Donation Prompt -->
@@ -343,4 +344,27 @@
     <string name="empty_trips_body">Tocca + per creare il tuo primo Diario di Viaggio e raccogliere spiagge, date e ricordi.</string>
     <string name="trip_delete_confirm_title">Eliminare il viaggio?</string>
     <string name="trip_delete_confirm_body">Vuoi davvero eliminare \"%1$s\" dal tuo Diario di Viaggio?</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">Salva coordinate</string>
+    <string name="coordinates_saved_toast">Coordinate salvate</string>
+    <string name="badge_user_edited">Modificata</string>
+    <string name="filter_personal_added">Aggiunte</string>
+    <string name="filter_personal_edited">Modificate</string>
+    <string name="add_beach_other_services_label">Altri servizi (opzionale)</string>
+    <string name="svc_bar">Bar</string>
+    <string name="svc_restaurants">Ristoranti</string>
+    <string name="svc_parking">Parcheggio</string>
+    <string name="svc_beach_clubs">Stabilimenti balneari</string>
+    <string name="svc_equipment_rental">Noleggio attrezzature</string>
+    <string name="svc_pedal_boat">Noleggio pedalò</string>
+    <string name="svc_boat_rental">Noleggio barche</string>
+    <string name="svc_hotels">Alberghi</string>
+    <string name="svc_camping">Campeggi</string>
+    <string name="svc_showers">Docce</string>
+    <string name="svc_lifeguard">Bagnino</string>
+    <string name="svc_kiosk">Chiosco</string>
+    <string name="svc_water_sports">Sport acquatici</string>
+    <string name="svc_dog_friendly">Accesso cani</string>
+    <string name="svc_wheelchair">Accessibile disabili</string>
 </resources>

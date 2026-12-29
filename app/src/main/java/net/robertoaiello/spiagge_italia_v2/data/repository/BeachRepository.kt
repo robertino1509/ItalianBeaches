@@ -60,6 +60,13 @@ class BeachRepository(
     fun observeUserAddedBeaches(): Flow<List<BeachWithDistance>> =
         combineWithLocation(dao.observeUserAddedBeaches())
 
+    fun observePersonalBeaches(): Flow<List<BeachWithDistance>> =
+        combineWithLocation(dao.observePersonalBeaches())
+
+    suspend fun updateBeachCoordinates(beachId: Int, latitude: Double, longitude: Double) {
+        dao.updateCoordinates(beachId, latitude, longitude)
+    }
+
     fun observeVisitedBeaches(): Flow<List<BeachWithDistance>> =
         combineWithLocation(dao.observeVisitedBeaches())
 
@@ -285,6 +292,7 @@ class BeachRepository(
         isVisited: Boolean = false,
         customCoverUrl: String = "",
         visitedAtEpochMs: Long = 0L,
+        servicesEn: String? = null,
     ): Int {
         val existing = if (id != null && id > 0) dao.getBeachById(id) else null
         val targetId = if (id != null && id > 0) {
@@ -295,6 +303,7 @@ class BeachRepository(
         val cleanName = name.trim()
         val cleanDesc = description.trim()
         val cleanServices = services.trim()
+        val cleanServicesEn = servicesEn?.trim()?.takeIf { it.isNotEmpty() } ?: cleanServices
         val updatedEntity = if (existing != null && !existing.isUserAdded) {
             existing.copy(
                 regionId = regionId,
@@ -311,7 +320,7 @@ class BeachRepository(
                 managementIt = managementIt,
                 managementEn = managementEn,
                 servicesIt = cleanServices,
-                servicesEn = cleanServices,
+                servicesEn = cleanServicesEn,
                 localPhotoPath = localPhotoPath,
                 customCoverUrl = customCoverUrl,
                 isUserEdited = true,
@@ -334,7 +343,7 @@ class BeachRepository(
                 managementIt = managementIt,
                 managementEn = managementEn,
                 servicesIt = cleanServices,
-                servicesEn = cleanServices,
+                servicesEn = cleanServicesEn,
                 thumbnailAsset = existing?.thumbnailAsset ?: "",
                 isFavorite = isFavorite,
                 userRating = userRating,

@@ -138,7 +138,7 @@ class ExploreViewModel(
         if (isRecommendingFlow.value) return
         viewModelScope.launch {
             isRecommendingFlow.value = true
-            val candidates = baseBeachesFlow.first().take(15)
+            val candidates = baseBeachesFlow.first().take(20)
             val evaluated = coroutineScope {
                 candidates.map { item ->
                     async {
@@ -156,7 +156,7 @@ class ExploreViewModel(
             }
             val top3 = evaluated
                 .sortedByDescending { it.score }
-                .take(3)
+                .take(5)
             isRecommendingFlow.value = false
             if (top3.isNotEmpty()) {
                 recommendationsFlow.value = top3

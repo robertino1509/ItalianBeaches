@@ -96,6 +96,12 @@ interface SpiaggeDao {
     @Query("SELECT * FROM beaches WHERE is_user_added = 1 ORDER BY name_it ASC")
     fun observeUserAddedBeaches(): Flow<List<BeachEntity>>
 
+    @Query("SELECT * FROM beaches WHERE is_user_added = 1 OR is_user_edited = 1 OR custom_cover_url != '' OR local_photo_path != '' ORDER BY name_it ASC")
+    fun observePersonalBeaches(): Flow<List<BeachEntity>>
+
+    @Query("UPDATE beaches SET latitude = :latitude, longitude = :longitude, is_user_edited = CASE WHEN is_user_added = 0 THEN 1 ELSE is_user_edited END WHERE id = :beachId")
+    suspend fun updateCoordinates(beachId: Int, latitude: Double, longitude: Double)
+
     @Query("UPDATE beaches SET local_photo_path = :localPhotoPath WHERE id = :beachId")
     suspend fun updateLocalPhotoPath(beachId: Int, localPhotoPath: String)
 

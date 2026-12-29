@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Catalogue de plages hors ligne</string>
-    <string name="info_catalog_body">Inclut 1 291 plages dans 15 régions côtières italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
+    <string name="info_catalog_body">Inclut 1 397 plages de mer et de lac dans les 20 régions italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
     <string name="info_services_title">Données ouvertes &amp; Services</string>
     <string name="info_services_body">• Cartes : MapLibre Native &amp; OpenStreetMap\n• Météo : Open-Meteo Forecast API\n• Notes encyclopédiques : Wikipédia (CC BY-SA 4.0)\n• Photos : Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Développeur &amp; Licence</string>
@@ -151,6 +151,7 @@
     <string name="sea_ligurian">Mer Ligure</string>
     <string name="sea_sardinia">Mer de Sardaigne</string>
     <string name="sea_sicily">Mer de Sicile</string>
+    <string name="sea_lake">Lac</string>
     <string name="tip_management_both">Zones aménagées et libres : établissements balnéaires à côté d\'espaces gratuits.</string>
     <string name="tip_management_free">Plage libre : apportez votre parasol, de l\'eau et le nécessaire pour la journée.</string>
     <string name="tip_management_serviced">Plage aménagée avec clubs de plage et équipements organisés.</string>
@@ -259,7 +260,7 @@
     <string name="weather_filter_any">Toute météo</string>
     <string name="filter_user_added">Personnels</string>
     <string name="favorites_tab_saved">Favoris (%1$d)</string>
-    <string name="favorites_tab_user_added">Ajoutés (%1$d)</string>
+    <string name="favorites_tab_user_added">Personnels (%1$d)</string>
     <string name="empty_user_added_title">Aucun lieu ajouté</string>
     <string name="empty_user_added_body">Appuyez sur le bouton + dans Explorer pour ajouter vos propres plages et lieux côtiers.</string>
     <string name="action_pick_gallery">Galerie</string>
@@ -276,7 +277,7 @@
     <string name="autofill_empty">Aucun détail trouvé pour ce point</string>
     <string name="action_recommend_today">Conseil du jour</string>
     <string name="recommend_today_title">Plages conseillées aujourd\'hui</string>
-    <string name="recommend_today_subtitle">Les 3 plages proches avec la meilleure météo et les conditions de mer les plus favorables :</string>
+    <string name="recommend_today_subtitle">Les 5 plages proches avec la meilleure météo et les conditions de mer les plus favorables :</string>
     <string name="recommend_today_unavailable">Impossible de vérifier la météo en direct</string>
 
     <!-- Donation Prompt -->
@@ -343,4 +344,27 @@
     <string name="empty_trips_body">Appuyez sur + pour créer votre premier Carnet de Voyage et regrouper plages, dates et souvenirs.</string>
     <string name="trip_delete_confirm_title">Supprimer le voyage ?</string>
     <string name="trip_delete_confirm_body">Voulez-vous vraiment supprimer \"%1$s\" de votre Carnet de Voyage ?</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">Enregistrer les coordonnées</string>
+    <string name="coordinates_saved_toast">Coordonnées enregistrées</string>
+    <string name="badge_user_edited">Modifiée</string>
+    <string name="filter_personal_added">Ajoutées</string>
+    <string name="filter_personal_edited">Modifiées</string>
+    <string name="add_beach_other_services_label">Autres services (optionnel)</string>
+    <string name="svc_bar">Bars</string>
+    <string name="svc_restaurants">Restaurants</string>
+    <string name="svc_parking">Parking</string>
+    <string name="svc_beach_clubs">Plages privées</string>
+    <string name="svc_equipment_rental">Location matériel</string>
+    <string name="svc_pedal_boat">Pédalos</string>
+    <string name="svc_boat_rental">Location bateaux</string>
+    <string name="svc_hotels">Hôtels</string>
+    <string name="svc_camping">Campings</string>
+    <string name="svc_showers">Douches</string>
+    <string name="svc_lifeguard">Maître-nageur</string>
+    <string name="svc_kiosk">Kiosque</string>
+    <string name="svc_water_sports">Sports nautiques</string>
+    <string name="svc_dog_friendly">Chiens acceptés</string>
+    <string name="svc_wheelchair">Accessible PMR</string>
 </resources>

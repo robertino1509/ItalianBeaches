@@ -162,6 +162,7 @@ class AddEditBeachViewModel(
         managementIt: String,
         managementEn: String,
         services: String,
+        servicesEn: String?,
         localPhotoPath: String,
         setPhotoAsCover: Boolean,
         onSaved: (Int) -> Unit,
@@ -202,8 +203,16 @@ class AddEditBeachViewModel(
                 isVisited = existing?.isVisited ?: false,
                 customCoverUrl = resolvedCustomCover,
                 visitedAtEpochMs = existing?.visitedAtEpochMs ?: 0L,
+                servicesEn = servicesEn,
             )
             onSaved(savedId)
+        }
+    }
+
+    fun saveCoordinatesImmediately(latitude: Double, longitude: Double) {
+        val existing = _uiState.value.existingBeach ?: return
+        viewModelScope.launch {
+            repository.updateBeachCoordinates(existing.id, latitude, longitude)
         }
     }
 
@@ -242,6 +251,49 @@ private val managementOptions = listOf(
     ManagementOption(R.string.filter_managed, "Attrezzata", "Serviced"),
     ManagementOption(R.string.management_both, "Libera / Attrezzata", "Free / Serviced"),
 )
+
+private data class ServiceOption(
+    val labelRes: Int,
+    val itName: String,
+    val enName: String,
+    val aliases: List<String> = emptyList(),
+)
+
+private val serviceOptions = listOf(
+    ServiceOption(R.string.svc_bar, "Bar", "Bars", listOf("Bar", "Bars")),
+    ServiceOption(R.string.svc_restaurants, "Ristoranti", "Restaurants", listOf("Ristorante")),
+    ServiceOption(R.string.svc_parking, "Parcheggio", "Parking", listOf("Parcheggi")),
+    ServiceOption(R.string.svc_beach_clubs, "Stabilimenti balneari", "Beach clubs", listOf("Beach service")),
+    ServiceOption(R.string.svc_equipment_rental, "Noleggio attrezzature", "Equipment rental"),
+    ServiceOption(R.string.svc_pedal_boat, "Noleggio pedalò", "Pedal boat rental"),
+    ServiceOption(R.string.svc_boat_rental, "Noleggio imbarcazioni", "Motorboat rental", listOf("Boat rental")),
+    ServiceOption(R.string.svc_hotels, "Alberghi", "Hotels", listOf("Hotel")),
+    ServiceOption(R.string.svc_camping, "Campeggi", "Campgrounds"),
+    ServiceOption(R.string.svc_showers, "Docce", "Showers"),
+    ServiceOption(R.string.svc_lifeguard, "Bagnino", "Lifeguard"),
+    ServiceOption(R.string.svc_kiosk, "Chiosco", "Kiosk", listOf("Chiosco bar")),
+    ServiceOption(R.string.svc_water_sports, "Sport acquatici", "Water sports"),
+    ServiceOption(R.string.svc_dog_friendly, "Accesso cani", "Dog-friendly"),
+    ServiceOption(R.string.svc_wheelchair, "Accessibile in sedia a rotelle", "Wheelchair accessible"),
+)
+
+private fun parseServicesIntoSelection(raw: String): Pair<Set<Int>, String> {
+    val selected = mutableSetOf<Int>()
+    val extras = mutableListOf<String>()
+    for (token in raw.split(",").map { it.trim() }.filter { it.isNotEmpty() }) {
+        val matchIdx = serviceOptions.indexOfFirst { opt ->
+            opt.itName.equals(token, ignoreCase = true) ||
+                opt.enName.equals(token, ignoreCase = true) ||
+                opt.aliases.any { it.equals(token, ignoreCase = true) }
+        }
+        if (matchIdx >= 0) {
+            selected.add(matchIdx)
+        } else {
+            extras.add(token)
+        }
+    }
+    return selected to extras.joinToString(", ")
+}
 
 internal data class AutofillTextState(
     val name: String,
@@ -299,6 +351,7 @@ fun AddEditBeachScreen(
     var nameEditedManually by remember { mutableStateOf(false) }
     var descriptionEditedManually by remember { mutableStateOf(false) }
     var services by remember { mutableStateOf("") }
+    var selectedServiceIndices by remember { mutableStateOf(emptySet<Int>()) }
     var selectedRegion by remember { mutableStateOf<Region?>(null) }
     var regionMenuExpanded by remember { mutableStateOf(false) }
     var selectedTypeIndex by remember { mutableIntStateOf(0) }
@@ -374,7 +427,9 @@ fun AddEditBeachScreen(
                 description = existing.description
                 nameEditedManually = existing.name.isNotBlank()
                 descriptionEditedManually = existing.description.isNotBlank()
-                services = existing.services
+                val (parsedIndices, extraServices) = parseServicesIntoSelection(existing.services)
+                selectedServiceIndices = parsedIndices
+                services = extraServices
                 selectedRegion = state.regions.firstOrNull { it.id == existing.regionId }
                     ?: state.regions.firstOrNull()
                 selectedTypeIndex = typeOptions.indexOfFirst {
@@ -724,10 +779,34 @@ fun AddEditBeachScreen(
                 }
             }
 
+            Text(
+                text = stringResource(R.string.detail_services),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                serviceOptions.forEachIndexed { index, opt ->
+                    val isSelected = index in selectedServiceIndices
+                    FilterChip(
+                        selected = isSelected,
+                        onClick = {
+                            selectedServiceIndices = if (isSelected) {
+                                selectedServiceIndices - index
+                            } else {
+                                selectedServiceIndices + index
+                            }
+                        },
+                        label = { Text(stringResource(opt.labelRes)) },
+                    )
+                }
+            }
+
             OutlinedTextField(
                 value = services,
                 onValueChange = { services = it },
-                label = { Text(stringResource(R.string.add_beach_services_label)) },
+                label = { Text(stringResource(R.string.add_beach_other_services_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
@@ -868,6 +947,13 @@ fun AddEditBeachScreen(
                     }
                     val typeOpt = typeOptions[selectedTypeIndex]
                     val mgmtOpt = managementOptions[selectedMgmtIndex]
+                    val extraTokens = services.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+                    val servicesItJoined = (selectedServiceIndices.sorted().map { serviceOptions[it].itName } + extraTokens)
+                        .distinct()
+                        .joinToString(", ")
+                    val servicesEnJoined = (selectedServiceIndices.sorted().map { serviceOptions[it].enName } + extraTokens)
+                        .distinct()
+                        .joinToString(", ")
                     viewModel.saveBeach(
                         region = region,
                         name = name,
@@ -879,7 +965,8 @@ fun AddEditBeachScreen(
                         typeEn = typeOpt.typeEn,
                         managementIt = mgmtOpt.mgmtIt,
                         managementEn = mgmtOpt.mgmtEn,
-                        services = services,
+                        services = servicesItJoined,
+                        servicesEn = servicesEnJoined,
                         localPhotoPath = localPhotoPath,
                         setPhotoAsCover = setPhotoAsCover,
                         onSaved = { id ->
@@ -956,9 +1043,16 @@ fun AddEditBeachScreen(
                 cameraRequestKey++
                 cameraTarget = MapCameraTarget(latitude, longitude, 15.0, cameraRequestKey)
                 showFullScreenMap = false
-                if (!isEditing) {
+                if (isEditing) {
+                    viewModel.saveCoordinatesImmediately(latitude, longitude)
+                } else {
                     triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
                 }
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.coordinates_saved_toast),
+                    Toast.LENGTH_SHORT,
+                ).show()
             },
             onDismiss = { showFullScreenMap = false },
         )
@@ -1067,7 +1161,7 @@ private fun FullScreenMapPickerDialog(
                         ) {
                             Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text(stringResource(R.string.action_confirm_location))
+                            Text(stringResource(R.string.action_save_coordinates))
                         }
                     }
                 }

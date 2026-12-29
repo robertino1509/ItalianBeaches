@@ -62,6 +62,9 @@ data class Beach(
             .filter { it.isNotEmpty() }
             .toList()
 
+    val isCatalogCustomized: Boolean
+        get() = !isUserAdded && (isUserEdited || customCoverUrl.isNotBlank() || localPhotoPath.isNotBlank())
+
     val effectiveCoverUrl: String?
         get() = when {
             customCoverUrl.isNotBlank() -> customCoverUrl

@@ -158,6 +158,20 @@ fun BeachCard(
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
                         }
+                    } else if (beach.isCatalogCustomized) {
+                        Surface(
+                            color = FilterAllOcean.copy(alpha = if (darkTheme) 0.24f else 0.14f),
+                            shape = RoundedCornerShape(8.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.badge_user_edited),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (darkTheme) Color.White.copy(alpha = 0.92f) else FilterAllOcean,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            )
+                        }
                     }
 
                     if (!weatherBadge.isNullOrBlank()) {

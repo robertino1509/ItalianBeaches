@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Versión %1$s</string>
     <string name="info_catalog_title">Catálogo offline de playas</string>
-    <string name="info_catalog_body">Incluye 1.291 playas en 15 regiones costeras italianas, disponibles sin conexión con descripciones, coordenadas GPS y favoritos.</string>
+    <string name="info_catalog_body">Incluye 1.397 playas de mar y lago en las 20 regiones italianas, disponibles sin conexión con descripciones, coordenadas GPS y favoritos.</string>
     <string name="info_services_title">Datos abiertos y servicios</string>
     <string name="info_services_body">• Mapas: MapLibre Native &amp; OpenStreetMap\n• Tiempo: Open-Meteo Forecast API\n• Notas enciclopédicas: Wikipedia (CC BY-SA 4.0)\n• Fotos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Desarrollador y licencia</string>
@@ -151,6 +151,7 @@
     <string name="sea_ligurian">Mar de Liguria</string>
     <string name="sea_sardinia">Mar de Cerdeña</string>
     <string name="sea_sicily">Mar de Sicilia</string>
+    <string name="sea_lake">Lago</string>
     <string name="tip_management_both">Zonas con servicios y zonas libres: balnearios junto a tramos de acceso gratuito.</string>
     <string name="tip_management_free">Playa de acceso libre: lleva tu propia sombrilla, agua y lo necesario para el día.</string>
     <string name="tip_management_serviced">Playa equipada con clubes de playa e instalaciones organizadas.</string>
@@ -259,7 +260,7 @@
     <string name="weather_filter_any">Cualquier tiempo</string>
     <string name="filter_user_added">Personales</string>
     <string name="favorites_tab_saved">Guardadas (%1$d)</string>
-    <string name="favorites_tab_user_added">Añadidas (%1$d)</string>
+    <string name="favorites_tab_user_added">Personales (%1$d)</string>
     <string name="empty_user_added_title">Aún no has añadido lugares</string>
     <string name="empty_user_added_body">Toca el botón + en Explorar para añadir tus propias playas y rincones costeros.</string>
     <string name="action_pick_gallery">Galería</string>
@@ -276,7 +277,7 @@
     <string name="autofill_empty">No se encontraron detalles para este punto</string>
     <string name="action_recommend_today">Recomendar hoy</string>
     <string name="recommend_today_title">Playas recomendadas hoy</string>
-    <string name="recommend_today_subtitle">Las 3 playas cercanas con mejor tiempo y mejores condiciones del mar hoy:</string>
+    <string name="recommend_today_subtitle">Las 5 playas cercanas con mejor tiempo y mejores condiciones del mar hoy:</string>
     <string name="recommend_today_unavailable">No se pudo comprobar el tiempo en vivo ahora</string>
 
     <!-- Donation Prompt -->
@@ -343,4 +344,27 @@
     <string name="empty_trips_body">Toca + para crear tu primer Diario de Viaje y guardar playas, fechas y recuerdos.</string>
     <string name="trip_delete_confirm_title">¿Eliminar viaje?</string>
     <string name="trip_delete_confirm_body">¿Seguro que quieres eliminar \"%1$s\" de tu Diario de Viaje?</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">Guardar coordenadas</string>
+    <string name="coordinates_saved_toast">Coordenadas guardadas</string>
+    <string name="badge_user_edited">Editada</string>
+    <string name="filter_personal_added">Añadidas</string>
+    <string name="filter_personal_edited">Editadas</string>
+    <string name="add_beach_other_services_label">Otros servicios (opcional)</string>
+    <string name="svc_bar">Bares</string>
+    <string name="svc_restaurants">Restaurantes</string>
+    <string name="svc_parking">Aparcamiento</string>
+    <string name="svc_beach_clubs">Chiringuitos</string>
+    <string name="svc_equipment_rental">Alquiler de equipo</string>
+    <string name="svc_pedal_boat">Hidropedales</string>
+    <string name="svc_boat_rental">Alquiler de barcos</string>
+    <string name="svc_hotels">Hoteles</string>
+    <string name="svc_camping">Campings</string>
+    <string name="svc_showers">Duchas</string>
+    <string name="svc_lifeguard">Socorrista</string>
+    <string name="svc_kiosk">Quiosco</string>
+    <string name="svc_water_sports">Deportes acuáticos</string>
+    <string name="svc_dog_friendly">Apto para perros</string>
+    <string name="svc_wheelchair">Accesible</string>
 </resources>

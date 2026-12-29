@@ -26,7 +26,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -502,7 +504,10 @@ fun ExploreScreen(
             onDismissRequest = viewModel::dismissRecommendation,
             title = { Text(stringResource(R.string.recommend_today_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     Text(
                         text = stringResource(R.string.recommend_today_subtitle),
                         style = MaterialTheme.typography.bodySmall,
@@ -518,6 +523,12 @@ fun ExploreScreen(
                                 String.format(Locale.US, " · %.0f°C", temp)
                             }.orEmpty()
                             String.format(Locale.US, "%s (%.1fm)%s", stateText, wave, waterPart)
+                        }
+                        val (podiumColor, podiumLabel) = when (index) {
+                            0 -> Color(0xFFD4AF37) to "🥇 #1"
+                            1 -> Color(0xFF78909C) to "🥈 #2"
+                            2 -> Color(0xFFB87333) to "🥉 #3"
+                            else -> MaterialTheme.colorScheme.secondary to "#${index + 1}"
                         }
                         ElevatedCard(
                             onClick = {
@@ -548,13 +559,13 @@ fun ExploreScreen(
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(6.dp),
-                                        color = MaterialTheme.colorScheme.primary,
+                                        color = podiumColor,
                                         modifier = Modifier
                                             .align(Alignment.TopStart)
                                             .padding(2.dp),
                                     ) {
                                         Text(
-                                            text = "#${index + 1}",
+                                            text = podiumLabel,
                                             style = MaterialTheme.typography.labelSmall,
                                             color = Color.White,
                                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),

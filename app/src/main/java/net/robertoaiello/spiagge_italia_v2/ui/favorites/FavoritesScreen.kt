@@ -429,9 +429,12 @@ fun FavoritesScreen(
                     FavoritesControlsBar(
                         beachesCount = state.beaches.size,
                         showYearFilter = state.selectedTab == FavoritesTab.VISITED,
+                        showPersonalFilters = state.selectedTab == FavoritesTab.USER_ADDED,
+                        personalSubFilter = state.personalSubFilter,
                         groupVisitedByYear = state.groupVisitedByYear,
                         groupByRegion = state.groupByRegion,
                         sortMode = state.sortMode,
+                        onTogglePersonalSubFilter = viewModel::togglePersonalSubFilter,
                         onToggleGroupByYear = viewModel::toggleGroupByYear,
                         onToggleGroupByRegion = viewModel::toggleGroupByRegion,
                         onSortSelected = viewModel::onSortChange,
@@ -801,9 +804,12 @@ private fun VisitedDiaryStatsCard(
 private fun FavoritesControlsBar(
     beachesCount: Int,
     showYearFilter: Boolean,
+    showPersonalFilters: Boolean,
+    personalSubFilter: PersonalSubFilter,
     groupVisitedByYear: Boolean,
     groupByRegion: Boolean,
     sortMode: net.robertoaiello.spiagge_italia_v2.domain.model.BeachSortMode,
+    onTogglePersonalSubFilter: (PersonalSubFilter) -> Unit,
     onToggleGroupByYear: () -> Unit,
     onToggleGroupByRegion: () -> Unit,
     onSortSelected: (net.robertoaiello.spiagge_italia_v2.domain.model.BeachSortMode) -> Unit,
@@ -861,6 +867,44 @@ private fun FavoritesControlsBar(
                         selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
                     ),
                 )
+            }
+            if (showPersonalFilters) {
+                item(key = "personal_added") {
+                    FilterChip(
+                        selected = personalSubFilter == PersonalSubFilter.ADDED,
+                        onClick = { onTogglePersonalSubFilter(PersonalSubFilter.ADDED) },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.filter_personal_added),
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
+                }
+                item(key = "personal_edited") {
+                    FilterChip(
+                        selected = personalSubFilter == PersonalSubFilter.EDITED,
+                        onClick = { onTogglePersonalSubFilter(PersonalSubFilter.EDITED) },
+                        label = {
+                            Text(
+                                text = stringResource(R.string.filter_personal_edited),
+                                maxLines = 1,
+                                softWrap = false,
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
+                }
             }
             if (showYearFilter) {
                 item(key = "group_by_year") {

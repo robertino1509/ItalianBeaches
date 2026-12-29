@@ -1,6 +1,6 @@
 # Privacy Policy — Spiagge Italia
 
-**Last updated:** December 28, 2026  
+**Last updated:** December 29, 2026  
 **Developer:** Roberto Aiello (`robi.aiello@gmail.com`)  
 **Application:** Spiagge Italia (`net.robertoaiello.spiagge_italia_v2`)  
 **Repository:** https://github.com/robertino1509/ItalianBeaches
@@ -16,8 +16,9 @@
 
 ## 2. Data Stored Locally on Your Device
 All user-created or customized information is stored **100% locally on your device** in the internal database (`Room`/`SQLite`) and local app storage:
-- **Favorite** beaches, **"Visited"** status, personal **ratings**, and **notes**;
-- custom **beaches or places added** manually by the user;
+- **Favorite** beaches, **"Visited"** status with multi-date **visit history**, personal **ratings**, and **notes**;
+- **Travel Diary** trips (titles, dates, notes, cover photos, and linked beach stops);
+- custom **beaches or places added** manually, as well as **user edits** and **custom cover photos** on existing catalog beaches;
 - **personal photos** taken with the camera or selected from the device gallery.
 
 The **Backup & Restore** features (Lite or Full ZIP) read and write files only in folders explicitly chosen by you through the system file picker.
@@ -35,7 +36,7 @@ To provide maps, weather, auto-fill, and public imagery, the app may query the f
 
 When querying these services, the respective provider receives your connection IP address and the requested coordinates/search terms under their own privacy policies.
 
-If you tap **"Report"** or the developer email link, the app simply opens your local email client (`mailto:`) with a pre-filled draft; nothing is sent without your explicit confirmation.
+If you tap **"Report"**, the developer email link, or the optional **PayPal / GoFundMe** support links, the app simply opens your local email client (`mailto:`) or external browser; nothing is sent without your explicit action.
 
 ## 5. Data Retention and Deletion
 Because all user data is stored locally on your device:
@@ -53,7 +54,7 @@ For privacy questions or requests, contact:
 
 # Norme sulla privacy — Spiagge Italia (Italiano)
 
-**Ultimo aggiornamento:** 28 dicembre 2026  
+**Ultimo aggiornamento:** 29 dicembre 2026  
 **Sviluppatore:** Roberto Aiello (`robi.aiello@gmail.com`)  
 **Applicazione:** Spiagge Italia (`net.robertoaiello.spiagge_italia_v2`)  
 **Repository:** https://github.com/robertino1509/ItalianBeaches
@@ -67,8 +68,9 @@ For privacy questions or requests, contact:
 
 ## 2. Dati salvati localmente sul dispositivo
 Tutte le informazioni create o personalizzate dall'utente vengono salvate **esclusivamente nella memoria locale del dispositivo** tramite database interno (`Room`/`SQLite`) e archivio locale:
-- spiagge salvate tra i **Preferiti**, stato **"Visitata"**, **valutazioni** personali e **note**;
-- nuove **spiagge o luoghi aggiunti** manualmente dall'utente;
+- spiagge salvate tra i **Preferiti**, stato **"Visitata"** con **storico visite multi-data**, **valutazioni** personali e **note**;
+- **Diario di Viaggio** (viaggi con titoli, date, note, copertine e tappe collegate);
+- nuove **spiagge o luoghi aggiunti** manualmente, oltre a **modifiche personali** e **copertine personalizzate** su spiagge esistenti del catalogo;
 - **foto personali** scattate o selezionate dalla galleria dell'utente.
 
 Le funzioni di **Backup e Ripristino** (Lite o Completo in formato ZIP) generano e leggono file solo nelle cartelle scelte manualmente dall'utente sul dispositivo (es. tramite il selettore file di sistema).
@@ -86,7 +88,7 @@ Per offrire mappe, meteo, autocompletamento e foto pubbliche, l'app può interro
 
 Quando l'app invia una richiesta a questi servizi, il rispettivo fornitore riceve l'indirizzo IP della connessione e le coordinate/termini di ricerca necessari a rispondere, secondo le rispettive informative sulla privacy.
 
-Se premi il pulsante **"Segnala"** o il link email nelle informazioni, l'app apre semplicemente la tua app di posta elettronica (`mailto:`) con un messaggio precompilato: l'invio avviene solo su tua conferma esplicita.
+Se premi il pulsante **"Segnala"**, il link email nelle informazioni o i link facoltativi di supporto (**PayPal / GoFundMe**), l'app apre semplicemente la tua app di posta (`mailto:`) o il browser esterno: nulla viene inviato senza una tua azione esplicita.
 
 ## 5. Conservazione e cancellazione dei dati
 Poiché tutti i dati personali risiedono solo sul tuo dispositivo:

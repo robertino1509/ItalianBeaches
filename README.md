@@ -2,21 +2,22 @@
 
 ![Spiagge Italia](store_assets/en/feature_graphic_en_1024x500.png)
 
-**Spiagge Italia** is a free, ad-free, open-source Android app for discovering and tracking Italian beaches — with a full offline catalog, live weather and sea conditions, interactive maps, and a personal **Sea Diary**.
+**Spiagge Italia** is a free, ad-free, open-source Android app for discovering and tracking Italian beaches — with a full offline catalog, live weather and sea conditions, interactive maps, a **Sea Diary**, and a customizable **Travel Diary**.
 
 ---
 
 ## Key Features
 
-- **Offline Beach Catalog:** Over 1,291 Italian beaches across coastal regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
+- **Offline Beach Catalog:** Nearly 1,400 Italian sea and lake beaches across all 20 regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
 - **Interactive Map:** Powered by MapLibre Native & OpenStreetMap with marker clustering, region quick-jump chips, *Favorites only* and *Visited only* filters, distance sorting, and one-tap navigation.
-- **Live Weather & Sea Conditions:** Real-time air temperature, wind, wave height, sea surface temperature, and sea state via Open-Meteo, plus *Recommend today* (top 3 nearby beaches scored by live conditions) and *Sunny* / *Calm sea* filters.
+- **Live Weather & Sea Conditions:** Real-time air temperature, wind, wave height, sea surface temperature, and sea state via Open-Meteo, plus *Recommend today* (Top 5 nearby beaches scored by live conditions with a visual 🥇🥈🥉 podium) and *Sunny* / *Calm sea* filters.
+- **Travel Diary (`Trips` tab):** Create customizable trips with title, start/end dates, custom cover photo, and free notes, link beaches as stops with per-stop notes, and share your itinerary.
 - **Sea Diary & Favorites:**
-  - Three sub-tabs: **Favorites**, **Visited**, and **Added by you**.
-  - **1-tap Visited toggle** on beach cards, map previews, and detail toolbar — silently records the visit date (editable or clearable anytime via DatePicker).
+  - Three sub-tabs: **Favorites**, **Visited**, and **Personal** (showing both user-added beaches and customized/edited catalog beaches, with quick *Added* / *Edited* filters).
+  - **1-tap Visited toggle** on beach cards, map previews, and detail toolbar — silently records the visit date, plus full **multi-date visit history** (*Add visit* with date + optional note) in each beach's detail screen.
   - **Per-region & national progress:** Regional progress badges and bars in Regions, a dedicated *Regional Diary* card, overall *Sea Diary* statistics with explored seas (`N/6`), clickable region filters, grouping *By region* or *By year*, and text summary sharing.
-- **Custom Places & Personal Photos:** Add your own beaches and coastal spots with map tap + automatic place lookup, attach camera or gallery photos offline, and set any personal or Wikimedia photo as a custom cover (or restore the default local HD cover).
-- **Backup & Restore:** Export and restore favorites, ratings, notes, visited flags/dates, custom covers, and user-added places via **Lite Backup (JSON)** or **Full Backup (ZIP including all personal photos)** with automatic format detection.
+- **Custom Places, Beach Editing & Personal Photos:** Add new coastal spots or edit existing catalog beaches using selectable service chips, a **full-screen map picker** (*Save coordinates*), offline camera/gallery photos, and 1-tap custom cover selection (or restore the default local HD cover).
+- **Backup & Restore:** Export and restore favorites, ratings, notes, multi-date visit history, Travel Diary trips & stops, edited catalog beaches, custom covers, and user-added places via **Lite Backup (JSON)** or **Full Backup (ZIP including all personal photos)** with automatic format detection.
 - **5 Languages:** Localized in **Italian**, **English**, **German**, **Spanish**, and **French**.
 
 ---
@@ -24,7 +25,7 @@
 ## Tech Stack
 
 - **Language & UI:** Kotlin, Jetpack Compose, Material 3 (adaptive portrait & landscape layouts)
-- **Local Storage:** Room (`v16` with incremental migrations) + pre-packaged SQLite database
+- **Local Storage:** Room (`v17` with incremental migrations) + pre-packaged SQLite database
 - **Async & Architecture:** Kotlin Coroutines, StateFlow, ViewModel, Navigation Compose
 - **Maps & Networking:** MapLibre Android SDK, OkHttp, Kotlinx Serialization, Coil
 

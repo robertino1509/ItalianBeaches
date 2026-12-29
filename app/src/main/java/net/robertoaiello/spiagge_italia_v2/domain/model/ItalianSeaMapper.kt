@@ -25,6 +25,12 @@ object ItalianSeaMapper {
         val prov = province.trim().uppercase()
 
         return when {
+            reg.contains("lombardia") ||
+                reg.contains("piemonte") ||
+                reg.contains("trentino") ||
+                reg.contains("umbria") ||
+                reg.contains("aosta") ||
+                prov == "BL" -> R.string.sea_lake
             reg.contains("liguria") -> R.string.sea_ligurian
             reg.contains("veneto") ||
                 reg.contains("friuli") ||
