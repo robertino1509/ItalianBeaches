@@ -1,8 +1,11 @@
 package net.robertoaiello.spiagge_italia_v2.domain.model
 
 import net.robertoaiello.spiagge_italia_v2.data.local.BeachEntity
+import net.robertoaiello.spiagge_italia_v2.data.local.BeachVisitEntity
 import net.robertoaiello.spiagge_italia_v2.data.local.RegionEntity
 import net.robertoaiello.spiagge_italia_v2.data.local.RegionWithCount
+import net.robertoaiello.spiagge_italia_v2.data.local.TripEntity
+import net.robertoaiello.spiagge_italia_v2.data.local.TripStopEntity
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCategory
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCondition
 import java.io.File
@@ -51,6 +54,7 @@ data class Beach(
     val isVisited: Boolean = false,
     val customCoverUrl: String = "",
     val visitedAtEpochMs: Long = 0L,
+    val isUserEdited: Boolean = false,
 ) {
     val localPhotoPaths: List<String>
         get() = localPhotoPath.lineSequence()
@@ -264,5 +268,72 @@ fun BeachEntity.toDomain(locale: Locale = Locale.getDefault()): Beach {
         isVisited = isVisited,
         customCoverUrl = customCoverUrl,
         visitedAtEpochMs = visitedAtEpochMs,
+        isUserEdited = isUserEdited,
     )
 }
+
+data class BeachVisit(
+    val id: Long,
+    val beachId: Int,
+    val visitedAtEpochMs: Long,
+    val note: String,
+)
+
+data class Trip(
+    val id: Long,
+    val title: String,
+    val startDateEpochMs: Long = 0L,
+    val endDateEpochMs: Long = 0L,
+    val notes: String = "",
+    val coverPhotoPath: String = "",
+    val createdAtEpochMs: Long = 0L,
+)
+
+data class TripStop(
+    val id: Long,
+    val tripId: Long,
+    val beachId: Int,
+    val stopOrder: Int,
+    val visitedAtEpochMs: Long,
+    val note: String,
+)
+
+data class TripSummary(
+    val trip: Trip,
+    val stopCount: Int,
+    val previewBeach: Beach?,
+)
+
+data class TripStopWithBeach(
+    val stop: TripStop,
+    val beach: Beach,
+)
+
+fun BeachVisitEntity.toDomain(): BeachVisit =
+    BeachVisit(
+        id = id,
+        beachId = beachId,
+        visitedAtEpochMs = visitedAtEpochMs,
+        note = note,
+    )
+
+fun TripEntity.toDomain(): Trip =
+    Trip(
+        id = id,
+        title = title,
+        startDateEpochMs = startDateEpochMs,
+        endDateEpochMs = endDateEpochMs,
+        notes = notes,
+        coverPhotoPath = coverPhotoPath,
+        createdAtEpochMs = createdAtEpochMs,
+    )
+
+fun TripStopEntity.toDomain(): TripStop =
+    TripStop(
+        id = id,
+        tripId = tripId,
+        beachId = beachId,
+        stopOrder = stopOrder,
+        visitedAtEpochMs = visitedAtEpochMs,
+        note = note,
+    )

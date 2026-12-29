@@ -8,8 +8,14 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [RegionEntity::class, BeachEntity::class],
-    version = 16,
+    entities = [
+        RegionEntity::class,
+        BeachEntity::class,
+        BeachVisitEntity::class,
+        TripEntity::class,
+        TripStopEntity::class,
+    ],
+    version = 17,
     exportSchema = false,
 )
 abstract class SpiaggeDatabase : RoomDatabase() {
@@ -111,6 +117,56 @@ abstract class SpiaggeDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE beaches ADD COLUMN is_user_edited INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS beach_visits (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        beach_id INTEGER NOT NULL,
+                        visited_at_epoch_ms INTEGER NOT NULL DEFAULT 0,
+                        note TEXT NOT NULL DEFAULT ''
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_beach_visits_beach_id ON beach_visits (beach_id)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS trips (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        title TEXT NOT NULL,
+                        start_date_epoch_ms INTEGER NOT NULL DEFAULT 0,
+                        end_date_epoch_ms INTEGER NOT NULL DEFAULT 0,
+                        notes TEXT NOT NULL DEFAULT '',
+                        cover_photo_path TEXT NOT NULL DEFAULT '',
+                        created_at_epoch_ms INTEGER NOT NULL DEFAULT 0
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS trip_stops (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        trip_id INTEGER NOT NULL,
+                        beach_id INTEGER NOT NULL,
+                        stop_order INTEGER NOT NULL DEFAULT 0,
+                        visited_at_epoch_ms INTEGER NOT NULL DEFAULT 0,
+                        note TEXT NOT NULL DEFAULT ''
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_trip_stops_trip_id ON trip_stops (trip_id)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_trip_stops_beach_id ON trip_stops (beach_id)")
+                db.execSQL(
+                    """
+                    INSERT INTO beach_visits (beach_id, visited_at_epoch_ms, note)
+                    SELECT id, visited_at_epoch_ms, '' FROM beaches WHERE is_visited = 1
+                    """.trimIndent(),
+                )
+            }
+        }
+
         fun build(context: Context): SpiaggeDatabase =
             Room.databaseBuilder(
                 context.applicationContext,
@@ -118,7 +174,7 @@ abstract class SpiaggeDatabase : RoomDatabase() {
                 DB_NAME,
             )
                 .createFromAsset(ASSET_PATH)
-                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
+                .addMigrations(MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17)
                 .fallbackToDestructiveMigration()
                 .build()
     }

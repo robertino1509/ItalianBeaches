@@ -168,7 +168,7 @@ fun BeachDetailScreen(
                                         )
                                     },
                                 )
-                                if (beach.isUserAdded && onEditBeach != null) {
+                                if (onEditBeach != null) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.action_edit_beach)) },
                                         leadingIcon = {
@@ -179,6 +179,8 @@ fun BeachDetailScreen(
                                             onEditBeach(beach.id)
                                         },
                                     )
+                                }
+                                if (beach.isUserAdded) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.action_delete_beach)) },
                                         leadingIcon = {
@@ -269,12 +271,27 @@ fun BeachDetailScreen(
                     when (selectedTab) {
                         0 -> DescriptionTab(
                             detail = detail,
+                            visits = state.visits,
+                            trips = state.trips,
                             onRatingSelect = viewModel::setRating,
                             onToggleVisited = {
                                 if (!beach.isVisited) onVisitedAdded()
                                 viewModel.toggleVisited()
                             },
                             onSetVisitedDate = viewModel::setVisitedDate,
+                            onAddVisit = { dateMs, note ->
+                                viewModel.addVisit(dateMs, note)
+                                Toast.makeText(context, context.getString(R.string.visit_added_toast), Toast.LENGTH_SHORT).show()
+                            },
+                            onDeleteVisit = viewModel::deleteVisit,
+                            onAddToTrip = { tripId ->
+                                viewModel.addToTrip(tripId)
+                                Toast.makeText(context, context.getString(R.string.trip_stop_added_toast), Toast.LENGTH_SHORT).show()
+                            },
+                            onCreateTripAndAdd = { title ->
+                                viewModel.createTripAndAddBeach(title)
+                                Toast.makeText(context, context.getString(R.string.trip_stop_added_toast), Toast.LENGTH_SHORT).show()
+                            },
                             onSaveNotes = { notes ->
                                 viewModel.saveNotes(notes)
                                 Toast.makeText(context, context.getString(R.string.notes_saved), Toast.LENGTH_SHORT).show()

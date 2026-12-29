@@ -317,4 +317,30 @@
     <string name="favorites_group_by_year">Per anno</string>
     <string name="diary_year_undated">Senza data</string>
     <string name="filter_visited_only">Solo visitate ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">Viaggi</string>
+    <string name="action_expand_map">Espandi</string>
+    <string name="action_confirm_location">Conferma posizione</string>
+    <string name="action_add_visit">Aggiungi visita</string>
+    <string name="action_add_to_trip">Aggiungi a viaggio</string>
+    <string name="section_visit_history">Storico visite (%1$d)</string>
+    <string name="visit_note_hint">Nota breve (es. mare calmo, tramonto…)</string>
+    <string name="visit_added_toast">Visita aggiunta</string>
+    <string name="trip_stop_added_toast">Spiaggia aggiunta al viaggio</string>
+    <string name="trip_new_title">Nuovo viaggio</string>
+    <string name="trip_edit_title">Modifica viaggio</string>
+    <string name="trip_title_label">Titolo del viaggio *</string>
+    <string name="trip_start_date">Inizio</string>
+    <string name="trip_end_date">Fine</string>
+    <string name="trip_notes_label">Note di viaggio</string>
+    <string name="trip_stops_count">%1$d tappe</string>
+    <string name="trip_new_title_hint">Oppure crea un nuovo viaggio…</string>
+    <string name="trip_create_and_add">Crea e aggiungi</string>
+    <string name="trip_add_stop">Aggiungi spiaggia</string>
+    <string name="trip_empty_stops">Nessuna spiaggia collegata a questo viaggio.</string>
+    <string name="empty_trips_title">Nessun viaggio nel Diario</string>
+    <string name="empty_trips_body">Tocca + per creare il tuo primo Diario di Viaggio e raccogliere spiagge, date e ricordi.</string>
+    <string name="trip_delete_confirm_title">Eliminare il viaggio?</string>
+    <string name="trip_delete_confirm_body">Vuoi davvero eliminare \"%1$s\" dal tuo Diario di Viaggio?</string>
 </resources>

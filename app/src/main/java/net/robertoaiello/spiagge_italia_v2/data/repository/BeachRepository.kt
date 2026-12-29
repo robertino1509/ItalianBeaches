@@ -5,8 +5,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import net.robertoaiello.spiagge_italia_v2.data.local.BackupStats
 import net.robertoaiello.spiagge_italia_v2.data.local.BeachEntity
+import net.robertoaiello.spiagge_italia_v2.data.local.BeachVisitEntity
 import net.robertoaiello.spiagge_italia_v2.data.local.CustomBeachesBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.local.SpiaggeDao
+import net.robertoaiello.spiagge_italia_v2.data.local.TripEntity
+import net.robertoaiello.spiagge_italia_v2.data.local.TripStopEntity
 import net.robertoaiello.spiagge_italia_v2.data.local.UserBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.location.DistanceCalculator
 import net.robertoaiello.spiagge_italia_v2.data.location.LocationProvider
@@ -17,8 +20,12 @@ import net.robertoaiello.spiagge_italia_v2.data.remote.PlaceSuggestion
 import net.robertoaiello.spiagge_italia_v2.data.remote.WikimediaPhotosClient
 import net.robertoaiello.spiagge_italia_v2.domain.model.Beach
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachPhoto
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachVisit
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.Region
+import net.robertoaiello.spiagge_italia_v2.domain.model.Trip
+import net.robertoaiello.spiagge_italia_v2.domain.model.TripStopWithBeach
+import net.robertoaiello.spiagge_italia_v2.domain.model.TripSummary
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.toDomain
 import java.io.File
@@ -88,11 +95,149 @@ class BeachRepository(
         nowMs: Long = System.currentTimeMillis(),
     ) {
         val nextVisited = !currentVisited
-        dao.setVisited(beachId, nextVisited, if (nextVisited) nowMs else 0L)
+        if (nextVisited) {
+            dao.setVisited(beachId, true, nowMs)
+            val existingVisits = dao.getVisitsForBeach(beachId)
+            if (existingVisits.isEmpty()) {
+                dao.insertVisit(
+                    BeachVisitEntity(
+                        beachId = beachId,
+                        visitedAtEpochMs = nowMs,
+                        note = "",
+                    ),
+                )
+            }
+        } else {
+            dao.setVisited(beachId, false, 0L)
+            dao.deleteVisitsForBeach(beachId)
+        }
     }
 
     suspend fun updateVisitedDate(beachId: Int, visitedAtEpochMs: Long) {
-        dao.updateVisitedAt(beachId, visitedAtEpochMs.coerceAtLeast(0L))
+        val clean = visitedAtEpochMs.coerceAtLeast(0L)
+        dao.updateVisitedAt(beachId, clean)
+        val visits = dao.getVisitsForBeach(beachId)
+        if (visits.isEmpty()) {
+            dao.insertVisit(BeachVisitEntity(beachId = beachId, visitedAtEpochMs = clean, note = ""))
+        } else {
+            val latest = visits.first()
+            dao.insertVisit(latest.copy(visitedAtEpochMs = clean))
+        }
+    }
+
+    fun observeBeachVisits(beachId: Int): Flow<List<BeachVisit>> =
+        dao.observeVisitsForBeach(beachId).map { list -> list.map { it.toDomain() } }
+
+    suspend fun addBeachVisit(beachId: Int, visitedAtEpochMs: Long, note: String = "") {
+        val cleanDate = visitedAtEpochMs.coerceAtLeast(0L)
+        dao.insertVisit(
+            BeachVisitEntity(
+                beachId = beachId,
+                visitedAtEpochMs = cleanDate,
+                note = note.trim(),
+            ),
+        )
+        val maxDate = dao.getVisitsForBeach(beachId).maxOfOrNull { it.visitedAtEpochMs } ?: cleanDate
+        dao.setVisited(beachId, true, maxDate)
+    }
+
+    suspend fun deleteBeachVisit(beachId: Int, visitId: Long) {
+        dao.deleteVisit(visitId)
+        val remaining = dao.getVisitsForBeach(beachId)
+        if (remaining.isEmpty()) {
+            dao.setVisited(beachId, false, 0L)
+        } else {
+            val maxDate = remaining.maxOfOrNull { it.visitedAtEpochMs } ?: 0L
+            dao.setVisited(beachId, true, maxDate)
+        }
+    }
+
+    // Trips & Trip stops
+    fun observeTripSummaries(): Flow<List<TripSummary>> =
+        combine(
+            dao.observeAllTrips(),
+            dao.observeAllTripStops(),
+            dao.observeAllBeaches(),
+        ) { trips, stops, beaches ->
+            val beachById = beaches.associateBy { it.id }
+            val stopsByTrip = stops.groupBy { it.tripId }
+            trips.map { tripEntity ->
+                val tripStops = stopsByTrip[tripEntity.id].orEmpty()
+                val preview = tripStops.firstNotNullOfOrNull { beachById[it.beachId]?.toDomain() }
+                TripSummary(
+                    trip = tripEntity.toDomain(),
+                    stopCount = tripStops.size,
+                    previewBeach = preview,
+                )
+            }
+        }
+
+    fun observeTripDetail(tripId: Long): Flow<Pair<Trip, List<TripStopWithBeach>>?> =
+        combine(
+            dao.observeTripById(tripId),
+            dao.observeStopsForTrip(tripId),
+            dao.observeAllBeaches(),
+        ) { tripEntity, stopEntities, beaches ->
+            val trip = tripEntity?.toDomain() ?: return@combine null
+            val beachById = beaches.associateBy { it.id }
+            val stops = stopEntities.mapNotNull { stop ->
+                val beach = beachById[stop.beachId]?.toDomain() ?: return@mapNotNull null
+                TripStopWithBeach(stop = stop.toDomain(), beach = beach)
+            }
+            trip to stops
+        }
+
+    suspend fun saveTrip(
+        id: Long?,
+        title: String,
+        startDateEpochMs: Long,
+        endDateEpochMs: Long,
+        notes: String,
+        coverPhotoPath: String,
+        createdAtEpochMs: Long = System.currentTimeMillis(),
+    ): Long {
+        val cleanTitle = title.trim()
+        val entity = TripEntity(
+            id = id ?: 0L,
+            title = cleanTitle,
+            startDateEpochMs = startDateEpochMs,
+            endDateEpochMs = endDateEpochMs,
+            notes = notes.trim(),
+            coverPhotoPath = coverPhotoPath.trim(),
+            createdAtEpochMs = createdAtEpochMs,
+        )
+        return dao.upsertTrip(entity)
+    }
+
+    suspend fun deleteTrip(tripId: Long) {
+        dao.deleteStopsForTrip(tripId)
+        dao.deleteTrip(tripId)
+    }
+
+    suspend fun addBeachToTrip(
+        tripId: Long,
+        beachId: Int,
+        visitedAtEpochMs: Long = 0L,
+        note: String = "",
+    ) {
+        val nextOrder = dao.getMaxStopOrder(tripId) + 1
+        dao.insertTripStop(
+            TripStopEntity(
+                tripId = tripId,
+                beachId = beachId,
+                stopOrder = nextOrder,
+                visitedAtEpochMs = visitedAtEpochMs,
+                note = note.trim(),
+            ),
+        )
+    }
+
+    suspend fun updateTripStopNote(stopId: Long, note: String) {
+        dao.updateTripStopNote(stopId, note.trim())
+    }
+
+    suspend fun removeTripStop(stopId: Long) {
+        dao.deleteTripStop(stopId)
     }
 
     suspend fun updateUserRating(beachId: Int, rating: Int) {
@@ -141,6 +286,7 @@ class BeachRepository(
         customCoverUrl: String = "",
         visitedAtEpochMs: Long = 0L,
     ): Int {
+        val existing = if (id != null && id > 0) dao.getBeachById(id) else null
         val targetId = if (id != null && id > 0) {
             id
         } else {
@@ -149,7 +295,28 @@ class BeachRepository(
         val cleanName = name.trim()
         val cleanDesc = description.trim()
         val cleanServices = services.trim()
-        dao.upsertBeach(
+        val updatedEntity = if (existing != null && !existing.isUserAdded) {
+            existing.copy(
+                regionId = regionId,
+                regionName = regionName,
+                nameIt = cleanName,
+                nameEn = cleanName,
+                descriptionIt = cleanDesc,
+                descriptionEn = cleanDesc,
+                province = province.trim(),
+                latitude = latitude,
+                longitude = longitude,
+                typeIt = typeIt,
+                typeEn = typeEn,
+                managementIt = managementIt,
+                managementEn = managementEn,
+                servicesIt = cleanServices,
+                servicesEn = cleanServices,
+                localPhotoPath = localPhotoPath,
+                customCoverUrl = customCoverUrl,
+                isUserEdited = true,
+            )
+        } else {
             BeachEntity(
                 id = targetId,
                 regionId = regionId,
@@ -163,12 +330,12 @@ class BeachRepository(
                 province = province.trim(),
                 typeIt = typeIt,
                 typeEn = typeEn,
-                crowding = "Media",
+                crowding = existing?.crowding ?: "Media",
                 managementIt = managementIt,
                 managementEn = managementEn,
                 servicesIt = cleanServices,
                 servicesEn = cleanServices,
-                thumbnailAsset = "",
+                thumbnailAsset = existing?.thumbnailAsset ?: "",
                 isFavorite = isFavorite,
                 userRating = userRating,
                 userNotes = userNotes,
@@ -177,8 +344,9 @@ class BeachRepository(
                 isVisited = isVisited,
                 customCoverUrl = customCoverUrl,
                 visitedAtEpochMs = visitedAtEpochMs,
-            ),
-        )
+            )
+        }
+        dao.upsertBeach(updatedEntity)
         return targetId
     }
 

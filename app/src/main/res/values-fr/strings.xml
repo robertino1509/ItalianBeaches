@@ -317,4 +317,30 @@
     <string name="favorites_group_by_year">Par année</string>
     <string name="diary_year_undated">Sans date</string>
     <string name="filter_visited_only">Visitées uniquement ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">Voyages</string>
+    <string name="action_expand_map">Agrandir</string>
+    <string name="action_confirm_location">Confirmer la position</string>
+    <string name="action_add_visit">Ajouter une visite</string>
+    <string name="action_add_to_trip">Ajouter au voyage</string>
+    <string name="section_visit_history">Historique des visites (%1$d)</string>
+    <string name="visit_note_hint">Note courte (ex. mer calme, coucher de soleil…)</string>
+    <string name="visit_added_toast">Visite ajoutée</string>
+    <string name="trip_stop_added_toast">Plage ajoutée au voyage</string>
+    <string name="trip_new_title">Nouveau voyage</string>
+    <string name="trip_edit_title">Modifier le voyage</string>
+    <string name="trip_title_label">Titre du voyage *</string>
+    <string name="trip_start_date">Début</string>
+    <string name="trip_end_date">Fin</string>
+    <string name="trip_notes_label">Notes de voyage</string>
+    <string name="trip_stops_count">%1$d étapes</string>
+    <string name="trip_new_title_hint">Ou créer un nouveau voyage…</string>
+    <string name="trip_create_and_add">Créer et ajouter</string>
+    <string name="trip_add_stop">Ajouter une plage</string>
+    <string name="trip_empty_stops">Aucune plage associée à ce voyage.</string>
+    <string name="empty_trips_title">Aucun voyage</string>
+    <string name="empty_trips_body">Appuyez sur + pour créer votre premier Carnet de Voyage et regrouper plages, dates et souvenirs.</string>
+    <string name="trip_delete_confirm_title">Supprimer le voyage ?</string>
+    <string name="trip_delete_confirm_body">Voulez-vous vraiment supprimer \"%1$s\" de votre Carnet de Voyage ?</string>
 </resources>

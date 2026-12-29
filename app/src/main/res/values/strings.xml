@@ -317,4 +317,30 @@
     <string name="favorites_group_by_year">By year</string>
     <string name="diary_year_undated">No date</string>
     <string name="filter_visited_only">Visited only ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">Trips</string>
+    <string name="action_expand_map">Expand</string>
+    <string name="action_confirm_location">Confirm location</string>
+    <string name="action_add_visit">Add visit</string>
+    <string name="action_add_to_trip">Add to trip</string>
+    <string name="section_visit_history">Visit history (%1$d)</string>
+    <string name="visit_note_hint">Short note (e.g. calm sea, sunset…)</string>
+    <string name="visit_added_toast">Visit added</string>
+    <string name="trip_stop_added_toast">Beach added to trip</string>
+    <string name="trip_new_title">New trip</string>
+    <string name="trip_edit_title">Edit trip</string>
+    <string name="trip_title_label">Trip title *</string>
+    <string name="trip_start_date">Start</string>
+    <string name="trip_end_date">End</string>
+    <string name="trip_notes_label">Trip notes</string>
+    <string name="trip_stops_count">%1$d stops</string>
+    <string name="trip_new_title_hint">Or create a new trip…</string>
+    <string name="trip_create_and_add">Create &amp; add</string>
+    <string name="trip_add_stop">Add beach</string>
+    <string name="trip_empty_stops">No beaches linked to this trip yet.</string>
+    <string name="empty_trips_title">No trips yet</string>
+    <string name="empty_trips_body">Tap + to create your first Travel Diary and collect beaches, dates, and memories.</string>
+    <string name="trip_delete_confirm_title">Delete trip?</string>
+    <string name="trip_delete_confirm_body">Are you sure you want to delete \"%1$s\" from your Travel Diary?</string>
 </resources>

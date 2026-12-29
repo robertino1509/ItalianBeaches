@@ -33,6 +33,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Image
@@ -237,6 +238,48 @@ internal fun PhotosTab(
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        )
+                                    }
+                                }
+                                Surface(
+                                    onClick = {
+                                        if (photo.fullUrl == beach.customCoverUrl) {
+                                            onRestoreDefaultCover()
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.cover_restored_toast),
+                                                Toast.LENGTH_SHORT,
+                                            ).show()
+                                        } else {
+                                            onSetAsCover(photo.fullUrl)
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.cover_updated_toast),
+                                                Toast.LENGTH_SHORT,
+                                            ).show()
+                                        }
+                                    },
+                                    shape = CircleShape,
+                                    color = if (photo.fullUrl == beach.customCoverUrl) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        Color.Black.copy(alpha = 0.65f)
+                                    },
+                                    modifier = Modifier
+                                        .align(Alignment.TopStart)
+                                        .padding(4.dp)
+                                        .size(24.dp),
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = if (photo.fullUrl == beach.customCoverUrl) {
+                                                Icons.Filled.Star
+                                            } else {
+                                                Icons.Outlined.Image
+                                            },
+                                            contentDescription = stringResource(R.string.action_set_as_cover),
+                                            tint = Color.White,
+                                            modifier = Modifier.size(14.dp),
                                         )
                                     }
                                 }

@@ -317,4 +317,30 @@
     <string name="favorites_group_by_year">Nach Jahr</string>
     <string name="diary_year_undated">Ohne Datum</string>
     <string name="filter_visited_only">Nur besuchte ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">Reisen</string>
+    <string name="action_expand_map">Vergrößern</string>
+    <string name="action_confirm_location">Position bestätigen</string>
+    <string name="action_add_visit">Besuch hinzufügen</string>
+    <string name="action_add_to_trip">Zur Reise</string>
+    <string name="section_visit_history">Besuchsverlauf (%1$d)</string>
+    <string name="visit_note_hint">Kurze Notiz (z. B. ruhiges Meer, Sonnenuntergang…)</string>
+    <string name="visit_added_toast">Besuch hinzugefügt</string>
+    <string name="trip_stop_added_toast">Strand zur Reise hinzugefügt</string>
+    <string name="trip_new_title">Neue Reise</string>
+    <string name="trip_edit_title">Reise bearbeiten</string>
+    <string name="trip_title_label">Reisetitel *</string>
+    <string name="trip_start_date">Beginn</string>
+    <string name="trip_end_date">Ende</string>
+    <string name="trip_notes_label">Reisenotizen</string>
+    <string name="trip_stops_count">%1$d Stopps</string>
+    <string name="trip_new_title_hint">Oder neue Reise erstellen…</string>
+    <string name="trip_create_and_add">Erstellen &amp; hinzufügen</string>
+    <string name="trip_add_stop">Strand hinzufügen</string>
+    <string name="trip_empty_stops">Noch keine Strände mit dieser Reise verknüpft.</string>
+    <string name="empty_trips_title">Noch keine Reisen</string>
+    <string name="empty_trips_body">Tippe auf +, um dein erstes Reisetagebuch zu erstellen und Strände, Daten und Erinnerungen zu sammeln.</string>
+    <string name="trip_delete_confirm_title">Reise löschen?</string>
+    <string name="trip_delete_confirm_body">Möchtest du \"%1$s\" wirklich aus deinem Reisetagebuch löschen?</string>
 </resources>

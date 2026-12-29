@@ -30,7 +30,9 @@ import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material.icons.outlined.OpenInFull
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
@@ -48,6 +50,7 @@ import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,12 +64,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -157,9 +163,23 @@ class AddEditBeachViewModel(
         managementEn: String,
         services: String,
         localPhotoPath: String,
+        setPhotoAsCover: Boolean,
         onSaved: (Int) -> Unit,
     ) {
         val existing = _uiState.value.existingBeach
+        val firstLocalUri = localPhotoPath
+            .lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .map { File(it) }
+            .firstOrNull { it.exists() }
+            ?.toURI()
+            ?.toString()
+        val resolvedCustomCover = when {
+            setPhotoAsCover && firstLocalUri != null -> firstLocalUri
+            !setPhotoAsCover && existing != null && firstLocalUri != null && existing.customCoverUrl == firstLocalUri -> ""
+            else -> existing?.customCoverUrl ?: ""
+        }
         viewModelScope.launch {
             val savedId = repository.saveUserBeach(
                 id = existing?.id,
@@ -180,7 +200,7 @@ class AddEditBeachViewModel(
                 userRating = existing?.userRating ?: 0,
                 userNotes = existing?.userNotes ?: "",
                 isVisited = existing?.isVisited ?: false,
-                customCoverUrl = existing?.customCoverUrl ?: "",
+                customCoverUrl = resolvedCustomCover,
                 visitedAtEpochMs = existing?.visitedAtEpochMs ?: 0L,
             )
             onSaved(savedId)
@@ -292,6 +312,8 @@ fun AddEditBeachScreen(
     var cameraRequestKey by remember { mutableIntStateOf(0) }
 
     var localPhotoPath by remember { mutableStateOf("") }
+    var setPhotoAsCover by remember { mutableStateOf(false) }
+    var showFullScreenMap by remember { mutableStateOf(false) }
     var pendingPhotoFile by remember { mutableStateOf<File?>(null) }
     val scope = rememberCoroutineScope()
 
@@ -364,6 +386,12 @@ fun AddEditBeachScreen(
                 latitude = existing.latitude
                 longitude = existing.longitude
                 localPhotoPath = existing.localPhotoPath
+                val firstLocalUri = existing.localPhotoPaths
+                    .map { File(it) }
+                    .firstOrNull { it.exists() }
+                    ?.toURI()
+                    ?.toString()
+                setPhotoAsCover = firstLocalUri != null && existing.customCoverUrl == firstLocalUri
             } else {
                 selectedRegion = state.regions.firstOrNull()
                 if (gps != null) {
@@ -407,7 +435,8 @@ fun AddEditBeachScreen(
             val file = pendingPhotoFile
             if (file != null && file.exists()) {
                 val existing = localPhotoPath.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
-                localPhotoPath = (existing + file.absolutePath).distinct().joinToString("\n")
+                localPhotoPath = (listOf(file.absolutePath) + existing).distinct().joinToString("\n")
+                setPhotoAsCover = true
             }
         }
     }
@@ -420,7 +449,8 @@ fun AddEditBeachScreen(
             val copiedPath = UserPhotoStorage.copyFromUri(context, uri)
             if (copiedPath != null) {
                 val existing = localPhotoPath.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
-                localPhotoPath = (existing + copiedPath).distinct().joinToString("\n")
+                localPhotoPath = (listOf(copiedPath) + existing).distinct().joinToString("\n")
+                setPhotoAsCover = true
             }
         }
     }
@@ -520,24 +550,55 @@ fun AddEditBeachScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
-                    MapLibreLocationPicker(
-                        selectedLatLng = LatLng(latitude, longitude),
-                        cameraTarget = cameraTarget,
-                        onLocationSelected = { point ->
-                            userPickedLocation = true
-                            latitude = point.latitude
-                            longitude = point.longitude
-                            latText = String.format(Locale.US, "%.5f", latitude)
-                            lonText = String.format(Locale.US, "%.5f", longitude)
-                            if (!isEditing) {
-                                triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
-                            }
-                        },
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(220.dp)
                             .clip(RoundedCornerShape(12.dp)),
-                    )
+                    ) {
+                        MapLibreLocationPicker(
+                            selectedLatLng = LatLng(latitude, longitude),
+                            cameraTarget = cameraTarget,
+                            onLocationSelected = { point ->
+                                userPickedLocation = true
+                                latitude = point.latitude
+                                longitude = point.longitude
+                                latText = String.format(Locale.US, "%.5f", latitude)
+                                lonText = String.format(Locale.US, "%.5f", longitude)
+                                if (!isEditing) {
+                                    triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
+                                }
+                            },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        Surface(
+                            onClick = { showFullScreenMap = true },
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                            shadowElevation = 3.dp,
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(8.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.OpenInFull,
+                                    contentDescription = stringResource(R.string.action_expand_map),
+                                    modifier = Modifier.size(16.dp),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                                Text(
+                                    text = stringResource(R.string.action_expand_map),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -736,16 +797,29 @@ fun AddEditBeachScreen(
                                         .filter { it.isNotEmpty() && it != previewFile.absolutePath }
                                         .joinToString("\n")
                                     localPhotoPath = remaining
+                                    if (remaining.isBlank()) setPhotoAsCover = false
                                 },
                                 modifier = Modifier.align(Alignment.TopEnd),
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Close,
                                     contentDescription = stringResource(R.string.photos_close),
-                                    tint = androidx.compose.ui.graphics.Color.White,
+                                    tint = Color.White,
                                 )
                             }
                         }
+                        FilterChip(
+                            selected = setPhotoAsCover,
+                            onClick = { setPhotoAsCover = !setPhotoAsCover },
+                            label = { Text(stringResource(R.string.action_set_as_cover)) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Image,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            },
+                        )
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -807,6 +881,7 @@ fun AddEditBeachScreen(
                         managementEn = mgmtOpt.mgmtEn,
                         services = services,
                         localPhotoPath = localPhotoPath,
+                        setPhotoAsCover = setPhotoAsCover,
                         onSaved = { id ->
                             Toast.makeText(
                                 context,
@@ -863,6 +938,139 @@ fun AddEditBeachScreen(
             ) {
                 locationSection()
                 detailsSection()
+            }
+        }
+    }
+
+    if (showFullScreenMap) {
+        FullScreenMapPickerDialog(
+            initialLat = latitude,
+            initialLon = longitude,
+            onUseGps = { viewModel.currentLocation() },
+            onConfirm = { pickedLat, pickedLon ->
+                userPickedLocation = true
+                latitude = pickedLat
+                longitude = pickedLon
+                latText = String.format(Locale.US, "%.5f", latitude)
+                lonText = String.format(Locale.US, "%.5f", longitude)
+                cameraRequestKey++
+                cameraTarget = MapCameraTarget(latitude, longitude, 15.0, cameraRequestKey)
+                showFullScreenMap = false
+                if (!isEditing) {
+                    triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
+                }
+            },
+            onDismiss = { showFullScreenMap = false },
+        )
+    }
+}
+
+@Composable
+private fun FullScreenMapPickerDialog(
+    initialLat: Double,
+    initialLon: Double,
+    onUseGps: () -> LatLng?,
+    onConfirm: (Double, Double) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    var tempLat by remember { mutableDoubleStateOf(initialLat) }
+    var tempLon by remember { mutableDoubleStateOf(initialLon) }
+    var tempCameraKey by remember { mutableIntStateOf(1) }
+    var tempCameraTarget by remember {
+        mutableStateOf<MapCameraTarget?>(MapCameraTarget(initialLat, initialLon, 15.0, 1))
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Scaffold(
+            topBar = {
+                SeaTopAppBar(
+                    title = { Text(stringResource(R.string.add_beach_location_title)) },
+                    navigationIcon = {
+                        IconButton(onClick = onDismiss) {
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = stringResource(R.string.photos_close),
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                val gps = onUseGps()
+                                if (gps != null) {
+                                    tempLat = gps.latitude
+                                    tempLon = gps.longitude
+                                    tempCameraKey++
+                                    tempCameraTarget = MapCameraTarget(tempLat, tempLon, 15.5, tempCameraKey)
+                                } else {
+                                    Toast.makeText(
+                                        context,
+                                        context.getString(R.string.add_beach_gps_unavailable),
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                }
+                            },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.MyLocation,
+                                contentDescription = stringResource(R.string.add_beach_use_gps),
+                            )
+                        }
+                    },
+                )
+            },
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            ) {
+                MapLibreLocationPicker(
+                    selectedLatLng = LatLng(tempLat, tempLon),
+                    cameraTarget = tempCameraTarget,
+                    onLocationSelected = { point ->
+                        tempLat = point.latitude
+                        tempLon = point.longitude
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+                ElevatedCard(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text(
+                            text = String.format(Locale.US, "%.5f, %.5f", tempLat, tempLon),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(
+                            text = stringResource(R.string.add_beach_map_tap_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Button(
+                            onClick = { onConfirm(tempLat, tempLon) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.action_confirm_location))
+                        }
+                    }
+                }
             }
         }
     }

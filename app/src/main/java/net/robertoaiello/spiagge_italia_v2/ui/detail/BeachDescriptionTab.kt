@@ -19,14 +19,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.BeachAccess
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Luggage
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CardDefaults
@@ -37,15 +41,18 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,8 +65,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachVisit
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.ItalianSeaMapper
+import net.robertoaiello.spiagge_italia_v2.domain.model.TripSummary
 import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.beachTypeAccentColor
 import net.robertoaiello.spiagge_italia_v2.ui.components.serviceBadgeAccentColor
@@ -73,9 +82,15 @@ import java.util.Locale
 @Composable
 internal fun DescriptionTab(
     detail: BeachWithDistance,
+    visits: List<BeachVisit>,
+    trips: List<TripSummary>,
     onRatingSelect: (Int) -> Unit,
     onToggleVisited: () -> Unit,
     onSetVisitedDate: (Long) -> Unit,
+    onAddVisit: (Long, String) -> Unit,
+    onDeleteVisit: (Long) -> Unit,
+    onAddToTrip: (Long) -> Unit,
+    onCreateTripAndAdd: (String) -> Unit,
     onSaveNotes: (String) -> Unit,
 ) {
     val beach = detail.beach
@@ -83,6 +98,8 @@ internal fun DescriptionTab(
     val darkTheme = isSystemInDarkTheme()
     var notesDraft by rememberSaveable(beach.id, beach.userNotes) { mutableStateOf(beach.userNotes) }
     var showDatePicker by remember { mutableStateOf(false) }
+    var showAddVisitDialog by remember { mutableStateOf(false) }
+    var showAddToTripDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -345,6 +362,72 @@ internal fun DescriptionTab(
                         }
                     }
                 }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = { showAddVisitDialog = true },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.action_add_visit))
+                    }
+                    OutlinedButton(
+                        onClick = { showAddToTripDialog = true },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Outlined.Luggage, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.action_add_to_trip))
+                    }
+                }
+                if (visits.isNotEmpty()) {
+                    HorizontalDivider()
+                    Text(
+                        text = stringResource(R.string.section_visit_history, visits.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    visits.forEach { visit ->
+                        val formatted = if (visit.visitedAtEpochMs > 0L) {
+                            DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
+                                .format(Date(visit.visitedAtEpochMs))
+                        } else {
+                            stringResource(R.string.diary_date_unset)
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = formatted,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                if (visit.note.isNotBlank()) {
+                                    Text(
+                                        text = visit.note,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            IconButton(
+                                onClick = { onDeleteVisit(visit.id) },
+                                modifier = Modifier.size(32.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.DeleteOutline,
+                                    contentDescription = stringResource(R.string.action_delete_beach),
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                        }
+                    }
+                }
                 OutlinedTextField(
                     value = notesDraft,
                     onValueChange = { notesDraft = it },
@@ -433,6 +516,132 @@ internal fun DescriptionTab(
         ) {
             DatePicker(state = datePickerState)
         }
+    }
+
+    if (showAddVisitDialog) {
+        var visitDateMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+        var visitNote by remember { mutableStateOf("") }
+        var showVisitDatePicker by remember { mutableStateOf(false) }
+        val formattedVisitDate = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault())
+            .format(Date(visitDateMs))
+
+        AlertDialog(
+            onDismissRequest = { showAddVisitDialog = false },
+            title = { Text(stringResource(R.string.action_add_visit)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedButton(
+                        onClick = { showVisitDatePicker = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(Icons.Outlined.CalendarToday, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(formattedVisitDate)
+                    }
+                    OutlinedTextField(
+                        value = visitNote,
+                        onValueChange = { visitNote = it },
+                        label = { Text(stringResource(R.string.visit_note_hint)) },
+                        minLines = 2,
+                        maxLines = 3,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onAddVisit(visitDateMs, visitNote)
+                        showAddVisitDialog = false
+                    },
+                ) {
+                    Text(stringResource(R.string.action_done))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddVisitDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
+
+        if (showVisitDatePicker) {
+            val pickerState = rememberDatePickerState(initialSelectedDateMillis = visitDateMs)
+            DatePickerDialog(
+                onDismissRequest = { showVisitDatePicker = false },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            pickerState.selectedDateMillis?.let { visitDateMs = it }
+                            showVisitDatePicker = false
+                        },
+                    ) {
+                        Text(stringResource(R.string.action_done))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showVisitDatePicker = false }) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
+                },
+            ) {
+                DatePicker(state = pickerState)
+            }
+        }
+    }
+
+    if (showAddToTripDialog) {
+        var newTripTitle by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showAddToTripDialog = false },
+            title = { Text(stringResource(R.string.action_add_to_trip)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (trips.isNotEmpty()) {
+                        trips.forEach { summary ->
+                            OutlinedButton(
+                                onClick = {
+                                    onAddToTrip(summary.trip.id)
+                                    showAddToTripDialog = false
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(
+                                    text = "${summary.trip.title} (${summary.stopCount})",
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                        HorizontalDivider()
+                    }
+                    OutlinedTextField(
+                        value = newTripTitle,
+                        onValueChange = { newTripTitle = it },
+                        label = { Text(stringResource(R.string.trip_new_title_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = newTripTitle.isNotBlank(),
+                    onClick = {
+                        onCreateTripAndAdd(newTripTitle)
+                        showAddToTripDialog = false
+                    },
+                ) {
+                    Text(stringResource(R.string.trip_create_and_add))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddToTripDialog = false }) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
+        )
     }
 }
 

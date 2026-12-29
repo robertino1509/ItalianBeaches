@@ -13,7 +13,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.robertoaiello.spiagge_italia_v2.data.repository.BeachRepository
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachPhoto
+import net.robertoaiello.spiagge_italia_v2.domain.model.BeachVisit
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
+import net.robertoaiello.spiagge_italia_v2.domain.model.TripSummary
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 
 sealed interface WeatherUiState {
@@ -30,6 +32,8 @@ sealed interface PhotosUiState {
 
 data class BeachDetailUiState(
     val beachWithDistance: BeachWithDistance? = null,
+    val visits: List<BeachVisit> = emptyList(),
+    val trips: List<TripSummary> = emptyList(),
     val weatherState: WeatherUiState = WeatherUiState.Loading,
     val photosState: PhotosUiState = PhotosUiState.Loading,
     val isLoading: Boolean = true,
@@ -45,11 +49,15 @@ class BeachDetailViewModel(
 
     val uiState: StateFlow<BeachDetailUiState> = combine(
         repository.observeBeachDetail(beachId),
+        repository.observeBeachVisits(beachId),
+        repository.observeTripSummaries(),
         weatherStateFlow,
         photosStateFlow,
-    ) { detail, weather, photos ->
+    ) { detail, visits, trips, weather, photos ->
         BeachDetailUiState(
             beachWithDistance = detail,
+            visits = visits,
+            trips = trips,
             weatherState = weather,
             photosState = photos,
             isLoading = detail == null,
@@ -111,6 +119,54 @@ class BeachDetailViewModel(
         val current = uiState.value.beachWithDistance?.beach ?: return
         viewModelScope.launch {
             repository.updateVisitedDate(current.id, epochMs)
+        }
+    }
+
+    fun addVisit(visitedAtEpochMs: Long, note: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.addBeachVisit(current.id, visitedAtEpochMs, note)
+        }
+    }
+
+    fun deleteVisit(visitId: Long) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.deleteBeachVisit(current.id, visitId)
+        }
+    }
+
+    fun addToTrip(tripId: Long, note: String = "") {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        viewModelScope.launch {
+            repository.addBeachToTrip(
+                tripId = tripId,
+                beachId = current.id,
+                visitedAtEpochMs = current.visitedAtEpochMs,
+                note = note,
+            )
+        }
+    }
+
+    fun createTripAndAddBeach(title: String) {
+        val current = uiState.value.beachWithDistance?.beach ?: return
+        val clean = title.trim()
+        if (clean.isEmpty()) return
+        viewModelScope.launch {
+            val newTripId = repository.saveTrip(
+                id = null,
+                title = clean,
+                startDateEpochMs = 0L,
+                endDateEpochMs = 0L,
+                notes = "",
+                coverPhotoPath = "",
+            )
+            repository.addBeachToTrip(
+                tripId = newTripId,
+                beachId = current.id,
+                visitedAtEpochMs = current.visitedAtEpochMs,
+                note = "",
+            )
         }
     }
 

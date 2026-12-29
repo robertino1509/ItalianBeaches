@@ -77,4 +77,6 @@ data class BeachEntity(
     val customCoverUrl: String = "",
     @ColumnInfo(name = "visited_at_epoch_ms", defaultValue = "0")
     val visitedAtEpochMs: Long = 0L,
+    @ColumnInfo(name = "is_user_edited", defaultValue = "0")
+    val isUserEdited: Boolean = false,
 )

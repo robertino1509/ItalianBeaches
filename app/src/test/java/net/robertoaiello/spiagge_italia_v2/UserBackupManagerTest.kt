@@ -1,8 +1,12 @@
 package net.robertoaiello.spiagge_italia_v2
 
 import net.robertoaiello.spiagge_italia_v2.data.local.BeachUserEntry
+import net.robertoaiello.spiagge_italia_v2.data.local.BeachVisitBackupEntry
 import net.robertoaiello.spiagge_italia_v2.data.local.CustomBeachEntry
 import net.robertoaiello.spiagge_italia_v2.data.local.CustomBeachesBackupManager
+import net.robertoaiello.spiagge_italia_v2.data.local.EditedBeachBackupData
+import net.robertoaiello.spiagge_italia_v2.data.local.TripBackupEntry
+import net.robertoaiello.spiagge_italia_v2.data.local.TripStopBackupEntry
 import net.robertoaiello.spiagge_italia_v2.data.local.UserBackupManager
 import net.robertoaiello.spiagge_italia_v2.data.remote.PlaceSuggestion
 import net.robertoaiello.spiagge_italia_v2.data.remote.WeatherCategory
@@ -48,7 +52,7 @@ class UserBackupManagerTest {
         val json = UserBackupManager.encodeBackup(entries, nowMs = 1700000000000L)
         val decoded = UserBackupManager.decodeBackup(json)
 
-        assertEquals(2, decoded.schemaVersion)
+        assertEquals(3, decoded.schemaVersion)
         assertEquals(1700000000000L, decoded.exportedAtEpochMs)
         assertEquals(2, decoded.entries.size)
         assertTrue(decoded.entries[0].isFavorite)
@@ -102,6 +106,62 @@ class UserBackupManagerTest {
         assertEquals("Sardegna", decoded.beaches[0].regionName)
         assertEquals("https://example.com/caletta.jpg", decoded.beaches[0].customCoverUrl)
         assertEquals(1756000000000L, decoded.beaches[0].visitedAtEpochMs)
+    }
+
+    @Test
+    fun `round-trip encodes and decodes visits, edited catalog data, and trips`() {
+        val entries = listOf(
+            BeachUserEntry(
+                beachId = 42,
+                isFavorite = true,
+                userRating = 5,
+                userNotes = "Ottima al mattino",
+                isVisited = true,
+                visitedAtEpochMs = 1756000000000L,
+                visits = listOf(
+                    BeachVisitBackupEntry(1755000000000L, "Prima volta"),
+                    BeachVisitBackupEntry(1756000000000L, "Mare calmo"),
+                ),
+                editedData = EditedBeachBackupData(
+                    name = "Spiaggia Aggiornata",
+                    description = "Descrizione aggiornata dall'utente",
+                    regionId = 13,
+                    regionName = "Sicilia",
+                    province = "ME",
+                    latitude = 38.1333,
+                    longitude = 15.0525,
+                    typeIt = "Spiaggia",
+                    typeEn = "Beach",
+                    managementIt = "Libera",
+                    managementEn = "Free",
+                    services = "Parcheggio",
+                ),
+            ),
+        )
+        val trips = listOf(
+            TripBackupEntry(
+                title = "Estate in Sicilia 2026",
+                startDateEpochMs = 1754000000000L,
+                endDateEpochMs = 1755000000000L,
+                notes = "Settimana alle Eolie e Tindari",
+                coverPhotoFileName = "trip_cover.jpg",
+                stops = listOf(
+                    TripStopBackupEntry(beachId = 42, stopOrder = 1, note = "Prima tappa"),
+                ),
+            ),
+        )
+
+        val json = UserBackupManager.encodeBackup(entries, emptyList(), trips, nowMs = 1756000000000L)
+        val decoded = UserBackupManager.decodeBackup(json)
+
+        assertEquals(3, decoded.schemaVersion)
+        assertEquals(2, decoded.entries[0].visits.size)
+        assertEquals("Mare calmo", decoded.entries[0].visits[1].note)
+        assertEquals("Spiaggia Aggiornata", decoded.entries[0].editedData?.name)
+        assertEquals(1, decoded.trips.size)
+        assertEquals("Estate in Sicilia 2026", decoded.trips[0].title)
+        assertEquals(1, decoded.trips[0].stops.size)
+        assertEquals(42, decoded.trips[0].stops[0].beachId)
     }
 
     @Test

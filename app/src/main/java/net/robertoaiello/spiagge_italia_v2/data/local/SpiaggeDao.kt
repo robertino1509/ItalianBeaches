@@ -40,6 +40,9 @@ interface SpiaggeDao {
     @Query("SELECT * FROM beaches WHERE id = :beachId LIMIT 1")
     fun observeBeachById(beachId: Int): Flow<BeachEntity?>
 
+    @Query("SELECT * FROM beaches WHERE id = :beachId LIMIT 1")
+    suspend fun getBeachById(beachId: Int): BeachEntity?
+
     @Query(
         """
         SELECT * FROM beaches
@@ -69,7 +72,7 @@ interface SpiaggeDao {
         """
         SELECT * FROM beaches
         WHERE is_user_added = 0
-          AND (is_favorite = 1 OR user_rating > 0 OR user_notes != '' OR local_photo_path != '' OR is_visited = 1 OR custom_cover_url != '')
+          AND (is_favorite = 1 OR user_rating > 0 OR user_notes != '' OR local_photo_path != '' OR is_visited = 1 OR custom_cover_url != '' OR is_user_edited = 1)
         ORDER BY id ASC
         """,
     )
@@ -113,4 +116,63 @@ interface SpiaggeDao {
 
     @Query("SELECT COUNT(*) FROM beaches")
     fun observeTotalBeachCount(): Flow<Int>
+
+    // Beach visits history
+    @Query("SELECT * FROM beach_visits WHERE beach_id = :beachId ORDER BY visited_at_epoch_ms DESC, id DESC")
+    fun observeVisitsForBeach(beachId: Int): Flow<List<BeachVisitEntity>>
+
+    @Query("SELECT * FROM beach_visits WHERE beach_id = :beachId ORDER BY visited_at_epoch_ms DESC, id DESC")
+    suspend fun getVisitsForBeach(beachId: Int): List<BeachVisitEntity>
+
+    @Query("SELECT * FROM beach_visits ORDER BY beach_id ASC, visited_at_epoch_ms DESC, id DESC")
+    suspend fun getAllVisits(): List<BeachVisitEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertVisit(visit: BeachVisitEntity): Long
+
+    @Query("DELETE FROM beach_visits WHERE id = :visitId")
+    suspend fun deleteVisit(visitId: Long)
+
+    @Query("DELETE FROM beach_visits WHERE beach_id = :beachId")
+    suspend fun deleteVisitsForBeach(beachId: Int)
+
+    // Trips & Trip stops
+    @Query("SELECT * FROM trips ORDER BY start_date_epoch_ms DESC, created_at_epoch_ms DESC, id DESC")
+    fun observeAllTrips(): Flow<List<TripEntity>>
+
+    @Query("SELECT * FROM trips WHERE id = :tripId LIMIT 1")
+    fun observeTripById(tripId: Long): Flow<TripEntity?>
+
+    @Query("SELECT * FROM trip_stops ORDER BY stop_order ASC, id ASC")
+    fun observeAllTripStops(): Flow<List<TripStopEntity>>
+
+    @Query("SELECT * FROM trip_stops WHERE trip_id = :tripId ORDER BY stop_order ASC, id ASC")
+    fun observeStopsForTrip(tripId: Long): Flow<List<TripStopEntity>>
+
+    @Query("SELECT * FROM trips ORDER BY id ASC")
+    suspend fun getAllTrips(): List<TripEntity>
+
+    @Query("SELECT * FROM trip_stops ORDER BY trip_id ASC, stop_order ASC, id ASC")
+    suspend fun getAllTripStops(): List<TripStopEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTrip(trip: TripEntity): Long
+
+    @Query("DELETE FROM trips WHERE id = :tripId")
+    suspend fun deleteTrip(tripId: Long)
+
+    @Query("DELETE FROM trip_stops WHERE trip_id = :tripId")
+    suspend fun deleteStopsForTrip(tripId: Long)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTripStop(stop: TripStopEntity): Long
+
+    @Query("UPDATE trip_stops SET note = :note WHERE id = :stopId")
+    suspend fun updateTripStopNote(stopId: Long, note: String)
+
+    @Query("DELETE FROM trip_stops WHERE id = :stopId")
+    suspend fun deleteTripStop(stopId: Long)
+
+    @Query("SELECT COALESCE(MAX(stop_order), 0) FROM trip_stops WHERE trip_id = :tripId")
+    suspend fun getMaxStopOrder(tripId: Long): Int
 }

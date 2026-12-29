@@ -10,10 +10,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Luggage
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Luggage
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.Icon
@@ -69,19 +71,26 @@ import net.robertoaiello.spiagge_italia_v2.ui.regions.RegionBeachesScreen
 import net.robertoaiello.spiagge_italia_v2.ui.regions.RegionBeachesViewModel
 import net.robertoaiello.spiagge_italia_v2.ui.regions.RegionsScreen
 import net.robertoaiello.spiagge_italia_v2.ui.regions.RegionsViewModel
+import net.robertoaiello.spiagge_italia_v2.ui.trips.TripDetailScreen
+import net.robertoaiello.spiagge_italia_v2.ui.trips.TripDetailViewModel
+import net.robertoaiello.spiagge_italia_v2.ui.trips.TripsScreen
+import net.robertoaiello.spiagge_italia_v2.ui.trips.TripsViewModel
 
 private object Routes {
     const val EXPLORE = "explore"
     const val REGIONS = "regions"
     const val MAP = "map"
+    const val TRIPS = "trips"
     const val FAVORITES = "favorites"
     const val REGION_BEACHES = "region/{regionId}"
     const val BEACH_DETAIL = "beach/{beachId}"
+    const val TRIP_DETAIL = "trip/{tripId}"
     const val ADD_EDIT_BEACH = "add_beach?beachId={beachId}"
     const val INFO = "info"
 
     fun regionBeaches(regionId: Int): String = "region/$regionId"
     fun beachDetail(beachId: Int): String = "beach/$beachId"
+    fun tripDetail(tripId: Long): String = "trip/$tripId"
     fun addBeach(): String = "add_beach?beachId=-1"
     fun editBeach(beachId: Int): String = "add_beach?beachId=$beachId"
 }
@@ -97,6 +106,7 @@ private val topLevelDestinations = listOf(
     TopLevelDestination(Routes.EXPLORE, R.string.nav_explore, Icons.Filled.Explore, Icons.Outlined.Explore),
     TopLevelDestination(Routes.REGIONS, R.string.nav_regions, Icons.Filled.Public, Icons.Outlined.Public),
     TopLevelDestination(Routes.MAP, R.string.nav_map, Icons.Filled.Map, Icons.Outlined.Map),
+    TopLevelDestination(Routes.TRIPS, R.string.nav_trips, Icons.Filled.Luggage, Icons.Outlined.Luggage),
     TopLevelDestination(Routes.FAVORITES, R.string.nav_favorites, Icons.Filled.Favorite, Icons.Outlined.FavoriteBorder),
 )
 
@@ -295,6 +305,32 @@ fun SpiaggeNavHost(container: AppContainer) {
                     onInfoClick = { navController.navigate(Routes.INFO) },
                     onFavoriteAdded = showFavoriteAddedSnackbar,
                     onVisitedAdded = showVisitedAddedSnackbar,
+                )
+            }
+
+            composable(Routes.TRIPS) {
+                val vm: TripsViewModel = viewModel(
+                    factory = TripsViewModel.Factory(container.repository),
+                )
+                TripsScreen(
+                    viewModel = vm,
+                    onTripClick = { tripId -> navController.navigate(Routes.tripDetail(tripId)) },
+                    onInfoClick = { navController.navigate(Routes.INFO) },
+                )
+            }
+
+            composable(
+                route = Routes.TRIP_DETAIL,
+                arguments = listOf(navArgument("tripId") { type = NavType.LongType }),
+            ) { entry ->
+                val tripId = entry.arguments?.getLong("tripId") ?: return@composable
+                val vm: TripDetailViewModel = viewModel(
+                    factory = TripDetailViewModel.Factory(tripId, container.repository),
+                )
+                TripDetailScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onBeachClick = { id -> navController.navigate(Routes.beachDetail(id)) },
                 )
             }
 
