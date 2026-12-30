@@ -35,10 +35,18 @@ data class CurrentWeatherDto(
 
 @Serializable
 data class DailyWeatherDto(
+    @SerialName("time")
+    val time: List<String>? = null,
+    @SerialName("weather_code")
+    val weatherCode: List<Int>? = null,
     @SerialName("temperature_2m_max")
     val temperature2mMax: List<Double>? = null,
     @SerialName("temperature_2m_min")
     val temperature2mMin: List<Double>? = null,
+    @SerialName("wind_speed_10m_max")
+    val windSpeed10mMax: List<Double>? = null,
+    @SerialName("uv_index_max")
+    val uvIndexMax: List<Double?>? = null,
     @SerialName("sunrise")
     val sunrise: List<String>? = null,
     @SerialName("sunset")
@@ -49,6 +57,14 @@ data class DailyWeatherDto(
 data class OpenMeteoMarineResponse(
     @SerialName("current")
     val current: CurrentMarineDto? = null,
+    @SerialName("daily")
+    val daily: DailyMarineDto? = null,
+)
+
+@Serializable
+data class DailyMarineDto(
+    @SerialName("wave_height_max")
+    val waveHeightMax: List<Double?>? = null,
 )
 
 @Serializable

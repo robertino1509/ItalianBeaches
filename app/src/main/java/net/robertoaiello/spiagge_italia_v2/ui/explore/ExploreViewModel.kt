@@ -24,6 +24,7 @@ import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherSeaFilter
 import net.robertoaiello.spiagge_italia_v2.domain.model.beachDayScore
+import net.robertoaiello.spiagge_italia_v2.domain.model.forDayOffset
 import net.robertoaiello.spiagge_italia_v2.domain.model.matchesFilter
 import net.robertoaiello.spiagge_italia_v2.domain.model.matchesWeatherSeaFilter
 import net.robertoaiello.spiagge_italia_v2.domain.model.sortedByMode
@@ -42,6 +43,7 @@ data class ExploreUiState(
     val isWeatherFiltering: Boolean = false,
     val weatherSnapshots: Map<Int, WeatherInfo> = emptyMap(),
     val isRecommending: Boolean = false,
+    val selectedRecommendDayOffset: Int = 0,
     val recommendations: List<TodayRecommendation> = emptyList(),
     val beaches: List<BeachWithDistance> = emptyList(),
     val hasLocationPermission: Boolean = false,
@@ -61,6 +63,7 @@ class ExploreViewModel(
     private val isWeatherFilteringFlow = MutableStateFlow(false)
     private val weatherSnapshotsFlow = MutableStateFlow<Map<Int, WeatherInfo>>(emptyMap())
     private val isRecommendingFlow = MutableStateFlow(false)
+    private val recommendDayOffsetFlow = MutableStateFlow(0)
     private val recommendationsFlow = MutableStateFlow<List<TodayRecommendation>>(emptyList())
 
     private var weatherJob: Job? = null
@@ -78,10 +81,10 @@ class ExploreViewModel(
     val uiState: StateFlow<ExploreUiState> = combine(
         combine(queryFlow, filterFlow, sortFlow, ::Triple),
         combine(weatherFilterFlow, isWeatherFilteringFlow, weatherSnapshotsFlow, ::Triple),
-        combine(isRecommendingFlow, recommendationsFlow, ::Pair),
+        combine(isRecommendingFlow, recommendDayOffsetFlow, recommendationsFlow, ::Triple),
         baseBeachesFlow,
         locationProvider.hasPermission,
-    ) { (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), (isRecommending, recommendations), baseBeaches, hasPerm ->
+    ) { (query, filter, sortMode), (weatherFilter, isWeatherFiltering, snapshots), (isRecommending, recommendDayOffset, recommendations), baseBeaches, hasPerm ->
         val finalBeaches = if (weatherFilter == WeatherSeaFilter.NONE) {
             baseBeaches
         } else {
@@ -99,6 +102,7 @@ class ExploreViewModel(
             isWeatherFiltering = isWeatherFiltering,
             weatherSnapshots = snapshots,
             isRecommending = isRecommending,
+            selectedRecommendDayOffset = recommendDayOffset,
             recommendations = recommendations,
             beaches = finalBeaches,
             hasLocationPermission = hasPerm,
@@ -134,8 +138,13 @@ class ExploreViewModel(
         isWeatherFilteringFlow.value = false
     }
 
-    fun recommendBestBeachToday(onUnavailable: () -> Unit) {
+    fun recommendBestBeachToday(
+        dayOffset: Int = recommendDayOffsetFlow.value,
+        onUnavailable: () -> Unit = {},
+    ) {
         if (isRecommendingFlow.value) return
+        val clampedDay = dayOffset.coerceIn(0, 4)
+        recommendDayOffsetFlow.value = clampedDay
         viewModelScope.launch {
             isRecommendingFlow.value = true
             val candidates = baseBeachesFlow.first().take(20)
@@ -146,20 +155,21 @@ class ExploreViewModel(
                             latitude = item.beach.latitude,
                             longitude = item.beach.longitude,
                         ).getOrNull() ?: return@async null
+                        val dayWeather = weather.forDayOffset(clampedDay)
                         TodayRecommendation(
                             item = item,
-                            weather = weather,
-                            score = weather.beachDayScore(item.distanceKm),
+                            weather = dayWeather,
+                            score = dayWeather.beachDayScore(item.distanceKm),
                         )
                     }
                 }.awaitAll().filterNotNull()
             }
-            val top3 = evaluated
+            val top5 = evaluated
                 .sortedByDescending { it.score }
                 .take(5)
             isRecommendingFlow.value = false
-            if (top3.isNotEmpty()) {
-                recommendationsFlow.value = top3
+            if (top5.isNotEmpty()) {
+                recommendationsFlow.value = top5
             } else {
                 onUnavailable()
             }

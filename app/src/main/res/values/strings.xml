@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Offline Beach Catalog</string>
-    <string name="info_catalog_body">Includes 1,397 sea and lake beaches across all 20 Italian regions, available offline with descriptions, GPS coordinates, and favorites.</string>
+    <string name="info_catalog_body">Includes 1,484 sea and lake beaches across all 20 Italian regions, available offline with descriptions, GPS coordinates, and favorites.</string>
     <string name="info_services_title">Open Data &amp; Services</string>
     <string name="info_services_body">• Maps: MapLibre Native &amp; OpenStreetMap contributors\n• Weather: Open-Meteo Forecast API\n• Encyclopedic notes: Wikipedia (CC BY-SA 4.0)\n• Photos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Developer &amp; License</string>
@@ -367,4 +367,58 @@
     <string name="svc_water_sports">Water sports</string>
     <string name="svc_dog_friendly">Dog-friendly</string>
     <string name="svc_wheelchair">Wheelchair accessible</string>
+
+    <!-- Forecast & Itinerary Planner (v5.2) -->
+    <string name="recommend_day_today">Today</string>
+    <string name="recommend_day_tomorrow">Tomorrow</string>
+    <string name="trip_propose_action">Suggest itinerary</string>
+    <string name="trip_propose_title">Plan itinerary</string>
+    <string name="trip_propose_zone">Area</string>
+    <string name="trip_propose_near_me">Near me</string>
+    <string name="trip_propose_days">Duration (days)</string>
+    <string name="trip_propose_day_label">Day %1$d</string>
+    <string name="trip_propose_generate">Generate route</string>
+    <string name="trip_propose_save">Save to Trips</string>
+    <string name="trip_propose_empty">No beaches available for this area.</string>
+    <string name="trip_open_maps_route">Open route in Google Maps</string>
+    <string name="trip_propose_default_title">%1$s tour (%2$d days)</string>
+    <string name="sea_alert_moderate">Caution: moderate sea (waves %1$.1f m) — swim with care</string>
+    <string name="sea_alert_rough">Warning: rough sea (waves %1$.1f m) — swimming not recommended</string>
+
+    <!-- Sea-Day Utilities: UV Index, Parking, Checklist -->
+    <string name="weather_uv_index">UV Index</string>
+    <string name="uv_level_low">Low</string>
+    <string name="uv_level_moderate">Moderate</string>
+    <string name="uv_level_high">High</string>
+    <string name="uv_level_very_high">Very high</string>
+    <string name="uv_level_extreme">Extreme</string>
+    <string name="uv_tip_low">Minimal protection needed.</string>
+    <string name="uv_tip_moderate">Wear sunglasses and SPF 30+ sunscreen.</string>
+    <string name="uv_tip_high">SPF 30–50+, hat and sunglasses recommended.</string>
+    <string name="uv_tip_very_high">SPF 50+ sunscreen and shade during midday hours.</string>
+    <string name="uv_tip_extreme">Avoid midday sun; SPF 50+, hat and shirt essential.</string>
+    <string name="parking_title">Where I parked</string>
+    <string name="parking_action_cd">Where I parked</string>
+    <string name="parking_save_now">Save car position</string>
+    <string name="parking_update_now">Update position</string>
+    <string name="parking_note_label">Note (optional, e.g. sector / street)</string>
+    <string name="parking_walk_back">Walk back to car</string>
+    <string name="parking_clear">Remove parking</string>
+    <string name="parking_saved_at">Saved at %1$s</string>
+    <string name="parking_empty_hint">Save your current GPS position when you park so you can easily walk back to your car later.</string>
+    <string name="parking_saved_toast">Car position saved</string>
+    <string name="parking_cleared_toast">Parking removed</string>
+    <string name="checklist_title">Beach bag checklist</string>
+    <string name="checklist_action_cd">Beach bag checklist</string>
+    <string name="checklist_add_hint">Add item…</string>
+    <string name="checklist_reset">Reset checks</string>
+    <string name="checklist_progress">%1$d of %2$d ready</string>
+    <string name="checklist_default_sunscreen">Sunscreen (SPF 30/50)</string>
+    <string name="checklist_default_water">Fresh water</string>
+    <string name="checklist_default_towel">Beach towel</string>
+    <string name="checklist_default_umbrella">Beach umbrella</string>
+    <string name="checklist_default_sunglasses">Sunglasses &amp; hat</string>
+    <string name="checklist_default_flipflops">Flip-flops / water shoes</string>
+    <string name="checklist_default_snorkel">Snorkel mask</string>
+    <string name="checklist_default_docs">ID, phone &amp; power bank</string>
 </resources>

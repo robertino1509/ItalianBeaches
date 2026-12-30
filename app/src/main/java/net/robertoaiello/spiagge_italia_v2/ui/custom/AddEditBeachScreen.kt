@@ -2,6 +2,7 @@ package net.robertoaiello.spiagge_italia_v2.ui.custom
 
 import android.content.res.Configuration
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,6 +54,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,8 +74,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -511,6 +512,37 @@ fun AddEditBeachScreen(
     }
 
     val isEditing = state.existingBeach != null
+
+    if (showFullScreenMap) {
+        FullScreenMapPickerView(
+            initialLat = latitude,
+            initialLon = longitude,
+            onUseGps = { viewModel.currentLocation() },
+            onConfirm = { pickedLat, pickedLon ->
+                userPickedLocation = true
+                latitude = pickedLat
+                longitude = pickedLon
+                latText = String.format(Locale.US, "%.5f", latitude)
+                lonText = String.format(Locale.US, "%.5f", longitude)
+                cameraRequestKey++
+                cameraTarget = MapCameraTarget(latitude, longitude, 15.0, cameraRequestKey)
+                showFullScreenMap = false
+                if (isEditing) {
+                    viewModel.saveCoordinatesImmediately(latitude, longitude)
+                } else {
+                    triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
+                }
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.coordinates_saved_toast),
+                    Toast.LENGTH_SHORT,
+                ).show()
+            },
+            onDismiss = { showFullScreenMap = false },
+            modifier = modifier,
+        )
+        return
+    }
 
     Scaffold(
         modifier = modifier,
@@ -1028,44 +1060,16 @@ fun AddEditBeachScreen(
             }
         }
     }
-
-    if (showFullScreenMap) {
-        FullScreenMapPickerDialog(
-            initialLat = latitude,
-            initialLon = longitude,
-            onUseGps = { viewModel.currentLocation() },
-            onConfirm = { pickedLat, pickedLon ->
-                userPickedLocation = true
-                latitude = pickedLat
-                longitude = pickedLon
-                latText = String.format(Locale.US, "%.5f", latitude)
-                lonText = String.format(Locale.US, "%.5f", longitude)
-                cameraRequestKey++
-                cameraTarget = MapCameraTarget(latitude, longitude, 15.0, cameraRequestKey)
-                showFullScreenMap = false
-                if (isEditing) {
-                    viewModel.saveCoordinatesImmediately(latitude, longitude)
-                } else {
-                    triggerLookup(latitude, longitude, showToast = false, forceOverwrite = false)
-                }
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.coordinates_saved_toast),
-                    Toast.LENGTH_SHORT,
-                ).show()
-            },
-            onDismiss = { showFullScreenMap = false },
-        )
-    }
 }
 
 @Composable
-private fun FullScreenMapPickerDialog(
+private fun FullScreenMapPickerView(
     initialLat: Double,
     initialLon: Double,
     onUseGps: () -> LatLng?,
     onConfirm: (Double, Double) -> Unit,
     onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     var tempLat by remember { mutableDoubleStateOf(initialLat) }
@@ -1075,97 +1079,109 @@ private fun FullScreenMapPickerDialog(
         mutableStateOf<MapCameraTarget?>(MapCameraTarget(initialLat, initialLon, 15.0, 1))
     }
 
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        Scaffold(
-            topBar = {
-                SeaTopAppBar(
-                    title = { Text(stringResource(R.string.add_beach_location_title)) },
-                    navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.photos_close),
-                            )
-                        }
-                    },
-                    actions = {
-                        IconButton(
-                            onClick = {
-                                val gps = onUseGps()
-                                if (gps != null) {
-                                    tempLat = gps.latitude
-                                    tempLon = gps.longitude
-                                    tempCameraKey++
-                                    tempCameraTarget = MapCameraTarget(tempLat, tempLon, 15.5, tempCameraKey)
-                                } else {
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.add_beach_gps_unavailable),
-                                        Toast.LENGTH_SHORT,
-                                    ).show()
-                                }
-                            },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.MyLocation,
-                                contentDescription = stringResource(R.string.add_beach_use_gps),
-                            )
-                        }
-                    },
-                )
-            },
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            ) {
-                MapLibreLocationPicker(
-                    selectedLatLng = LatLng(tempLat, tempLon),
-                    cameraTarget = tempCameraTarget,
-                    onLocationSelected = { point ->
-                        tempLat = point.latitude
-                        tempLon = point.longitude
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                )
-                ElevatedCard(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+    BackHandler(onBack = onDismiss)
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            SeaTopAppBar(
+                title = { Text(stringResource(R.string.add_beach_location_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = stringResource(R.string.photos_close),
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(
+                        onClick = {
+                            val gps = onUseGps()
+                            if (gps != null) {
+                                tempLat = gps.latitude
+                                tempLon = gps.longitude
+                                tempCameraKey++
+                                tempCameraTarget = MapCameraTarget(tempLat, tempLon, 15.5, tempCameraKey)
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.add_beach_gps_unavailable),
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            }
+                        },
                     ) {
-                        Text(
-                            text = String.format(Locale.US, "%.5f, %.5f", tempLat, tempLon),
-                            style = MaterialTheme.typography.titleSmall,
+                        Icon(
+                            imageVector = Icons.Outlined.MyLocation,
+                            contentDescription = stringResource(R.string.add_beach_use_gps),
                         )
-                        Text(
-                            text = stringResource(R.string.add_beach_map_tap_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    }
+                    TextButton(onClick = { onConfirm(tempLat, tempLon) }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Check,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp),
                         )
-                        Button(
-                            onClick = { onConfirm(tempLat, tempLon) },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(stringResource(R.string.action_save_coordinates))
-                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(R.string.action_done),
+                            color = Color.White,
+                        )
+                    }
+                },
+            )
+        },
+        bottomBar = {
+            Surface(
+                tonalElevation = 4.dp,
+                shadowElevation = 8.dp,
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = String.format(Locale.US, "%.5f, %.5f", tempLat, tempLon),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        text = stringResource(R.string.add_beach_map_tap_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Button(
+                        onClick = { onConfirm(tempLat, tempLon) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.action_save_coordinates))
                     }
                 }
             }
+        },
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+        ) {
+            MapLibreLocationPicker(
+                selectedLatLng = LatLng(tempLat, tempLon),
+                initialZoom = 15.0,
+                cameraTarget = tempCameraTarget,
+                onLocationSelected = { point ->
+                    tempLat = point.latitude
+                    tempLon = point.longitude
+                },
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }

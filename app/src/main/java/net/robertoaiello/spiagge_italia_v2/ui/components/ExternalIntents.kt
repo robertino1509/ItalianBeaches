@@ -26,6 +26,58 @@ object ExternalIntents {
         }
     }
 
+    fun openWalkingNavigation(context: Context, latitude: Double, longitude: Double, label: String) {
+        val navUri = Uri.parse(
+            String.format(Locale.US, "google.navigation:q=%.6f,%.6f&mode=w", latitude, longitude),
+        )
+        val webUri = Uri.parse(
+            String.format(
+                Locale.US,
+                "https://www.google.com/maps/dir/?api=1&destination=%.6f,%.6f&travelmode=walking",
+                latitude,
+                longitude,
+            ),
+        )
+        if (!tryStartActivity(context, Intent(Intent.ACTION_VIEW, navUri))) {
+            if (!tryStartActivity(context, Intent(Intent.ACTION_VIEW, webUri))) {
+                openMapLocation(context, latitude, longitude, label)
+            }
+        }
+    }
+
+    fun openMultiStopRouteInMaps(context: Context, beaches: List<Beach>) {
+        if (beaches.isEmpty()) return
+        if (beaches.size == 1) {
+            val b = beaches.first()
+            openNavigation(context, b.latitude, b.longitude, b.name)
+            return
+        }
+        val origin = beaches.first()
+        val dest = beaches.last()
+        val waypoints = beaches.drop(1).dropLast(1).take(9)
+        val url = buildString {
+            append(
+                String.format(
+                    Locale.US,
+                    "https://www.google.com/maps/dir/?api=1&origin=%.6f,%.6f&destination=%.6f,%.6f&travelmode=driving",
+                    origin.latitude,
+                    origin.longitude,
+                    dest.latitude,
+                    dest.longitude,
+                ),
+            )
+            if (waypoints.isNotEmpty()) {
+                val wp = waypoints.joinToString("|") {
+                    String.format(Locale.US, "%.6f,%.6f", it.latitude, it.longitude)
+                }
+                append("&waypoints=").append(Uri.encode(wp))
+            }
+        }
+        if (!tryStartActivity(context, Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+            Toast.makeText(context, context.getString(R.string.no_maps_app), Toast.LENGTH_SHORT).show()
+        }
+    }
+
     fun openMapLocation(context: Context, latitude: Double, longitude: Double, label: String) {
         val encodedLabel = Uri.encode(label)
         val geoUri = Uri.parse(

@@ -201,6 +201,16 @@ data class MarineInfo(
     val wavePeriodSeconds: Double?,
 )
 
+data class DailyForecast(
+    val dateIso: String,
+    val condition: WeatherCondition,
+    val tempMinCelsius: Int?,
+    val tempMaxCelsius: Int,
+    val windSpeedMaxKmh: Int?,
+    val waveHeightMaxMeters: Double? = null,
+    val uvIndexMax: Double? = null,
+)
+
 data class WeatherInfo(
     val temperatureCelsius: Int,
     val apparentTemperatureCelsius: Int?,
@@ -216,7 +226,31 @@ data class WeatherInfo(
     val isDay: Boolean,
     val condition: WeatherCondition,
     val marine: MarineInfo? = null,
+    val dailyForecasts: List<DailyForecast> = emptyList(),
+    val uvIndexMax: Double? = null,
 )
+
+fun WeatherInfo.forDayOffset(dayOffset: Int): WeatherInfo {
+    if (dayOffset <= 0) return this
+    val day = dailyForecasts.getOrNull(dayOffset) ?: return this
+    val dayMarine = day.waveHeightMaxMeters?.let { maxWave ->
+        MarineInfo(
+            waveHeightMeters = maxWave,
+            seaSurfaceTempCelsius = marine?.seaSurfaceTempCelsius,
+            waveDirection = marine?.waveDirection,
+            wavePeriodSeconds = marine?.wavePeriodSeconds,
+        )
+    } ?: marine
+    return copy(
+        temperatureCelsius = day.tempMaxCelsius,
+        tempMinCelsius = day.tempMinCelsius,
+        tempMaxCelsius = day.tempMaxCelsius,
+        windSpeedKmh = day.windSpeedMaxKmh ?: windSpeedKmh,
+        condition = day.condition,
+        marine = dayMarine,
+        uvIndexMax = day.uvIndexMax ?: uvIndexMax,
+    )
+}
 
 data class BeachPhoto(
     val thumbnailUrl: String,

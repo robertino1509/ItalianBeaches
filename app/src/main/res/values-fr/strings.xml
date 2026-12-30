@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Catalogue de plages hors ligne</string>
-    <string name="info_catalog_body">Inclut 1 397 plages de mer et de lac dans les 20 régions italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
+    <string name="info_catalog_body">Inclut 1 484 plages de mer et de lac dans les 20 régions italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
     <string name="info_services_title">Données ouvertes &amp; Services</string>
     <string name="info_services_body">• Cartes : MapLibre Native &amp; OpenStreetMap\n• Météo : Open-Meteo Forecast API\n• Notes encyclopédiques : Wikipédia (CC BY-SA 4.0)\n• Photos : Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Développeur &amp; Licence</string>
@@ -367,4 +367,58 @@
     <string name="svc_water_sports">Sports nautiques</string>
     <string name="svc_dog_friendly">Chiens acceptés</string>
     <string name="svc_wheelchair">Accessible PMR</string>
+
+    <!-- Prévisions & Planificateur d'itinéraire (v5.2) -->
+    <string name="recommend_day_today">Aujourd\'hui</string>
+    <string name="recommend_day_tomorrow">Demain</string>
+    <string name="trip_propose_action">Proposer un circuit</string>
+    <string name="trip_propose_title">Planifier un itinéraire</string>
+    <string name="trip_propose_zone">Zone</string>
+    <string name="trip_propose_near_me">Près de moi</string>
+    <string name="trip_propose_days">Durée (jours)</string>
+    <string name="trip_propose_day_label">Jour %1$d</string>
+    <string name="trip_propose_generate">Générer le circuit</string>
+    <string name="trip_propose_save">Enregistrer dans Voyages</string>
+    <string name="trip_propose_empty">Aucune plage disponible pour cette zone.</string>
+    <string name="trip_open_maps_route">Ouvrir l\'itinéraire sur Google Maps</string>
+    <string name="trip_propose_default_title">Circuit %1$s (%2$d jours)</string>
+    <string name="sea_alert_moderate">Attention : mer agitée (vagues %1$.1f m) — prudence dans l\'eau</string>
+    <string name="sea_alert_rough">Alerte mer : forte houle (vagues %1$.1f m) — baignade déconseillée</string>
+
+    <!-- Utilitaires plage : UV, Parking, Checklist -->
+    <string name="weather_uv_index">Indice UV</string>
+    <string name="uv_level_low">Faible</string>
+    <string name="uv_level_moderate">Modéré</string>
+    <string name="uv_level_high">Élevé</string>
+    <string name="uv_level_very_high">Très élevé</string>
+    <string name="uv_level_extreme">Extrême</string>
+    <string name="uv_tip_low">Protection minimale suffisante.</string>
+    <string name="uv_tip_moderate">Lunettes de soleil et crème SPF 30+ conseillées.</string>
+    <string name="uv_tip_high">SPF 30–50+, chapeau et lunettes recommandés.</string>
+    <string name="uv_tip_very_high">Crème SPF 50+ et ombre aux heures chaudes.</string>
+    <string name="uv_tip_extreme">Évitez le soleil à midi ; SPF 50+, chapeau et t-shirt.</string>
+    <string name="parking_title">Où je me suis garé</string>
+    <string name="parking_action_cd">Où je me suis garé</string>
+    <string name="parking_save_now">Enregistrer la position</string>
+    <string name="parking_update_now">Mettre à jour la position</string>
+    <string name="parking_note_label">Note (optionnel, ex. zone / rue)</string>
+    <string name="parking_walk_back">Revenir à pied à la voiture</string>
+    <string name="parking_clear">Supprimer le parking</string>
+    <string name="parking_saved_at">Enregistré à %1$s</string>
+    <string name="parking_empty_hint">Enregistrez votre position GPS en garant pour retrouver facilement votre voiture à pied.</string>
+    <string name="parking_saved_toast">Position enregistrée</string>
+    <string name="parking_cleared_toast">Parking supprimé</string>
+    <string name="checklist_title">Checklist sac de plage</string>
+    <string name="checklist_action_cd">Checklist sac de plage</string>
+    <string name="checklist_add_hint">Ajouter un article…</string>
+    <string name="checklist_reset">Réinitialiser</string>
+    <string name="checklist_progress">%1$d sur %2$d prêts</string>
+    <string name="checklist_default_sunscreen">Crème solaire (SPF 30/50)</string>
+    <string name="checklist_default_water">Eau fraîche</string>
+    <string name="checklist_default_towel">Serviette de plage</string>
+    <string name="checklist_default_umbrella">Parasol</string>
+    <string name="checklist_default_sunglasses">Lunettes &amp; chapeau</string>
+    <string name="checklist_default_flipflops">Tongs / chaussures d\'eau</string>
+    <string name="checklist_default_snorkel">Masque de plongée</string>
+    <string name="checklist_default_docs">Papiers, téléphone et batterie</string>
 </resources>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiagge Italia</string>
+    <string name="app_subtitle">Офлайн-гид по пляжам Италии</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Обзор</string>
+    <string name="nav_regions">Регионы</string>
+    <string name="nav_map">Карта</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_info">Инфо</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_clear_search">Очистить поиск</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">Поиск пляжей, провинций, регионов…</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_beach">Пляж</string>
+    <string name="filter_cove">Бухта</string>
+    <string name="filter_cliff">Скалы и утесы</string>
+    <string name="filter_free">Дикий</string>
+    <string name="filter_managed">Оборудованный</string>
+    <string name="filter_favorites_only">Только избранное</string>
+
+    <!-- Counts & Units -->
+    <string name="beaches_count">%1$d пляжей</string>
+    <string name="distance_km">%1$.1f км</string>
+    <string name="visibility_km">%1$.1f км</string>
+
+    <!-- Location Permission Banner -->
+    <string name="location_banner_title">Сортировать по расстоянию</string>
+    <string name="location_banner_body">Разрешите доступ к геолокации, чтобы сначала видеть ближайшие к вам пляжи.</string>
+    <string name="location_banner_action">Включить</string>
+    <string name="location_refresh">Обновить геопозицию</string>
+
+    <!-- Empty States -->
+    <string name="empty_search_title">Пляжи не найдены</string>
+    <string name="empty_search_body">Попробуйте другое название или провинцию, либо сбросьте активные фильтры.</string>
+    <string name="empty_favorites_title">Избранных пляжей пока нет</string>
+    <string name="empty_favorites_body">Нажмите на значок сердца на любом пляже, чтобы сохранить его для быстрого офлайн-доступа.</string>
+
+    <!-- Detail Screen & Tabs -->
+    <string name="tab_description">Описание</string>
+    <string name="tab_photos">Фото</string>
+    <string name="tab_details">Детали</string>
+    <string name="tab_weather">Погода</string>
+    <string name="tab_map">Карта</string>
+    <string name="tab_nearby">Рядом</string>
+
+    <string name="action_navigate">Маршрут</string>
+    <string name="action_open_in_maps">Открыть в Картах</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_add_favorite">В избранное</string>
+    <string name="action_remove_favorite">Убрать из избранного</string>
+    <string name="action_copy_coordinates">Копировать координаты</string>
+    <string name="copied_to_clipboard">Координаты скопированы</string>
+    <string name="share_beach_text">%1$s (%2$s, %3$s) — %4$.5f, %5$.5f</string>
+    <string name="no_maps_app">Нет доступного приложения карт</string>
+    <string name="no_browser_app">Нет доступного браузера</string>
+
+    <!-- Detail Fields -->
+    <string name="detail_region">Регион</string>
+    <string name="detail_province">Провинция</string>
+    <string name="detail_distance">Расстояние</string>
+    <string name="detail_distance_unavailable">Геопозиция недоступна</string>
+    <string name="detail_type">Тип</string>
+    <string name="detail_management">Управление</string>
+    <string name="detail_crowding">Загруженность</string>
+    <string name="detail_services">Услуги</string>
+    <string name="detail_coordinates">Координаты</string>
+    <string name="detail_not_available">Не указано</string>
+    <string name="crowding_high">Высокая</string>
+    <string name="crowding_medium">Средняя</string>
+    <string name="crowding_low">Низкая</string>
+
+    <!-- Weather -->
+    <string name="weather_loading">Загрузка погоды…</string>
+    <string name="weather_error">Не удалось загрузить погоду. Проверьте подключение к интернету.</string>
+    <string name="weather_retry">Повторить</string>
+    <string name="weather_refresh">Обновить</string>
+    <string name="weather_feels_like">Ощущается как %1$d°C</string>
+    <string name="weather_min_max">Мин %1$d° / Макс %2$d°</string>
+    <string name="weather_humidity">Влажность</string>
+    <string name="weather_pressure">Давление</string>
+    <string name="weather_wind">Ветер</string>
+    <string name="weather_visibility">Видимость</string>
+    <string name="weather_sunrise">Восход</string>
+    <string name="weather_sunset">Закат</string>
+    <string name="weather_attribution">Погодные данные: Open-Meteo.com</string>
+
+    <!-- WMO Weather Codes -->
+    <string name="wmo_clear">Ясно</string>
+    <string name="wmo_mainly_clear">Малооблачно</string>
+    <string name="wmo_partly_cloudy">Переменная облачность</string>
+    <string name="wmo_overcast">Пасмурно</string>
+    <string name="wmo_fog">Туман</string>
+    <string name="wmo_drizzle">Морось</string>
+    <string name="wmo_rain">Дождь</string>
+    <string name="wmo_freezing_rain">Ледяной дождь</string>
+    <string name="wmo_snow">Снег</string>
+    <string name="wmo_showers">Ливень</string>
+    <string name="wmo_thunderstorm">Гроза</string>
+    <string name="wmo_unknown">Переменные условия</string>
+
+    <!-- Map -->
+    <string name="map_attribution">© Участники OpenStreetMap</string>
+    <string name="map_my_location">Мое местоположение</string>
+    <string name="map_view_details">Подробнее</string>
+    <string name="map_all_regions">Все регионы</string>
+
+    <!-- Nearby Services -->
+    <string name="nearby_subtitle">Найти места рядом с %1$s в приложении карт</string>
+    <string name="service_parking">Парковка</string>
+    <string name="service_hotels">Отели</string>
+    <string name="service_resorts">Курорты и апартаменты</string>
+    <string name="service_camping">Кемпинги</string>
+    <string name="service_spa">Спа и велнес</string>
+    <string name="service_bars">Бары и кафе</string>
+    <string name="service_restaurants">Рестораны</string>
+    <string name="service_pubs">Пабы</string>
+    <string name="service_nightlife">Ночные клубы</string>
+    <string name="service_shops">Магазины</string>
+    <string name="service_transport">Общественный транспорт</string>
+
+    <!-- Info Screen -->
+    <string name="info_version">Версия %1$s</string>
+    <string name="info_catalog_title">Офлайн-каталог пляжей</string>
+    <string name="info_catalog_body">Включает 1 484 морских и озерных пляжа во всех 20 регионах Италии — доступны офлайн с описаниями, GPS-координатами и избранным.</string>
+    <string name="info_services_title">Открытые данные и сервисы</string>
+    <string name="info_services_body">• Карты: MapLibre Native &amp; участники OpenStreetMap\n• Погода: Open-Meteo Forecast API\n• Справки: Википедия (CC BY-SA 4.0)\n• Фото: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
+    <string name="info_developer_title">Разработчик и лицензия</string>
+    <string name="info_developer_body">Spiagge Italia разработана Роберто Айелло (robi.aiello@gmail.com).\nЭто бесплатное приложение с открытым исходным кодом под лицензией MIT.</string>
+    <string name="info_email_action">Связаться с разработчиком</string>
+    <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
+    <string name="info_github_action">Открыть на GitHub</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches</string>
+    <string name="info_support_title">Поддержать проект</string>
+    <string name="info_support_body">Если приложение вам полезно, вы можете сделать добровольное пожертвование через PayPal или GoFundMe для поддержки проекта и разработчика.</string>
+    <string name="info_paypal_action">Поддержать через PayPal</string>
+    <string name="info_paypal_url">https://www.paypal.com/donate/?business=robi.aiello%40gmail.com&amp;currency_code=EUR&amp;item_name=Support+Spiagge+Italia+App</string>
+    <string name="info_gofundme_action">Поддержать на GoFundMe</string>
+    <string name="info_gofundme_url">https://gofund.me/bb5040948</string>
+
+    <!-- Practical Info & Sea Basins -->
+    <string name="section_practical_info">Полезная информация</string>
+    <string name="section_onsite_services">Удобства на пляже</string>
+    <string name="info_sea_label">Море</string>
+    <string name="sea_adriatic">Адриатическое море</string>
+    <string name="sea_tyrrhenian">Тирренское море</string>
+    <string name="sea_ionian">Ионическое море</string>
+    <string name="sea_ligurian">Лигурийское море</string>
+    <string name="sea_sardinia">Сардинское море</string>
+    <string name="sea_sicily">Сицилийское море</string>
+    <string name="sea_lake">Озеро</string>
+    <string name="tip_management_both">Смешанный пляж: есть как оборудованные зоны (лидо), так и свободные участки.</string>
+    <string name="tip_management_free">Свободный пляж: возьмите с собой зонт, воду и все необходимое на день.</string>
+    <string name="tip_management_serviced">Оборудованный пляж с пляжными клубами и сервисом.</string>
+    <string name="tip_crowding_high">Очень популярен в высокий сезон: рекомендуется приезжать рано утром.</string>
+    <string name="tip_crowding_medium">Умеренная загруженность: хороший баланс между удобствами и спокойствием.</string>
+    <string name="tip_crowding_low">Обычно спокойно: идеально для тех, кто ищет тишину и нетронутую природу.</string>
+    <string name="detail_surface">Покрытие</string>
+    <string name="section_wikipedia">Подробнее (Википедия)</string>
+    <string name="action_read_wikipedia">Читать в Википедии</string>
+    <string name="photos_loading">Загрузка фото в высоком разрешении…</string>
+    <string name="photos_empty">Онлайн-фото не найдены. Показано офлайн-изображение.</string>
+    <string name="photos_offline_badge">Офлайн-фото</string>
+    <string name="photos_attribution">Фото высокого разрешения через Wikimedia Commons</string>
+    <string name="photos_close">Закрыть</string>
+    <string name="photos_refresh">Обновить фото</string>
+
+    <!-- Personal Diary -->
+    <string name="section_my_diary">Моя оценка и заметки</string>
+    <string name="notes_placeholder">Добавить заметки (парковка, ветер, советы…)</string>
+    <string name="action_save_notes">Сохранить заметки</string>
+    <string name="notes_saved">Заметки сохранены</string>
+    <string name="rating_cd">Оценить на %1$d из 5</string>
+
+    <!-- Marine Conditions -->
+    <string name="section_marine_conditions">Состояние моря</string>
+    <string name="marine_wave_height">Волны</string>
+    <string name="marine_water_temp">Темп. воды</string>
+    <string name="marine_sea_state">Волнение</string>
+    <string name="sea_state_calm">Штиль</string>
+    <string name="sea_state_smooth">Слабое волнение</string>
+    <string name="sea_state_moderate">Умеренное</string>
+    <string name="sea_state_rough">Сильное</string>
+    <string name="sea_state_very_rough">Очень сильное</string>
+
+    <!-- Backup & Restore -->
+    <string name="section_backup_title">Резервная копия</string>
+    <string name="section_backup_body">Сохраняет избранное, оценки, посещенные пляжи, заметки и ваши места. Выберите Lite (только данные) или Полную (данные и все личные фото). Восстановление распознает оба формата автоматически.</string>
+    <string name="action_export_backup">Экспорт копии</string>
+    <string name="action_import_backup">Восстановить</string>
+    <string name="action_export_backup_lite">Lite-копия</string>
+    <string name="action_export_backup_full">Полная копия</string>
+    <string name="action_import_backup_auto">Восстановить</string>
+    <string name="backup_export_success">Копия экспортирована (%1$d пляжей)</string>
+    <string name="backup_export_full_success">Полная копия экспортирована (%1$d пляжей, %2$d фото)</string>
+    <string name="backup_import_success">Восстановлено %1$d пляжей из копии</string>
+    <string name="backup_import_full_success">Восстановлено %1$d пляжей и %2$d фото</string>
+    <string name="backup_error">Ошибка резервного копирования или восстановления</string>
+
+    <!-- Polish Pass Additions -->
+    <string name="filter_rated">С оценкой ★</string>
+    <string name="sort_distance">Расстояние</string>
+    <string name="sort_rating">Оценка ★</string>
+    <string name="sort_name">А–Я</string>
+    <string name="view_list">Список</string>
+    <string name="view_map">Карта</string>
+    <string name="info_support_badge">Бесплатно · Open Source</string>
+    <string name="info_developer_email">robi.aiello@gmail.com</string>
+    <string name="no_email_app">Почтовое приложение не найдено</string>
+    <string name="favorites_group_by_region">По регионам</string>
+
+    <!-- Custom Beaches, Report & Weather Filter -->
+    <string name="badge_user_added">Личное</string>
+    <string name="action_report_beach">Сообщить о пляже</string>
+    <string name="action_edit_beach">Изменить</string>
+    <string name="action_delete_beach">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="delete_beach_confirm_title">Удалить место?</string>
+    <string name="delete_beach_confirm_body">Вы уверены, что хотите удалить \"%1$s\" из локальных мест?</string>
+    <string name="report_email_subject">[%1$s v%2$s] Отчет: %3$s</string>
+    <string name="report_email_body">ID пляжа: %1$d\nНазвание: %2$s\nРегион: %3$s\nПровинция: %4$s\nКоординаты: %5$s\n\nОпишите проблему или обновление:\n</string>
+    <string name="add_beach_title">Добавить пляж / место</string>
+    <string name="edit_beach_title">Редактировать место</string>
+    <string name="add_beach_name_label">Название *</string>
+    <string name="add_beach_province_label">Провинция / Город</string>
+    <string name="add_beach_services_label">Услуги (через запятую)</string>
+    <string name="add_beach_description_label">Описание / Заметки</string>
+    <string name="add_beach_location_title">Местоположение</string>
+    <string name="add_beach_use_gps">Использовать GPS</string>
+    <string name="add_beach_gps_unavailable">GPS недоступен</string>
+    <string name="add_beach_map_tap_hint">Коснитесь карты, чтобы поставить точку, или введите координаты ниже.</string>
+    <string name="add_beach_lat_label">Широта</string>
+    <string name="add_beach_lon_label">Долгота</string>
+    <string name="add_beach_photo_title">Фото</string>
+    <string name="add_beach_photo_hint">Если не сделать фото, приложение автоматически поищет на Wikimedia Commons.</string>
+    <string name="add_beach_take_photo">Сделать фото</string>
+    <string name="add_beach_name_required">Введите название</string>
+    <string name="add_beach_saved">Место сохранено локально</string>
+    <string name="action_save_beach">Сохранить место</string>
+    <string name="type_place">Место</string>
+    <string name="management_both">Свободный / Оборудованный</string>
+    <string name="section_custom_backup_title">Ваши добавленные места</string>
+    <string name="section_custom_backup_body">Экспорт или импорт только пляжей и мест, добавленных локально на этом устройстве.</string>
+    <string name="custom_backup_export_success">Экспортировано %1$d личных мест</string>
+    <string name="custom_backup_import_success">Импортировано %1$d личных мест</string>
+    <string name="weather_filter_sunny">Солнечно</string>
+    <string name="weather_filter_calm_sea">Спокойное море</string>
+    <string name="weather_filter_sunny_calm">Солнце и штиль</string>
+    <string name="weather_filter_top20_hint">Фильтр по 20 ближайшим пляжам (Open-Meteo)</string>
+    <string name="action_filters">Фильтры</string>
+    <string name="action_filters_count">Фильтры (%1$d)</string>
+    <string name="action_reset_filters">Сбросить</string>
+    <string name="action_done">Готово</string>
+    <string name="filter_section_type">Тип и доступ</string>
+    <string name="filter_section_weather">Погода и море</string>
+    <string name="filter_section_sort">Сортировка</string>
+    <string name="weather_filter_any">Любая погода</string>
+    <string name="filter_user_added">Личные</string>
+    <string name="favorites_tab_saved">Сохраненные (%1$d)</string>
+    <string name="favorites_tab_user_added">Личные (%1$d)</string>
+    <string name="empty_user_added_title">Добавленных мест пока нет</string>
+    <string name="empty_user_added_body">Нажмите + на экране «Обзор», чтобы добавить собственные пляжи и любимые бухты.</string>
+    <string name="action_pick_gallery">Галерея</string>
+    <string name="section_my_photos">Мои фото</string>
+    <string name="my_photos_empty_hint">Сделайте снимок или выберите фото из галереи, чтобы сохранить воспоминания офлайн.</string>
+    <string name="photo_added_toast">Фото добавлено</string>
+    <string name="filter_visited">Посещенные ✓</string>
+    <string name="badge_visited">Посещен ✓</string>
+    <string name="action_mark_visited">Посещен</string>
+    <string name="favorites_visited_counter">Посещено: %1$d / %2$d пляжей</string>
+    <string name="action_more_options">Ещё</string>
+    <string name="action_autofill_from_map">Автозаполнение</string>
+    <string name="autofill_success">Данные заполнены с карты</string>
+    <string name="autofill_empty">Для этой точки данные не найдены</string>
+    <string name="action_recommend_today">Совет на сегодня</string>
+    <string name="recommend_today_title">Рекомендуемые пляжи</string>
+    <string name="recommend_today_subtitle">Топ-5 ближайших пляжей с лучшей погодой и состоянием моря:</string>
+    <string name="recommend_today_unavailable">Не удалось проверить текущую погоду</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">Нравится Spiagge Italia?</string>
+    <string name="donation_dialog_body">Приложение бесплатно, без рекламы и с открытым кодом. Если оно помогает вам открывать пляжи Италии, вы можете угостить разработчика кофе добровольным пожертвованием.</string>
+    <string name="donation_dialog_later">Позже</string>
+    <string name="donation_dialog_never">Больше не показывать</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">Посещенные (%1$d)</string>
+    <string name="empty_visited_title">Посещенных пляжей пока нет</string>
+    <string name="empty_visited_body">Отметьте пляж как посещенный на его странице, чтобы вести свой морской дневник.</string>
+    <string name="snackbar_added_to_favorites">Добавлено в избранное</string>
+    <string name="snackbar_open_favorites">Открыть</string>
+    <string name="diary_stats_title">Морской дневник</string>
+    <string name="diary_stats_summary">%1$d / %2$d пляжей посещено в %3$d регионах</string>
+    <string name="diary_stats_all_regions">Все</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">Сделать обложкой</string>
+    <string name="action_restore_default_cover">Сбросить обложку</string>
+    <string name="badge_cover">Обложка</string>
+    <string name="cover_updated_toast">Обложка обновлена</string>
+    <string name="cover_restored_toast">Стандартная обложка восстановлена</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">Отмечено как посещенное</string>
+    <string name="snackbar_open_diary">Дневник</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d пляжей · %3$d регионов · %4$d/6 морей</string>
+    <string name="diary_region_title">Дневник · %1$s</string>
+    <string name="diary_share_action">Поделиться дневником</string>
+    <string name="diary_share_subject">Мой морской дневник · Spiagge Italia</string>
+    <string name="diary_share_text">Мой морской дневник в Spiagge Italia:\n• Посещено пляжей: %1$d / %2$d\n• Исследовано регионов: %3$d\n• Морей Италии: %4$d / 6\n• Любимый регион: %5$s</string>
+    <string name="diary_visited_on">Посещено: %1$s</string>
+    <string name="diary_date_unset">Дата не указана</string>
+    <string name="diary_change_date">Изменить дату</string>
+    <string name="diary_clear_date">Очистить дату</string>
+    <string name="favorites_group_by_year">По годам</string>
+    <string name="diary_year_undated">Без даты</string>
+    <string name="filter_visited_only">Только посещенные ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">Поездки</string>
+    <string name="action_expand_map">Развернуть</string>
+    <string name="action_confirm_location">Подтвердить точку</string>
+    <string name="action_add_visit">Добавить визит</string>
+    <string name="action_add_to_trip">В поездку</string>
+    <string name="section_visit_history">История посещений (%1$d)</string>
+    <string name="visit_note_hint">Короткая заметка (напр. штиль, закат…)</string>
+    <string name="visit_added_toast">Визит добавлен</string>
+    <string name="trip_stop_added_toast">Пляж добавлен в поездку</string>
+    <string name="trip_new_title">Новая поездка</string>
+    <string name="trip_edit_title">Редактировать поездку</string>
+    <string name="trip_title_label">Название поездки *</string>
+    <string name="trip_start_date">Начало</string>
+    <string name="trip_end_date">Конец</string>
+    <string name="trip_notes_label">Заметки о поездке</string>
+    <string name="trip_stops_count">%1$d остановок</string>
+    <string name="trip_new_title_hint">Или создать новую поездку…</string>
+    <string name="trip_create_and_add">Создать и добавить</string>
+    <string name="trip_add_stop">Добавить пляж</string>
+    <string name="trip_empty_stops">К этой поездке пока не привязаны пляжи.</string>
+    <string name="empty_trips_title">Поездок пока нет</string>
+    <string name="empty_trips_body">Нажмите +, чтобы создать первый дневник путешествий с пляжами, датами и воспоминаниями.</string>
+    <string name="trip_delete_confirm_title">Удалить поездку?</string>
+    <string name="trip_delete_confirm_body">Вы уверены, что хотите удалить \"%1$s\" из дневника путешествий?</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">Сохранить координаты</string>
+    <string name="coordinates_saved_toast">Координаты сохранены</string>
+    <string name="badge_user_edited">Изменен</string>
+    <string name="filter_personal_added">Добавленные</string>
+    <string name="filter_personal_edited">Измененные</string>
+    <string name="add_beach_other_services_label">Другие услуги (необязательно)</string>
+    <string name="svc_bar">Бары</string>
+    <string name="svc_restaurants">Рестораны</string>
+    <string name="svc_parking">Парковка</string>
+    <string name="svc_beach_clubs">Пляжные клубы</string>
+    <string name="svc_equipment_rental">Прокат снаряжения</string>
+    <string name="svc_pedal_boat">Катамараны</string>
+    <string name="svc_boat_rental">Аренда лодок</string>
+    <string name="svc_hotels">Отели</string>
+    <string name="svc_camping">Кемпинги</string>
+    <string name="svc_showers">Душевые</string>
+    <string name="svc_lifeguard">Спасатели</string>
+    <string name="svc_kiosk">Киоск</string>
+    <string name="svc_water_sports">Водный спорт</string>
+    <string name="svc_dog_friendly">Можно с собаками</string>
+    <string name="svc_wheelchair">Доступно для колясок</string>
+
+    <!-- Forecast & Itinerary Planner (v5.2) -->
+    <string name="recommend_day_today">Сегодня</string>
+    <string name="recommend_day_tomorrow">Завтра</string>
+    <string name="trip_propose_action">Предложить маршрут</string>
+    <string name="trip_propose_title">Планировщик маршрута</string>
+    <string name="trip_propose_zone">Район</string>
+    <string name="trip_propose_near_me">Рядом со мной</string>
+    <string name="trip_propose_days">Длительность (дней)</string>
+    <string name="trip_propose_day_label">День %1$d</string>
+    <string name="trip_propose_generate">Создать маршрут</string>
+    <string name="trip_propose_save">Сохранить в Поездки</string>
+    <string name="trip_propose_empty">В этой зоне нет доступных пляжей.</string>
+    <string name="trip_open_maps_route">Открыть маршрут в Google Картах</string>
+    <string name="trip_propose_default_title">Тур %1$s (%2$d дн.)</string>
+    <string name="sea_alert_moderate">Осторожно: умеренное волнение (волны %1$.1f м) — купайтесь аккуратно</string>
+    <string name="sea_alert_rough">Внимание: сильное волнение (волны %1$.1f м) — купание не рекомендуется</string>
+
+    <!-- Sea-Day Utilities: UV Index, Parking, Checklist -->
+    <string name="weather_uv_index">УФ-индекс</string>
+    <string name="uv_level_low">Низкий</string>
+    <string name="uv_level_moderate">Умеренный</string>
+    <string name="uv_level_high">Высокий</string>
+    <string name="uv_level_very_high">Очень высокий</string>
+    <string name="uv_level_extreme">Экстремальный</string>
+    <string name="uv_tip_low">Минимальная защита.</string>
+    <string name="uv_tip_moderate">Наденьте очки и крем SPF 30+.</string>
+    <string name="uv_tip_high">Рекомендуются SPF 30–50+, головной убор и очки.</string>
+    <string name="uv_tip_very_high">Крем SPF 50+ и тень в полуденные часы.</string>
+    <string name="uv_tip_extreme">Избегайте солнца в полдень; обязательны SPF 50+, шляпа и одежда.</string>
+    <string name="parking_title">Где я припарковался</string>
+    <string name="parking_action_cd">Где я припарковался</string>
+    <string name="parking_save_now">Сохранить место авто</string>
+    <string name="parking_update_now">Обновить позицию</string>
+    <string name="parking_note_label">Заметка (необяз., напр. сектор / улица)</string>
+    <string name="parking_walk_back">Пешком к машине</string>
+    <string name="parking_clear">Удалить парковку</string>
+    <string name="parking_saved_at">Сохранено в %1$s</string>
+    <string name="parking_empty_hint">Сохраните текущую GPS-точку при парковке, чтобы потом легко вернуться к машине пешком.</string>
+    <string name="parking_saved_toast">Место парковки сохранено</string>
+    <string name="parking_cleared_toast">Парковка удалена</string>
+    <string name="checklist_title">Чек-лист пляжной сумки</string>
+    <string name="checklist_action_cd">Чек-лист пляжной сумки</string>
+    <string name="checklist_add_hint">Добавить пункт…</string>
+    <string name="checklist_reset">Сбросить отметки</string>
+    <string name="checklist_progress">Готово: %1$d из %2$d</string>
+    <string name="checklist_default_sunscreen">Солнцезащитный крем (SPF 30/50)</string>
+    <string name="checklist_default_water">Пресная вода</string>
+    <string name="checklist_default_towel">Пляжное полотенце</string>
+    <string name="checklist_default_umbrella">Пляжный зонт</string>
+    <string name="checklist_default_sunglasses">Очки и головной убор</string>
+    <string name="checklist_default_flipflops">Шлепанцы / аквашузы</string>
+    <string name="checklist_default_snorkel">Маска для снорклинга</string>
+    <string name="checklist_default_docs">Документы, телефон и пауэрбанк</string>
+</resources>

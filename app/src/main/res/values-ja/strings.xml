@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiagge Italia</string>
+    <string name="app_subtitle">イタリアのビーチ オフラインガイド</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">探す</string>
+    <string name="nav_regions">州</string>
+    <string name="nav_map">地図</string>
+    <string name="nav_favorites">お気に入り</string>
+    <string name="nav_info">情報</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_clear_search">検索をクリア</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">ビーチ・県・州を検索…</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_beach">ビーチ</string>
+    <string name="filter_cove">入り江</string>
+    <string name="filter_cliff">崖・岩場</string>
+    <string name="filter_free">無料</string>
+    <string name="filter_managed">設備あり</string>
+    <string name="filter_favorites_only">お気に入りのみ</string>
+
+    <!-- Counts & Units -->
+    <string name="beaches_count">%1$d 件のビーチ</string>
+    <string name="distance_km">%1$.1f km</string>
+    <string name="visibility_km">%1$.1f km</string>
+
+    <!-- Location Permission Banner -->
+    <string name="location_banner_title">距離順に並べ替え</string>
+    <string name="location_banner_body">位置情報へのアクセスを許可すると、現在地に近いビーチから表示します。</string>
+    <string name="location_banner_action">有効にする</string>
+    <string name="location_refresh">現在地を更新</string>
+
+    <!-- Empty States -->
+    <string name="empty_search_title">ビーチが見つかりません</string>
+    <string name="empty_search_body">別の名前や県で検索するか、フィルターをリセットしてください。</string>
+    <string name="empty_favorites_title">お気に入りのビーチはまだありません</string>
+    <string name="empty_favorites_body">ビーチのハートアイコンをタップすると、オフラインでもすぐ見られるようここに保存されます。</string>
+
+    <!-- Detail Screen & Tabs -->
+    <string name="tab_description">概要</string>
+    <string name="tab_photos">写真</string>
+    <string name="tab_details">詳細</string>
+    <string name="tab_weather">天気</string>
+    <string name="tab_map">地図</string>
+    <string name="tab_nearby">周辺</string>
+
+    <string name="action_navigate">ナビ</string>
+    <string name="action_open_in_maps">マップで開く</string>
+    <string name="action_share">共有</string>
+    <string name="action_add_favorite">お気に入りに追加</string>
+    <string name="action_remove_favorite">お気に入りから削除</string>
+    <string name="action_copy_coordinates">座標をコピー</string>
+    <string name="copied_to_clipboard">座標をコピーしました</string>
+    <string name="share_beach_text">%1$s (%2$s, %3$s) — %4$.5f, %5$.5f</string>
+    <string name="no_maps_app">利用可能な地図アプリがありません</string>
+    <string name="no_browser_app">利用可能なブラウザアプリがありません</string>
+
+    <!-- Detail Fields -->
+    <string name="detail_region">州</string>
+    <string name="detail_province">県</string>
+    <string name="detail_distance">距離</string>
+    <string name="detail_distance_unavailable">位置情報を取得できません</string>
+    <string name="detail_type">タイプ</string>
+    <string name="detail_management">管理形態</string>
+    <string name="detail_crowding">混雑度</string>
+    <string name="detail_services">施設・サービス</string>
+    <string name="detail_coordinates">座標</string>
+    <string name="detail_not_available">記載なし</string>
+    <string name="crowding_high">混雑</string>
+    <string name="crowding_medium">普通</string>
+    <string name="crowding_low">空いている</string>
+
+    <!-- Weather -->
+    <string name="weather_loading">現在の天気を読み込み中…</string>
+    <string name="weather_error">天気を読み込めませんでした。インターネット接続をご確認ください。</string>
+    <string name="weather_retry">再試行</string>
+    <string name="weather_refresh">更新</string>
+    <string name="weather_feels_like">体感温度 %1$d°C</string>
+    <string name="weather_min_max">最低 %1$d° / 最高 %2$d°</string>
+    <string name="weather_humidity">湿度</string>
+    <string name="weather_pressure">気圧</string>
+    <string name="weather_wind">風速</string>
+    <string name="weather_visibility">視程</string>
+    <string name="weather_sunrise">日の出</string>
+    <string name="weather_sunset">日の入り</string>
+    <string name="weather_attribution">気象データ提供: Open-Meteo.com</string>
+
+    <!-- WMO Weather Codes -->
+    <string name="wmo_clear">快晴</string>
+    <string name="wmo_mainly_clear">晴れ</string>
+    <string name="wmo_partly_cloudy">一部曇り</string>
+    <string name="wmo_overcast">曇り</string>
+    <string name="wmo_fog">霧</string>
+    <string name="wmo_drizzle">霧雨</string>
+    <string name="wmo_rain">雨</string>
+    <string name="wmo_freezing_rain">着氷性の雨</string>
+    <string name="wmo_snow">雪</string>
+    <string name="wmo_showers">にわか雨</string>
+    <string name="wmo_thunderstorm">雷雨</string>
+    <string name="wmo_unknown">変わりやすい天気</string>
+
+    <!-- Map -->
+    <string name="map_attribution">© OpenStreetMap contributors</string>
+    <string name="map_my_location">現在地</string>
+    <string name="map_view_details">詳細</string>
+    <string name="map_all_regions">すべての州</string>
+
+    <!-- Nearby Services -->
+    <string name="nearby_subtitle">地図アプリで %1$s 周辺のスポットを探す</string>
+    <string name="service_parking">駐車場</string>
+    <string name="service_hotels">ホテル</string>
+    <string name="service_resorts">リゾート・アパート</string>
+    <string name="service_camping">キャンプ場</string>
+    <string name="service_spa">スパ・ウェルネス</string>
+    <string name="service_bars">バー・カフェ</string>
+    <string name="service_restaurants">レストラン</string>
+    <string name="service_pubs">パブ</string>
+    <string name="service_nightlife">ナイトクラブ</string>
+    <string name="service_shops">ショップ</string>
+    <string name="service_transport">公共交通機関</string>
+
+    <!-- Info Screen -->
+    <string name="info_version">バージョン %1$s</string>
+    <string name="info_catalog_title">オフライン ビーチカタログ</string>
+    <string name="info_catalog_body">イタリア全20州の1,484か所の海・湖のビーチを収録。解説、GPS座標、お気に入り機能をオフラインで利用できます。</string>
+    <string name="info_services_title">オープンデータ・サービス</string>
+    <string name="info_services_body">• 地図: MapLibre Native &amp; OpenStreetMap contributors\n• 天気: Open-Meteo Forecast API\n• 解説: Wikipedia (CC BY-SA 4.0)\n• 写真: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
+    <string name="info_developer_title">開発者・ライセンス</string>
+    <string name="info_developer_body">Spiagge Italia は Roberto Aiello (robi.aiello@gmail.com) により開発されました。\nMITライセンスに基づく無料・オープンソースアプリです。</string>
+    <string name="info_email_action">開発者に連絡</string>
+    <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
+    <string name="info_github_action">GitHub で見る</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches</string>
+    <string name="info_support_title">プロジェクトを支援</string>
+    <string name="info_support_body">このアプリが役に立ったら、PayPal または GoFundMe での任意の寄付でプロジェクトと開発者を応援できます。</string>
+    <string name="info_paypal_action">PayPal で寄付</string>
+    <string name="info_paypal_url">https://www.paypal.com/donate/?business=robi.aiello%40gmail.com&amp;currency_code=EUR&amp;item_name=Support+Spiagge+Italia+App</string>
+    <string name="info_gofundme_action">GoFundMe で支援</string>
+    <string name="info_gofundme_url">https://gofund.me/bb5040948</string>
+
+    <!-- Practical Info & Sea Basins -->
+    <string name="section_practical_info">実用情報</string>
+    <string name="section_onsite_services">現地設備</string>
+    <string name="info_sea_label">海域</string>
+    <string name="sea_adriatic">アドリア海</string>
+    <string name="sea_tyrrhenian">ティレニア海</string>
+    <string name="sea_ionian">イオニア海</string>
+    <string name="sea_ligurian">リグリア海</string>
+    <string name="sea_sardinia">サルデーニャ海</string>
+    <string name="sea_sicily">シチリア海</string>
+    <string name="sea_lake">湖</string>
+    <string name="tip_management_both">有料・無料エリア併設：ビーチクラブと自由利用エリアの両方があります。</string>
+    <string name="tip_management_free">自由利用ビーチ：パラソルや飲み物などは各自でご用意ください。</string>
+    <string name="tip_management_serviced">ビーチクラブや設備が整った管理ビーチです。</string>
+    <string name="tip_crowding_high">ハイシーズンは非常に人気：早朝の到着がおすすめです。</string>
+    <string name="tip_crowding_medium">適度な混雑：設備と落ち着きのバランスが取れています。</string>
+    <string name="tip_crowding_low">普段は静か：落ち着いた雰囲気や自然豊かな景色を求める方に最適です。</string>
+    <string name="detail_surface">ビーチの地質</string>
+    <string name="section_wikipedia">詳細情報 (Wikipedia)</string>
+    <string name="action_read_wikipedia">Wikipedia で読む</string>
+    <string name="photos_loading">高解像度写真を読み込み中…</string>
+    <string name="photos_empty">オンライン写真が見つかりませんでした。オフライン画像を表示しています。</string>
+    <string name="photos_offline_badge">オフライン画像</string>
+    <string name="photos_attribution">高解像度写真: Wikimedia Commons</string>
+    <string name="photos_close">閉じる</string>
+    <string name="photos_refresh">写真を更新</string>
+
+    <!-- Personal Diary -->
+    <string name="section_my_diary">評価とメモ</string>
+    <string name="notes_placeholder">個人メモを追加（駐車場、風向き、ヒント…）</string>
+    <string name="action_save_notes">メモを保存</string>
+    <string name="notes_saved">メモを保存しました</string>
+    <string name="rating_cd">5点満点中 %1$d 点で評価</string>
+
+    <!-- Marine Conditions -->
+    <string name="section_marine_conditions">海況</string>
+    <string name="marine_wave_height">波高</string>
+    <string name="marine_water_temp">水温</string>
+    <string name="marine_sea_state">海面の状態</string>
+    <string name="sea_state_calm">穏やか</string>
+    <string name="sea_state_smooth">さざ波</string>
+    <string name="sea_state_moderate">やや波あり</string>
+    <string name="sea_state_rough">波が高い</string>
+    <string name="sea_state_very_rough">非常に荒れている</string>
+
+    <!-- Backup & Restore -->
+    <string name="section_backup_title">バックアップと復元</string>
+    <string name="section_backup_body">お気に入り、評価、訪問済みビーチ、メモ、追加したスポットを保存します。ライト版（データのみ）またはフル版（データ＋個人写真）を選択でき、復元時は自動判別します。</string>
+    <string name="action_export_backup">バックアップ書き出し</string>
+    <string name="action_import_backup">バックアップ復元</string>
+    <string name="action_export_backup_lite">ライト版</string>
+    <string name="action_export_backup_full">フル版</string>
+    <string name="action_import_backup_auto">復元する</string>
+    <string name="backup_export_success">バックアップを書き出しました（%1$d ビーチ）</string>
+    <string name="backup_export_full_success">フルバックアップを書き出しました（%1$d ビーチ、写真 %2$d 枚）</string>
+    <string name="backup_import_success">バックアップから %1$d ビーチを復元しました</string>
+    <string name="backup_import_full_success">%1$d ビーチと写真 %2$d 枚を復元しました</string>
+    <string name="backup_error">バックアップまたは復元に失敗しました</string>
+
+    <!-- Polish Pass Additions -->
+    <string name="filter_rated">評価済み ★</string>
+    <string name="sort_distance">距離</string>
+    <string name="sort_rating">評価 ★</string>
+    <string name="sort_name">A–Z</string>
+    <string name="view_list">リスト</string>
+    <string name="view_map">地図</string>
+    <string name="info_support_badge">無料 · オープンソース</string>
+    <string name="info_developer_email">robi.aiello@gmail.com</string>
+    <string name="no_email_app">メールアプリが見つかりません</string>
+    <string name="favorites_group_by_region">州別</string>
+
+    <!-- Custom Beaches, Report & Weather Filter -->
+    <string name="badge_user_added">個人</string>
+    <string name="action_report_beach">ビーチを報告</string>
+    <string name="action_edit_beach">編集</string>
+    <string name="action_delete_beach">削除</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="delete_beach_confirm_title">スポットを削除しますか？</string>
+    <string name="delete_beach_confirm_body">ローカルスポットから「%1$s」を削除してもよろしいですか？</string>
+    <string name="report_email_subject">[%1$s v%2$s] 報告: %3$s</string>
+    <string name="report_email_body">ビーチ ID: %1$d\n名前: %2$s\n州: %3$s\n県: %4$s\n座標: %5$s\n\n問題や更新内容をご記入ください:\n</string>
+    <string name="add_beach_title">ビーチ / スポットを追加</string>
+    <string name="edit_beach_title">スポットを編集</string>
+    <string name="add_beach_name_label">名前 *</string>
+    <string name="add_beach_province_label">県 / 町</string>
+    <string name="add_beach_services_label">設備・サービス（カンマ区切り）</string>
+    <string name="add_beach_description_label">説明 / メモ</string>
+    <string name="add_beach_location_title">位置</string>
+    <string name="add_beach_use_gps">GPS を使用</string>
+    <string name="add_beach_gps_unavailable">GPS 位置情報を取得できません</string>
+    <string name="add_beach_map_tap_hint">地図上をタップしてピンを置くか、下で座標を編集してください。</string>
+    <string name="add_beach_lat_label">緯度</string>
+    <string name="add_beach_lon_label">経度</string>
+    <string name="add_beach_photo_title">写真</string>
+    <string name="add_beach_photo_hint">写真を撮らない場合、利用可能であれば Wikimedia Commons から自動で検索します。</string>
+    <string name="add_beach_take_photo">写真を撮る</string>
+    <string name="add_beach_name_required">名前を入力してください</string>
+    <string name="add_beach_saved">スポットをローカルに保存しました</string>
+    <string name="action_save_beach">スポットを保存</string>
+    <string name="type_place">スポット</string>
+    <string name="management_both">無料 / 設備あり</string>
+    <string name="section_custom_backup_title">追加したスポット</string>
+    <string name="section_custom_backup_body">この端末にローカル追加したビーチ・スポットのみを書き出しまたは読み込みます。</string>
+    <string name="custom_backup_export_success">%1$d 件の個人スポットを書き出しました</string>
+    <string name="custom_backup_import_success">%1$d 件の個人スポットを読み込みました</string>
+    <string name="weather_filter_sunny">晴れ</string>
+    <string name="weather_filter_calm_sea">穏やかな海</string>
+    <string name="weather_filter_sunny_calm">晴れ＆穏やかな海</string>
+    <string name="weather_filter_top20_hint">近い上位20ビーチで絞り込み（Open-Meteo リアルタイム）</string>
+    <string name="action_filters">フィルター</string>
+    <string name="action_filters_count">フィルター (%1$d)</string>
+    <string name="action_reset_filters">リセット</string>
+    <string name="action_done">完了</string>
+    <string name="filter_section_type">タイプ・利用形態</string>
+    <string name="filter_section_weather">天気・海況</string>
+    <string name="filter_section_sort">並び替え</string>
+    <string name="weather_filter_any">すべての天気</string>
+    <string name="filter_user_added">個人</string>
+    <string name="favorites_tab_saved">保存済み (%1$d)</string>
+    <string name="favorites_tab_user_added">個人 (%1$d)</string>
+    <string name="empty_user_added_title">追加したスポットはまだありません</string>
+    <string name="empty_user_added_body">「探す」の + ボタンから、お気に入りの海岸スポットやビーチを追加できます。</string>
+    <string name="action_pick_gallery">ギャラリー</string>
+    <string name="section_my_photos">マイフォト</string>
+    <string name="my_photos_empty_hint">写真を撮るかギャラリーから選んで、思い出をオフライン保存できます。</string>
+    <string name="photo_added_toast">写真を追加しました</string>
+    <string name="filter_visited">訪問済み ✓</string>
+    <string name="badge_visited">訪問済み ✓</string>
+    <string name="action_mark_visited">訪問済み</string>
+    <string name="favorites_visited_counter">訪問済み: %1$d / %2$d ビーチ</string>
+    <string name="action_more_options">その他のオプション</string>
+    <string name="action_autofill_from_map">自動入力</string>
+    <string name="autofill_success">地図から詳細を自動入力しました</string>
+    <string name="autofill_empty">この地点の詳細が見つかりませんでした</string>
+    <string name="action_recommend_today">今日のおすすめ</string>
+    <string name="recommend_today_title">今日のおすすめビーチ</string>
+    <string name="recommend_today_subtitle">現在最も天気と海況が良い近くのトップ5ビーチ:</string>
+    <string name="recommend_today_unavailable">現在リアルタイムの天気を確認できません</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">Spiagge Italia はお役に立っていますか？</string>
+    <string name="donation_dialog_body">このアプリは無料・広告なし・オープンソースです。イタリアのビーチ巡りに役立っていれば、任意の寄付で開発者にコーヒーをご馳走してください。</string>
+    <string name="donation_dialog_later">あとで</string>
+    <string name="donation_dialog_never">今後表示しない</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">訪問済み (%1$d)</string>
+    <string name="empty_visited_title">訪問済みのビーチはまだありません</string>
+    <string name="empty_visited_body">詳細画面で「訪問済み」をオンにして、海の日記を作りましょう。</string>
+    <string name="snackbar_added_to_favorites">お気に入りに追加しました</string>
+    <string name="snackbar_open_favorites">開く</string>
+    <string name="diary_stats_title">海の日記</string>
+    <string name="diary_stats_summary">%3$d 州で %1$d / %2$d ビーチを訪問</string>
+    <string name="diary_stats_all_regions">すべて</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">カバーに設定</string>
+    <string name="action_restore_default_cover">デフォルトに戻す</string>
+    <string name="badge_cover">カバー</string>
+    <string name="cover_updated_toast">カバー写真を更新しました</string>
+    <string name="cover_restored_toast">デフォルトのカバーに戻しました</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">訪問済みにしました</string>
+    <string name="snackbar_open_diary">日記</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d ビーチ · %3$d 州 · %4$d/6 海域</string>
+    <string name="diary_region_title">日記 · %1$s</string>
+    <string name="diary_share_action">日記を共有</string>
+    <string name="diary_share_subject">マイ海の日記 · Spiagge Italia</string>
+    <string name="diary_share_text">Spiagge Italia の海の日記:\n• 訪問ビーチ: %1$d / %2$d\n• 巡った州: %3$d\n• イタリアの海域: %4$d / 6\n• 最多の州: %5$s</string>
+    <string name="diary_visited_on">訪問日: %1$s</string>
+    <string name="diary_date_unset">日付未設定</string>
+    <string name="diary_change_date">日付を変更</string>
+    <string name="diary_clear_date">日付をクリア</string>
+    <string name="favorites_group_by_year">年別</string>
+    <string name="diary_year_undated">日付なし</string>
+    <string name="filter_visited_only">訪問済みのみ ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">旅行</string>
+    <string name="action_expand_map">拡大</string>
+    <string name="action_confirm_location">位置を確定</string>
+    <string name="action_add_visit">訪問を追加</string>
+    <string name="action_add_to_trip">旅行に追加</string>
+    <string name="section_visit_history">訪問履歴 (%1$d)</string>
+    <string name="visit_note_hint">一言メモ（例: 穏やかな海、夕日…）</string>
+    <string name="visit_added_toast">訪問を追加しました</string>
+    <string name="trip_stop_added_toast">ビーチを旅行に追加しました</string>
+    <string name="trip_new_title">新しい旅行</string>
+    <string name="trip_edit_title">旅行を編集</string>
+    <string name="trip_title_label">旅行タイトル *</string>
+    <string name="trip_start_date">開始</string>
+    <string name="trip_end_date">終了</string>
+    <string name="trip_notes_label">旅行メモ</string>
+    <string name="trip_stops_count">%1$d か所</string>
+    <string name="trip_new_title_hint">または新しい旅行を作成…</string>
+    <string name="trip_create_and_add">作成して追加</string>
+    <string name="trip_add_stop">ビーチを追加</string>
+    <string name="trip_empty_stops">この旅行に紐づくビーチはまだありません。</string>
+    <string name="empty_trips_title">旅行はまだありません</string>
+    <string name="empty_trips_body">+ をタップして最初の旅行日記を作成し、ビーチ・日付・思い出をまとめましょう。</string>
+    <string name="trip_delete_confirm_title">旅行を削除しますか？</string>
+    <string name="trip_delete_confirm_body">旅行日記から「%1$s」を削除してもよろしいですか？</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">座標を保存</string>
+    <string name="coordinates_saved_toast">座標を保存しました</string>
+    <string name="badge_user_edited">編集済み</string>
+    <string name="filter_personal_added">追加</string>
+    <string name="filter_personal_edited">編集</string>
+    <string name="add_beach_other_services_label">その他の設備（任意）</string>
+    <string name="svc_bar">バー</string>
+    <string name="svc_restaurants">レストラン</string>
+    <string name="svc_parking">駐車場</string>
+    <string name="svc_beach_clubs">ビーチクラブ</string>
+    <string name="svc_equipment_rental">用具レンタル</string>
+    <string name="svc_pedal_boat">ペダルボート</string>
+    <string name="svc_boat_rental">ボートレンタル</string>
+    <string name="svc_hotels">ホテル</string>
+    <string name="svc_camping">キャンプ場</string>
+    <string name="svc_showers">シャワー</string>
+    <string name="svc_lifeguard">ライフガード</string>
+    <string name="svc_kiosk">売店</string>
+    <string name="svc_water_sports">マリンスポーツ</string>
+    <string name="svc_dog_friendly">犬同伴可</string>
+    <string name="svc_wheelchair">バリアフリー</string>
+
+    <!-- Forecast & Itinerary Planner (v5.2) -->
+    <string name="recommend_day_today">今日</string>
+    <string name="recommend_day_tomorrow">明日</string>
+    <string name="trip_propose_action">プランを提案</string>
+    <string name="trip_propose_title">ルートを計画</string>
+    <string name="trip_propose_zone">エリア</string>
+    <string name="trip_propose_near_me">現在地周辺</string>
+    <string name="trip_propose_days">日数</string>
+    <string name="trip_propose_day_label">%1$d日目</string>
+    <string name="trip_propose_generate">ルートを作成</string>
+    <string name="trip_propose_save">旅行に保存</string>
+    <string name="trip_propose_empty">このエリアに利用可能なビーチがありません。</string>
+    <string name="trip_open_maps_route">Google マップでルートを開く</string>
+    <string name="trip_propose_default_title">%1$s ツアー（%2$d日間）</string>
+    <string name="sea_alert_moderate">注意：やや波あり（波高 %1$.1f m）— 遊泳時はご注意ください</string>
+    <string name="sea_alert_rough">警告：波が高い（波高 %1$.1f m）— 遊泳はおすすめしません</string>
+
+    <!-- Sea-Day Utilities: UV Index, Parking, Checklist -->
+    <string name="weather_uv_index">UV指数</string>
+    <string name="uv_level_low">弱い</string>
+    <string name="uv_level_moderate">中程度</string>
+    <string name="uv_level_high">強い</string>
+    <string name="uv_level_very_high">非常に強い</string>
+    <string name="uv_level_extreme">極端に強い</string>
+    <string name="uv_tip_low">最小限の対策で十分です。</string>
+    <string name="uv_tip_moderate">サングラスと SPF 30+ の日焼け止めを使用してください。</string>
+    <string name="uv_tip_high">SPF 30–50+、帽子、サングラスの使用をおすすめします。</string>
+    <string name="uv_tip_very_high">日中は SPF 50+ の日焼け止めと日陰での休憩を心がけてください。</string>
+    <string name="uv_tip_extreme">正午の直射日光を避け、SPF 50+・帽子・シャツが必須です。</string>
+    <string name="parking_title">駐車した場所</string>
+    <string name="parking_action_cd">駐車した場所</string>
+    <string name="parking_save_now">車の位置を保存</string>
+    <string name="parking_update_now">位置を更新</string>
+    <string name="parking_note_label">メモ（任意：区画 / 通りなど）</string>
+    <string name="parking_walk_back">車まで徒歩で戻る</string>
+    <string name="parking_clear">駐車位置を削除</string>
+    <string name="parking_saved_at">%1$s に保存</string>
+    <string name="parking_empty_hint">駐車時に現在の GPS 位置を保存すると、あとから簡単に車まで歩いて戻れます。</string>
+    <string name="parking_saved_toast">車の位置を保存しました</string>
+    <string name="parking_cleared_toast">駐車位置を削除しました</string>
+    <string name="checklist_title">ビーチバッグ チェックリスト</string>
+    <string name="checklist_action_cd">ビーチバッグ チェックリスト</string>
+    <string name="checklist_add_hint">項目を追加…</string>
+    <string name="checklist_reset">チェックをリセット</string>
+    <string name="checklist_progress">%2$d 件中 %1$d 件完了</string>
+    <string name="checklist_default_sunscreen">日焼け止め (SPF 30/50)</string>
+    <string name="checklist_default_water">飲み水</string>
+    <string name="checklist_default_towel">ビーチタオル</string>
+    <string name="checklist_default_umbrella">ビーチパラソル</string>
+    <string name="checklist_default_sunglasses">サングラス・帽子</string>
+    <string name="checklist_default_flipflops">ビーチサンダル / マリンシューズ</string>
+    <string name="checklist_default_snorkel">シュノーケルマスク</string>
+    <string name="checklist_default_docs">身分証明書・スマホ・モバイルバッテリー</string>
+</resources>

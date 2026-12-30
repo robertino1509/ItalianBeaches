@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Thermostat
 import androidx.compose.material.icons.outlined.Thunderstorm
 import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material.icons.outlined.Water
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material.icons.outlined.WbSunny
@@ -288,6 +289,91 @@ private fun WeatherContent(
             }
         }
 
+        weather.uvIndexMax?.let { uv ->
+            val uvDisplay = when {
+                uv < 3.0 -> UvDisplay(
+                    R.string.uv_level_low,
+                    R.string.uv_tip_low,
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                uv < 6.0 -> UvDisplay(
+                    R.string.uv_level_moderate,
+                    R.string.uv_tip_moderate,
+                    MaterialTheme.colorScheme.tertiaryContainer,
+                    MaterialTheme.colorScheme.onTertiaryContainer,
+                )
+                uv < 8.0 -> UvDisplay(
+                    R.string.uv_level_high,
+                    R.string.uv_tip_high,
+                    MaterialTheme.colorScheme.tertiaryContainer,
+                    MaterialTheme.colorScheme.onTertiaryContainer,
+                )
+                uv < 11.0 -> UvDisplay(
+                    R.string.uv_level_very_high,
+                    R.string.uv_tip_very_high,
+                    MaterialTheme.colorScheme.errorContainer,
+                    MaterialTheme.colorScheme.onErrorContainer,
+                )
+                else -> UvDisplay(
+                    R.string.uv_level_extreme,
+                    R.string.uv_tip_extreme,
+                    MaterialTheme.colorScheme.errorContainer,
+                    MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+            val (levelRes, tipRes, bg, fg) = uvDisplay
+            ElevatedCard(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.elevatedCardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                ),
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.WbSunny,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                text = stringResource(R.string.weather_uv_index),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = bg,
+                        ) {
+                            Text(
+                                text = "${String.format(Locale.US, "%.1f", uv)} · ${stringResource(levelRes)}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = fg,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                    Text(
+                        text = stringResource(tipRes),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
         weather.marine?.let { marine ->
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -313,6 +399,46 @@ private fun WeatherContent(
                             text = stringResource(R.string.section_marine_conditions),
                             style = MaterialTheme.typography.titleMedium,
                         )
+                    }
+                    val waveAlert = marine.waveHeightMeters?.takeIf { it >= 0.5 }
+                    if (waveAlert != null) {
+                        val isRough = waveAlert >= 1.25
+                        val bgColor = if (isRough) {
+                            MaterialTheme.colorScheme.errorContainer
+                        } else {
+                            MaterialTheme.colorScheme.tertiaryContainer
+                        }
+                        val fgColor = if (isRough) {
+                            MaterialTheme.colorScheme.onErrorContainer
+                        } else {
+                            MaterialTheme.colorScheme.onTertiaryContainer
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = bgColor,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.WarningAmber,
+                                    contentDescription = null,
+                                    tint = fgColor,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Text(
+                                    text = stringResource(
+                                        if (isRough) R.string.sea_alert_rough else R.string.sea_alert_moderate,
+                                        waveAlert,
+                                    ),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = fgColor,
+                                )
+                            }
+                        }
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -397,3 +523,10 @@ private fun weatherIcon(category: WeatherCategory, isDay: Boolean): ImageVector 
         WeatherCategory.SNOW -> Icons.Outlined.AcUnit
         WeatherCategory.THUNDERSTORM -> Icons.Outlined.Thunderstorm
     }
+
+private data class UvDisplay(
+    val levelRes: Int,
+    val tipRes: Int,
+    val bg: Color,
+    val fg: Color,
+)

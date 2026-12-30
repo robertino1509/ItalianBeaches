@@ -1,9 +1,11 @@
 package net.robertoaiello.spiagge_italia_v2.ui.trips
 
 import android.content.res.Configuration
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,19 +29,25 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Luggage
+import androidx.compose.material.icons.outlined.Navigation
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,7 +60,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,9 +84,11 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.domain.model.Region
 import net.robertoaiello.spiagge_italia_v2.domain.model.Trip
 import net.robertoaiello.spiagge_italia_v2.domain.model.TripSummary
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachThumbnailImage
+import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 import net.robertoaiello.spiagge_italia_v2.ui.components.UserPhotoStorage
 import java.io.File
@@ -92,8 +104,11 @@ fun TripsScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     var showCreateDialog by remember { mutableStateOf(false) }
+    var showProposeDialog by remember { mutableStateOf(false) }
+    var showChecklistDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier,
@@ -102,6 +117,18 @@ fun TripsScreen(
             SeaTopAppBar(
                 title = { Text(stringResource(R.string.nav_trips)) },
                 actions = {
+                    IconButton(onClick = { showChecklistDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Checklist,
+                            contentDescription = stringResource(R.string.checklist_action_cd),
+                        )
+                    }
+                    IconButton(onClick = { showProposeDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.AutoAwesome,
+                            contentDescription = stringResource(R.string.trip_propose_action),
+                        )
+                    }
                     IconButton(onClick = onInfoClick) {
                         Icon(
                             imageVector = Icons.Outlined.Info,
@@ -160,6 +187,16 @@ fun TripsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
                         )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        OutlinedButton(onClick = { showProposeDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Outlined.AutoAwesome,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.trip_propose_action))
+                        }
                     }
                 }
                 isLandscape -> {
@@ -213,6 +250,48 @@ fun TripsScreen(
                 )
             },
         )
+    }
+
+    if (showProposeDialog) {
+        ProposeItineraryDialog(
+            regions = state.regions,
+            isGenerating = state.isGeneratingProposal,
+            proposal = state.proposal,
+            onGenerate = { regionId, regionLabel, days ->
+                viewModel.generateProposal(
+                    regionId = regionId,
+                    regionLabel = regionLabel,
+                    days = days,
+                    onEmpty = {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.trip_propose_empty),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    },
+                )
+            },
+            onRemoveStop = viewModel::removeProposedStop,
+            onOpenMaps = { stops ->
+                ExternalIntents.openMultiStopRouteInMaps(context, stops.map { it.item.beach })
+            },
+            onSave = { title ->
+                showProposeDialog = false
+                viewModel.saveProposalAsTrip(
+                    title = title,
+                    dayLabelBuilder = { day -> context.getString(R.string.trip_propose_day_label, day) },
+                    onSaved = onTripClick,
+                )
+            },
+            onDismiss = {
+                showProposeDialog = false
+                viewModel.dismissProposal()
+            },
+        )
+    }
+
+    if (showChecklistDialog) {
+        BeachChecklistDialog(onDismiss = { showChecklistDialog = false })
     }
 }
 
@@ -531,4 +610,228 @@ internal fun formatTripDateRange(startMs: Long, endMs: Long): String {
         startMs > 0L -> fmt.format(Date(startMs))
         else -> fmt.format(Date(endMs))
     }
+}
+
+@Composable
+private fun ProposeItineraryDialog(
+    regions: List<Region>,
+    isGenerating: Boolean,
+    proposal: TripProposal?,
+    onGenerate: (regionId: Int?, regionLabel: String, days: Int) -> Unit,
+    onRemoveStop: (Int) -> Unit,
+    onOpenMaps: (List<ProposedTripStop>) -> Unit,
+    onSave: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val nearMeLabel = stringResource(R.string.trip_propose_near_me)
+    var selectedRegionId by remember { mutableStateOf<Int?>(null) }
+    var selectedRegionLabel by remember { mutableStateOf(nearMeLabel) }
+    var selectedDays by remember { mutableIntStateOf(3) }
+    var tripTitle by remember { mutableStateOf("") }
+
+    val defaultProposalTitle = proposal?.let {
+        stringResource(R.string.trip_propose_default_title, it.regionLabel, it.stops.size)
+    }.orEmpty()
+    LaunchedEffect(proposal?.regionLabel, proposal?.stops?.size) {
+        if (proposal != null) {
+            tripTitle = defaultProposalTitle
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.trip_propose_title)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.trip_propose_zone),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    FilterChip(
+                        selected = selectedRegionId == null,
+                        onClick = {
+                            selectedRegionId = null
+                            selectedRegionLabel = nearMeLabel
+                        },
+                        label = { Text(nearMeLabel) },
+                    )
+                    regions.forEach { region ->
+                        FilterChip(
+                            selected = selectedRegionId == region.id,
+                            onClick = {
+                                selectedRegionId = region.id
+                                selectedRegionLabel = region.name
+                            },
+                            label = { Text(region.name) },
+                        )
+                    }
+                }
+
+                Text(
+                    text = stringResource(R.string.trip_propose_days),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (d in 2..5) {
+                        FilterChip(
+                            selected = selectedDays == d,
+                            onClick = { selectedDays = d },
+                            label = { Text("$d") },
+                        )
+                    }
+                }
+
+                Button(
+                    enabled = !isGenerating,
+                    onClick = { onGenerate(selectedRegionId, selectedRegionLabel, selectedDays) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    if (isGenerating) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                    } else {
+                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                    }
+                    Text(stringResource(R.string.trip_propose_generate))
+                }
+
+                if (proposal != null && proposal.stops.isNotEmpty()) {
+                    OutlinedTextField(
+                        value = tripTitle,
+                        onValueChange = { tripTitle = it },
+                        label = { Text(stringResource(R.string.trip_title_label)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    proposal.stops.forEach { stop ->
+                        val beach = stop.item.beach
+                        ElevatedCard(
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.elevatedCardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                BeachThumbnailImage(
+                                    thumbnailAsset = beach.thumbnailAsset,
+                                    hdUrl = beach.effectiveCoverUrl,
+                                    contentDescription = beach.name,
+                                    modifier = Modifier
+                                        .size(44.dp)
+                                        .clip(RoundedCornerShape(8.dp)),
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "${stringResource(R.string.trip_propose_day_label, stop.dayIndex)} · ${beach.name}",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    val sub = buildString {
+                                        append(beach.province)
+                                        stop.item.distanceKm?.let {
+                                            append(" · ")
+                                            append(stringResource(R.string.distance_km, it))
+                                        }
+                                        stop.weather?.let { w ->
+                                            append(" · ${w.temperatureCelsius}°C")
+                                        }
+                                    }
+                                    Text(
+                                        text = sub,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    val wave = stop.weather?.marine?.waveHeightMeters
+                                    if (wave != null && wave >= 0.5) {
+                                        val isRough = wave >= 1.25
+                                        val tint = if (isRough) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.WarningAmber,
+                                                contentDescription = null,
+                                                tint = tint,
+                                                modifier = Modifier.size(13.dp),
+                                            )
+                                            Text(
+                                                text = stringResource(
+                                                    if (isRough) R.string.sea_alert_rough else R.string.sea_alert_moderate,
+                                                    wave,
+                                                ),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = tint,
+                                            )
+                                        }
+                                    }
+                                }
+                                if (proposal.stops.size > 2) {
+                                    IconButton(
+                                        onClick = { onRemoveStop(beach.id) },
+                                        modifier = Modifier.size(28.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Close,
+                                            contentDescription = stringResource(R.string.action_delete_beach),
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    OutlinedButton(
+                        onClick = { onOpenMaps(proposal.stops) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(Icons.Outlined.Navigation, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(stringResource(R.string.trip_open_maps_route))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (proposal != null && proposal.stops.isNotEmpty()) {
+                TextButton(onClick = { onSave(tripTitle) }) {
+                    Text(stringResource(R.string.trip_propose_save))
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.photos_close))
+            }
+        },
+    )
 }

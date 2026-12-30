@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spiagge Italia</string>
+    <string name="app_subtitle">意大利海滩离线指南</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">探索</string>
+    <string name="nav_regions">大区</string>
+    <string name="nav_map">地图</string>
+    <string name="nav_favorites">收藏</string>
+    <string name="nav_info">信息</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_clear_search">清除搜索</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">搜索海滩、省份、大区…</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_beach">沙滩</string>
+    <string name="filter_cove">海湾</string>
+    <string name="filter_cliff">悬崖与礁石</string>
+    <string name="filter_free">免费</string>
+    <string name="filter_managed">收费设施</string>
+    <string name="filter_favorites_only">仅看收藏</string>
+
+    <!-- Counts & Units -->
+    <string name="beaches_count">%1$d 处海滩</string>
+    <string name="distance_km">%1$.1f 公里</string>
+    <string name="visibility_km">%1$.1f 公里</string>
+
+    <!-- Location Permission Banner -->
+    <string name="location_banner_title">按距离排序海滩</string>
+    <string name="location_banner_body">允许位置权限，优先查看离您最近的海滩。</string>
+    <string name="location_banner_action">开启</string>
+    <string name="location_refresh">更新位置</string>
+
+    <!-- Empty States -->
+    <string name="empty_search_title">未找到海滩</string>
+    <string name="empty_search_body">请尝试其他名称或省份，或清除当前筛选条件。</string>
+    <string name="empty_favorites_title">暂无收藏的海滩</string>
+    <string name="empty_favorites_body">点击任意海滩的心形图标，即可将其保存以便离线快速访问。</string>
+
+    <!-- Detail Screen & Tabs -->
+    <string name="tab_description">简介</string>
+    <string name="tab_photos">照片</string>
+    <string name="tab_details">详情</string>
+    <string name="tab_weather">天气</string>
+    <string name="tab_map">地图</string>
+    <string name="tab_nearby">周边</string>
+
+    <string name="action_navigate">导航</string>
+    <string name="action_open_in_maps">在地图中打开</string>
+    <string name="action_share">分享</string>
+    <string name="action_add_favorite">加入收藏</string>
+    <string name="action_remove_favorite">取消收藏</string>
+    <string name="action_copy_coordinates">复制坐标</string>
+    <string name="copied_to_clipboard">坐标已复制</string>
+    <string name="share_beach_text">%1$s (%2$s, %3$s) — %4$.5f, %5$.5f</string>
+    <string name="no_maps_app">未找到可用的地图应用</string>
+    <string name="no_browser_app">未找到可用的浏览器应用</string>
+
+    <!-- Detail Fields -->
+    <string name="detail_region">大区</string>
+    <string name="detail_province">省份</string>
+    <string name="detail_distance">距离</string>
+    <string name="detail_distance_unavailable">位置不可用</string>
+    <string name="detail_type">类型</string>
+    <string name="detail_management">管理方式</string>
+    <string name="detail_crowding">拥挤程度</string>
+    <string name="detail_services">设施服务</string>
+    <string name="detail_coordinates">坐标</string>
+    <string name="detail_not_available">未注明</string>
+    <string name="crowding_high">高</string>
+    <string name="crowding_medium">中</string>
+    <string name="crowding_low">低</string>
+
+    <!-- Weather -->
+    <string name="weather_loading">正在加载实时天气…</string>
+    <string name="weather_error">暂时无法加载天气，请检查网络连接。</string>
+    <string name="weather_retry">重试</string>
+    <string name="weather_refresh">刷新</string>
+    <string name="weather_feels_like">体感温度 %1$d°C</string>
+    <string name="weather_min_max">最低 %1$d° / 最高 %2$d°</string>
+    <string name="weather_humidity">湿度</string>
+    <string name="weather_pressure">气压</string>
+    <string name="weather_wind">风速</string>
+    <string name="weather_visibility">能见度</string>
+    <string name="weather_sunrise">日出</string>
+    <string name="weather_sunset">日落</string>
+    <string name="weather_attribution">天气数据由 Open-Meteo.com 提供</string>
+
+    <!-- WMO Weather Codes -->
+    <string name="wmo_clear">晴朗</string>
+    <string name="wmo_mainly_clear">大部晴朗</string>
+    <string name="wmo_partly_cloudy">局部多云</string>
+    <string name="wmo_overcast">阴天</string>
+    <string name="wmo_fog">雾</string>
+    <string name="wmo_drizzle">毛毛雨</string>
+    <string name="wmo_rain">雨</string>
+    <string name="wmo_freezing_rain">冻雨</string>
+    <string name="wmo_snow">雪</string>
+    <string name="wmo_showers">阵雨</string>
+    <string name="wmo_thunderstorm">雷暴</string>
+    <string name="wmo_unknown">天气多变</string>
+
+    <!-- Map -->
+    <string name="map_attribution">© OpenStreetMap 贡献者</string>
+    <string name="map_my_location">我的位置</string>
+    <string name="map_view_details">详情</string>
+    <string name="map_all_regions">所有大区</string>
+
+    <!-- Nearby Services -->
+    <string name="nearby_subtitle">在地图应用中查找 %1$s 附近的地点</string>
+    <string name="service_parking">停车场</string>
+    <string name="service_hotels">酒店</string>
+    <string name="service_resorts">度假村与公寓</string>
+    <string name="service_camping">露营地</string>
+    <string name="service_spa">水疗中心</string>
+    <string name="service_bars">酒吧与咖啡馆</string>
+    <string name="service_restaurants">餐厅</string>
+    <string name="service_pubs">小酒馆</string>
+    <string name="service_nightlife">夜店</string>
+    <string name="service_shops">商店</string>
+    <string name="service_transport">公共交通</string>
+
+    <!-- Info Screen -->
+    <string name="info_version">版本 %1$s</string>
+    <string name="info_catalog_title">离线海滩目录</string>
+    <string name="info_catalog_body">收录意大利全部 20 个大区的 1,484 处海滨与湖泊海滩，支持离线查看简介、GPS 坐标和收藏。</string>
+    <string name="info_services_title">开放数据与服务</string>
+    <string name="info_services_body">• 地图：MapLibre Native &amp; OpenStreetMap 贡献者\n• 天气：Open-Meteo Forecast API\n• 百科资料：维基百科 (CC BY-SA 4.0)\n• 图片：Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
+    <string name="info_developer_title">开发者与许可证</string>
+    <string name="info_developer_body">Spiagge Italia 由 Roberto Aiello (robi.aiello@gmail.com) 开发。\n这是一款基于 MIT 许可证发布的免费开源应用。</string>
+    <string name="info_email_action">联系开发者</string>
+    <string name="info_email_uri">mailto:robi.aiello@gmail.com</string>
+    <string name="info_github_action">在 GitHub 上查看</string>
+    <string name="info_github_url">https://github.com/robertino1509/ItalianBeaches</string>
+    <string name="info_support_title">支持项目</string>
+    <string name="info_support_body">如果这款应用对您有帮助，欢迎通过 PayPal 或 GoFundMe 自愿捐赠，支持项目与开发者。</string>
+    <string name="info_paypal_action">通过 PayPal 捐赠</string>
+    <string name="info_paypal_url">https://www.paypal.com/donate/?business=robi.aiello%40gmail.com&amp;currency_code=EUR&amp;item_name=Support+Spiagge+Italia+App</string>
+    <string name="info_gofundme_action">在 GoFundMe 上支持</string>
+    <string name="info_gofundme_url">https://gofund.me/bb5040948</string>
+
+    <!-- Practical Info & Sea Basins -->
+    <string name="section_practical_info">实用信息</string>
+    <string name="section_onsite_services">现场服务</string>
+    <string name="info_sea_label">海域</string>
+    <string name="sea_adriatic">亚得里亚海</string>
+    <string name="sea_tyrrhenian">第勒尼安海</string>
+    <string name="sea_ionian">爱奥尼亚海</string>
+    <string name="sea_ligurian">利古里亚海</string>
+    <string name="sea_sardinia">撒丁海</string>
+    <string name="sea_sicily">西西里海</string>
+    <string name="sea_lake">湖泊</string>
+    <string name="tip_management_both">兼具收费海滩俱乐部与免费公共区域。</string>
+    <string name="tip_management_free">免费公共海滩：请自备遮阳伞、饮用水及日常用品。</string>
+    <string name="tip_management_serviced">配有完善海滩俱乐部及服务设施的收费海滩。</string>
+    <string name="tip_crowding_high">旺季非常热门：建议清晨早点前往。</string>
+    <string name="tip_crowding_medium">人流量适中：设施便利与宁静放松兼得。</string>
+    <string name="tip_crowding_low">通常比较安静：适合寻找清静与原始风光。</string>
+    <string name="detail_surface">海滩表面</string>
+    <string name="section_wikipedia">了解更多（维基百科）</string>
+    <string name="action_read_wikipedia">在维基百科阅读</string>
+    <string name="photos_loading">正在加载高清图片…</string>
+    <string name="photos_empty">未找到在线图片，当前显示离线图片。</string>
+    <string name="photos_offline_badge">离线图片</string>
+    <string name="photos_attribution">高清图片来自 Wikimedia Commons</string>
+    <string name="photos_close">关闭</string>
+    <string name="photos_refresh">刷新图片</string>
+
+    <!-- Personal Diary -->
+    <string name="section_my_diary">我的评分与笔记</string>
+    <string name="notes_placeholder">添加个人笔记（停车、风况、贴士…）</string>
+    <string name="action_save_notes">保存笔记</string>
+    <string name="notes_saved">笔记已保存</string>
+    <string name="rating_cd">评分 %1$d / 5</string>
+
+    <!-- Marine Conditions -->
+    <string name="section_marine_conditions">海况</string>
+    <string name="marine_wave_height">浪高</string>
+    <string name="marine_water_temp">水温</string>
+    <string name="marine_sea_state">海面状况</string>
+    <string name="sea_state_calm">平静</string>
+    <string name="sea_state_smooth">微浪</string>
+    <string name="sea_state_moderate">中浪</string>
+    <string name="sea_state_rough">大浪</string>
+    <string name="sea_state_very_rough">巨浪</string>
+
+    <!-- Backup & Restore -->
+    <string name="section_backup_title">备份与恢复</string>
+    <string name="section_backup_body">保存收藏、评分、去过的海滩、笔记及您添加的地点。可选择精简版（仅数据）或完整版（数据及全部个人照片），恢复时自动识别。</string>
+    <string name="action_export_backup">导出备份</string>
+    <string name="action_import_backup">恢复备份</string>
+    <string name="action_export_backup_lite">精简备份</string>
+    <string name="action_export_backup_full">完整备份</string>
+    <string name="action_import_backup_auto">恢复备份</string>
+    <string name="backup_export_success">已导出备份（%1$d 处海滩）</string>
+    <string name="backup_export_full_success">已导出完整备份（%1$d 处海滩，%2$d 张照片）</string>
+    <string name="backup_import_success">已从备份恢复 %1$d 处海滩</string>
+    <string name="backup_import_full_success">已恢复 %1$d 处海滩和 %2$d 张照片</string>
+    <string name="backup_error">备份或恢复失败</string>
+
+    <!-- Polish Pass Additions -->
+    <string name="filter_rated">已评分 ★</string>
+    <string name="sort_distance">距离</string>
+    <string name="sort_rating">评分 ★</string>
+    <string name="sort_name">A–Z</string>
+    <string name="view_list">列表</string>
+    <string name="view_map">地图</string>
+    <string name="info_support_badge">免费 · 开源</string>
+    <string name="info_developer_email">robi.aiello@gmail.com</string>
+    <string name="no_email_app">未找到邮件应用</string>
+    <string name="favorites_group_by_region">按大区</string>
+
+    <!-- Custom Beaches, Report & Weather Filter -->
+    <string name="badge_user_added">个人</string>
+    <string name="action_report_beach">反馈海滩信息</string>
+    <string name="action_edit_beach">编辑</string>
+    <string name="action_delete_beach">删除</string>
+    <string name="action_cancel">取消</string>
+    <string name="delete_beach_confirm_title">删除地点？</string>
+    <string name="delete_beach_confirm_body">确定要从本地地点中删除“%1$s”吗？</string>
+    <string name="report_email_subject">[%1$s v%2$s] 反馈：%3$s</string>
+    <string name="report_email_body">海滩 ID：%1$d\n名称：%2$s\n大区：%3$s\n省份：%4$s\n坐标：%5$s\n\n请描述问题或更新内容：\n</string>
+    <string name="add_beach_title">添加海滩 / 地点</string>
+    <string name="edit_beach_title">编辑地点</string>
+    <string name="add_beach_name_label">名称 *</string>
+    <string name="add_beach_province_label">省份 / 城镇</string>
+    <string name="add_beach_services_label">服务（逗号分隔）</string>
+    <string name="add_beach_description_label">描述 / 笔记</string>
+    <string name="add_beach_location_title">位置</string>
+    <string name="add_beach_use_gps">使用 GPS</string>
+    <string name="add_beach_gps_unavailable">GPS 位置不可用</string>
+    <string name="add_beach_map_tap_hint">点击地图任意位置放置图钉，或在下方编辑坐标。</string>
+    <string name="add_beach_lat_label">纬度</string>
+    <string name="add_beach_lon_label">经度</string>
+    <string name="add_beach_photo_title">照片</string>
+    <string name="add_beach_photo_hint">如不拍照，应用将在可用时自动搜索 Wikimedia Commons 图片。</string>
+    <string name="add_beach_take_photo">拍照</string>
+    <string name="add_beach_name_required">请输入名称</string>
+    <string name="add_beach_saved">地点已本地保存</string>
+    <string name="action_save_beach">保存地点</string>
+    <string name="type_place">地点</string>
+    <string name="management_both">免费 / 收费</string>
+    <string name="section_custom_backup_title">您添加的地点</string>
+    <string name="section_custom_backup_body">仅导出或导入您在本设备本地添加的海滩和地点。</string>
+    <string name="custom_backup_export_success">已导出 %1$d 个个人地点</string>
+    <string name="custom_backup_import_success">已导入 %1$d 个个人地点</string>
+    <string name="weather_filter_sunny">晴天</string>
+    <string name="weather_filter_calm_sea">海面平静</string>
+    <string name="weather_filter_sunny_calm">晴朗且海面平静</string>
+    <string name="weather_filter_top20_hint">基于最近的 20 处海滩筛选（Open-Meteo 实时数据）</string>
+    <string name="action_filters">筛选</string>
+    <string name="action_filters_count">筛选 (%1$d)</string>
+    <string name="action_reset_filters">重置</string>
+    <string name="action_done">完成</string>
+    <string name="filter_section_type">类型与权限</string>
+    <string name="filter_section_weather">天气与海况</string>
+    <string name="filter_section_sort">排序方式</string>
+    <string name="weather_filter_any">不限天气</string>
+    <string name="filter_user_added">个人</string>
+    <string name="favorites_tab_saved">已收藏 (%1$d)</string>
+    <string name="favorites_tab_user_added">个人 (%1$d)</string>
+    <string name="empty_user_added_title">尚未添加地点</string>
+    <string name="empty_user_added_body">点击“探索”中的 + 按钮添加您自己的海滩和喜爱海岸地点。</string>
+    <string name="action_pick_gallery">相册</string>
+    <string name="section_my_photos">我的照片</string>
+    <string name="my_photos_empty_hint">拍照或从相册选择图片，离线保存您的回忆。</string>
+    <string name="photo_added_toast">照片已添加</string>
+    <string name="filter_visited">去过 ✓</string>
+    <string name="badge_visited">去过 ✓</string>
+    <string name="action_mark_visited">标记去过</string>
+    <string name="favorites_visited_counter">已去过：%1$d / %2$d 处海滩</string>
+    <string name="action_more_options">更多选项</string>
+    <string name="action_autofill_from_map">自动填充</string>
+    <string name="autofill_success">已从地图自动填充信息</string>
+    <string name="autofill_empty">未找到该点的详细信息</string>
+    <string name="action_recommend_today">今日推荐</string>
+    <string name="recommend_today_title">今日推荐海滩</string>
+    <string name="recommend_today_subtitle">附近天气与海况最佳的前 5 处海滩：</string>
+    <string name="recommend_today_unavailable">暂时无法获取实时天气</string>
+
+    <!-- Donation Prompt -->
+    <string name="donation_dialog_title">喜欢 Spiagge Italia 吗？</string>
+    <string name="donation_dialog_body">本应用免费、无广告且开源。如果它帮助您探索意大利海滩，欢迎通过自愿捐赠请开发者喝杯咖啡。</string>
+    <string name="donation_dialog_later">稍后</string>
+    <string name="donation_dialog_never">不再提示</string>
+
+    <!-- Favorites Tabs, Diary Stats & Snackbar -->
+    <string name="favorites_tab_visited">去过 (%1$d)</string>
+    <string name="empty_visited_title">暂无去过的海滩</string>
+    <string name="empty_visited_body">在海滩详情页标记为“去过”，打造您的海岸日记。</string>
+    <string name="snackbar_added_to_favorites">已加入收藏</string>
+    <string name="snackbar_open_favorites">打开</string>
+    <string name="diary_stats_title">海洋日记</string>
+    <string name="diary_stats_summary">已去过 %3$d 个大区的 %1$d / %2$d 处海滩</string>
+    <string name="diary_stats_all_regions">全部</string>
+
+    <!-- Custom Cover -->
+    <string name="action_set_as_cover">设为封面</string>
+    <string name="action_restore_default_cover">恢复默认</string>
+    <string name="badge_cover">封面</string>
+    <string name="cover_updated_toast">封面照片已更新</string>
+    <string name="cover_restored_toast">已恢复默认封面</string>
+
+    <!-- Sea Diary Extended -->
+    <string name="snackbar_marked_visited">已标记为去过</string>
+    <string name="snackbar_open_diary">日记</string>
+    <string name="diary_stats_summary_seas">%1$d / %2$d 处海滩 · %3$d 个大区 · %4$d/6 片海域</string>
+    <string name="diary_region_title">日记 · %1$s</string>
+    <string name="diary_share_action">分享日记</string>
+    <string name="diary_share_subject">我的海洋日记 · Spiagge Italia</string>
+    <string name="diary_share_text">我在 Spiagge Italia 的海洋日记：\n• 已去过海滩：%1$d / %2$d\n• 已探索大区：%3$d\n• 意大利海域：%4$d / 6\n• 最爱大区：%5$s</string>
+    <string name="diary_visited_on">到访日期：%1$s</string>
+    <string name="diary_date_unset">未设置日期</string>
+    <string name="diary_change_date">修改日期</string>
+    <string name="diary_clear_date">清除日期</string>
+    <string name="favorites_group_by_year">按年份</string>
+    <string name="diary_year_undated">无日期</string>
+    <string name="filter_visited_only">仅看去过 ✓</string>
+
+    <!-- Travel Diary, Visit History & Full-Screen Map -->
+    <string name="nav_trips">行程</string>
+    <string name="action_expand_map">展开</string>
+    <string name="action_confirm_location">确认位置</string>
+    <string name="action_add_visit">添加记录</string>
+    <string name="action_add_to_trip">加入行程</string>
+    <string name="section_visit_history">到访记录 (%1$d)</string>
+    <string name="visit_note_hint">简短备注（如：海面平静、日落…）</string>
+    <string name="visit_added_toast">已添加记录</string>
+    <string name="trip_stop_added_toast">海滩已加入行程</string>
+    <string name="trip_new_title">新建行程</string>
+    <string name="trip_edit_title">编辑行程</string>
+    <string name="trip_title_label">行程名称 *</string>
+    <string name="trip_start_date">开始</string>
+    <string name="trip_end_date">结束</string>
+    <string name="trip_notes_label">行程笔记</string>
+    <string name="trip_stops_count">%1$d 站</string>
+    <string name="trip_new_title_hint">或创建新行程…</string>
+    <string name="trip_create_and_add">创建并添加</string>
+    <string name="trip_add_stop">添加海滩</string>
+    <string name="trip_empty_stops">此行程暂未关联任何海滩。</string>
+    <string name="empty_trips_title">暂无行程</string>
+    <string name="empty_trips_body">点击 + 创建您的第一份旅行日记，记录海滩、日期与美好回忆。</string>
+    <string name="trip_delete_confirm_title">删除行程？</string>
+    <string name="trip_delete_confirm_body">确定要从旅行日记中删除“%1$s”吗？</string>
+
+    <!-- Coordinates, Services Chips & Personal Tab -->
+    <string name="action_save_coordinates">保存坐标</string>
+    <string name="coordinates_saved_toast">坐标已保存</string>
+    <string name="badge_user_edited">已编辑</string>
+    <string name="filter_personal_added">已添加</string>
+    <string name="filter_personal_edited">已编辑</string>
+    <string name="add_beach_other_services_label">其他服务（可选）</string>
+    <string name="svc_bar">酒吧</string>
+    <string name="svc_restaurants">餐厅</string>
+    <string name="svc_parking">停车场</string>
+    <string name="svc_beach_clubs">海滩俱乐部</string>
+    <string name="svc_equipment_rental">器材租赁</string>
+    <string name="svc_pedal_boat">脚踏船</string>
+    <string name="svc_boat_rental">租船</string>
+    <string name="svc_hotels">酒店</string>
+    <string name="svc_camping">露营地</string>
+    <string name="svc_showers">淋浴</string>
+    <string name="svc_lifeguard">救生员</string>
+    <string name="svc_kiosk">小卖部</string>
+    <string name="svc_water_sports">水上运动</string>
+    <string name="svc_dog_friendly">宠物友好</string>
+    <string name="svc_wheelchair">无障碍通道</string>
+
+    <!-- Forecast & Itinerary Planner (v5.2) -->
+    <string name="recommend_day_today">今天</string>
+    <string name="recommend_day_tomorrow">明天</string>
+    <string name="trip_propose_action">推荐行程</string>
+    <string name="trip_propose_title">规划行程</string>
+    <string name="trip_propose_zone">区域</string>
+    <string name="trip_propose_near_me">在我附近</string>
+    <string name="trip_propose_days">天数</string>
+    <string name="trip_propose_day_label">第 %1$d 天</string>
+    <string name="trip_propose_generate">生成路线</string>
+    <string name="trip_propose_save">保存到行程</string>
+    <string name="trip_propose_empty">该区域暂无可用海滩。</string>
+    <string name="trip_open_maps_route">在 Google 地图中打开路线</string>
+    <string name="trip_propose_default_title">%1$s 之旅（%2$d 天）</string>
+    <string name="sea_alert_moderate">注意：中浪（浪高 %1$.1f 米）— 请小心游泳</string>
+    <string name="sea_alert_rough">警告：大浪（浪高 %1$.1f 米）— 不建议下水游泳</string>
+
+    <!-- Sea-Day Utilities: UV Index, Parking, Checklist -->
+    <string name="weather_uv_index">紫外线指数</string>
+    <string name="uv_level_low">低</string>
+    <string name="uv_level_moderate">中等</string>
+    <string name="uv_level_high">高</string>
+    <string name="uv_level_very_high">很高</string>
+    <string name="uv_level_extreme">极高</string>
+    <string name="uv_tip_low">仅需基础防护。</string>
+    <string name="uv_tip_moderate">建议佩戴太阳镜并涂抹 SPF 30+ 防晒霜。</string>
+    <string name="uv_tip_high">建议使用 SPF 30–50+ 防晒霜、遮阳帽和太阳镜。</string>
+    <string name="uv_tip_very_high">正午时段需使用 SPF 50+ 防晒霜并在阴凉处休息。</string>
+    <string name="uv_tip_extreme">避免正午暴晒；必须使用 SPF 50+、帽子和防晒衣。</string>
+    <string name="parking_title">我的停车位置</string>
+    <string name="parking_action_cd">我的停车位置</string>
+    <string name="parking_save_now">保存车辆位置</string>
+    <string name="parking_update_now">更新位置</string>
+    <string name="parking_note_label">备注（可选，如区域 / 街道）</string>
+    <string name="parking_walk_back">步行返回车辆</string>
+    <string name="parking_clear">清除停车记录</string>
+    <string name="parking_saved_at">保存于 %1$s</string>
+    <string name="parking_empty_hint">停车时保存当前 GPS 位置，稍后可轻松步行导航回爱车。</string>
+    <string name="parking_saved_toast">车辆位置已保存</string>
+    <string name="parking_cleared_toast">停车记录已清除</string>
+    <string name="checklist_title">海滩出行清单</string>
+    <string name="checklist_action_cd">海滩出行清单</string>
+    <string name="checklist_add_hint">添加物品…</string>
+    <string name="checklist_reset">重置勾选</string>
+    <string name="checklist_progress">已准备 %1$d / %2$d</string>
+    <string name="checklist_default_sunscreen">防晒霜 (SPF 30/50)</string>
+    <string name="checklist_default_water">饮用水</string>
+    <string name="checklist_default_towel">沙滩巾</string>
+    <string name="checklist_default_umbrella">遮阳伞</string>
+    <string name="checklist_default_sunglasses">太阳镜与遮阳帽</string>
+    <string name="checklist_default_flipflops">拖鞋 / 涉水鞋</string>
+    <string name="checklist_default_snorkel">浮潜面镜</string>
+    <string name="checklist_default_docs">证件、手机与充电宝</string>
+</resources>

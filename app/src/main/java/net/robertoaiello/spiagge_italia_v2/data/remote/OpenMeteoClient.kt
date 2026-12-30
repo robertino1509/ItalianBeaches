@@ -3,6 +3,7 @@ package net.robertoaiello.spiagge_italia_v2.data.remote
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import net.robertoaiello.spiagge_italia_v2.domain.model.DailyForecast
 import net.robertoaiello.spiagge_italia_v2.domain.model.MarineInfo
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherInfo
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -48,10 +49,10 @@ class OpenMeteoClient(
             )
             .addQueryParameter(
                 "daily",
-                "temperature_2m_max,temperature_2m_min,sunrise,sunset",
+                "weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,uv_index_max,sunrise,sunset",
             )
             .addQueryParameter("timezone", "auto")
-            .addQueryParameter("forecast_days", "1")
+            .addQueryParameter("forecast_days", "5")
             .build()
 
         val request = Request.Builder().url(url).get().build()
@@ -63,30 +64,37 @@ class OpenMeteoClient(
                 }
                 val body = response.body?.string()
                     ?: throw IOException("Empty Open-Meteo response")
-                val marine = fetchMarineBestEffort(latitude, longitude)
-                val parsed = parseWeatherResponse(body).copy(marine = marine)
+                val (marine, dailyWaves) = fetchMarineBestEffort(latitude, longitude)
+                val baseParsed = parseWeatherResponse(body)
+                val mergedDaily = baseParsed.dailyForecasts.mapIndexed { idx, day ->
+                    day.copy(waveHeightMaxMeters = dailyWaves.getOrNull(idx) ?: day.waveHeightMaxMeters)
+                }
+                val parsed = baseParsed.copy(marine = marine, dailyForecasts = mergedDaily)
                 cache[key] = CacheEntry(parsed, clockMs())
                 parsed
             }
         }
     }
 
-    private fun fetchMarineBestEffort(latitude: Double, longitude: Double): MarineInfo? {
+    private fun fetchMarineBestEffort(latitude: Double, longitude: Double): Pair<MarineInfo?, List<Double?>> {
         val url = MARINE_URL.toHttpUrl().newBuilder()
             .addQueryParameter("latitude", String.format(Locale.US, "%.5f", latitude))
             .addQueryParameter("longitude", String.format(Locale.US, "%.5f", longitude))
             .addQueryParameter("current", "wave_height,sea_surface_temperature,wave_direction,wave_period")
+            .addQueryParameter("daily", "wave_height_max")
             .addQueryParameter("timezone", "auto")
+            .addQueryParameter("forecast_days", "5")
             .build()
         val request = Request.Builder().url(url).get().build()
         return try {
             httpClient.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val body = response.body?.string() ?: return null
-                parseMarineResponse(body)
+                if (!response.isSuccessful) return null to emptyList()
+                val body = response.body?.string() ?: return null to emptyList()
+                val dto = json.decodeFromString(OpenMeteoMarineResponse.serializer(), body)
+                parseMarineResponse(body) to (dto.daily?.waveHeightMax ?: emptyList())
             }
         } catch (_: Exception) {
-            null
+            null to emptyList()
         }
     }
 
@@ -122,6 +130,23 @@ class OpenMeteoClient(
             val sunrise = daily?.sunrise?.firstOrNull()?.extractHourMinute()
             val sunset = daily?.sunset?.firstOrNull()?.extractHourMinute()
 
+            val maxList = daily?.temperature2mMax.orEmpty()
+            val minList = daily?.temperature2mMin.orEmpty()
+            val codeList = daily?.weatherCode.orEmpty()
+            val windList = daily?.windSpeed10mMax.orEmpty()
+            val uvList = daily?.uvIndexMax.orEmpty()
+            val timeList = daily?.time.orEmpty()
+            val dailyForecasts = maxList.indices.take(5).map { idx ->
+                DailyForecast(
+                    dateIso = timeList.getOrNull(idx).orEmpty(),
+                    condition = WmoWeatherMapper.map(codeList.getOrNull(idx) ?: wmoCode),
+                    tempMinCelsius = minList.getOrNull(idx)?.roundToInt(),
+                    tempMaxCelsius = maxList[idx].roundToInt(),
+                    windSpeedMaxKmh = windList.getOrNull(idx)?.roundToInt(),
+                    uvIndexMax = uvList.getOrNull(idx),
+                )
+            }
+
             return WeatherInfo(
                 temperatureCelsius = temp,
                 apparentTemperatureCelsius = current.apparentTemperature?.roundToInt(),
@@ -136,6 +161,8 @@ class OpenMeteoClient(
                 sunsetTime = sunset,
                 isDay = (current.isDay ?: 1) == 1,
                 condition = condition,
+                dailyForecasts = dailyForecasts,
+                uvIndexMax = uvList.firstOrNull(),
             )
         }
 

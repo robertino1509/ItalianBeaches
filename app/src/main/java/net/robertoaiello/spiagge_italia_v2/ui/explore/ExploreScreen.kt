@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,11 +34,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -45,6 +48,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -76,13 +80,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.data.local.ParkingSpotStorage
 import net.robertoaiello.spiagge_italia_v2.domain.model.WeatherSeaFilter
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachCard
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachFiltersBottomSheet
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachSortButton
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachThumbnailImage
 import net.robertoaiello.spiagge_italia_v2.ui.components.HeaderQuickFilterBar
+import net.robertoaiello.spiagge_italia_v2.ui.components.ParkingSpotDialog
 import net.robertoaiello.spiagge_italia_v2.ui.theme.seaHeaderBrush
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -102,6 +110,8 @@ fun ExploreScreen(
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     var showFiltersSheet by remember { mutableStateOf(false) }
+    var showParkingDialog by remember { mutableStateOf(false) }
+    var hasParkingSaved by remember { mutableStateOf(ParkingSpotStorage(context).load() != null) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
@@ -191,6 +201,13 @@ fun ExploreScreen(
                                 )
                             }
                         }
+                        IconButton(onClick = { showParkingDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Outlined.DirectionsCar,
+                                contentDescription = stringResource(R.string.parking_action_cd),
+                                tint = if (hasParkingSaved) Color(0xFFFFD54F) else Color.White,
+                            )
+                        }
                         IconButton(onClick = onInfoClick) {
                             Icon(
                                 imageVector = Icons.Outlined.Info,
@@ -235,6 +252,13 @@ fun ExploreScreen(
                                         contentDescription = stringResource(R.string.location_refresh),
                                     )
                                 }
+                            }
+                            IconButton(onClick = { showParkingDialog = true }) {
+                                Icon(
+                                    imageVector = Icons.Outlined.DirectionsCar,
+                                    contentDescription = stringResource(R.string.parking_action_cd),
+                                    tint = if (hasParkingSaved) Color(0xFFFFD54F) else Color.White,
+                                )
                             }
                             IconButton(onClick = onInfoClick) {
                                 Icon(
@@ -499,6 +523,13 @@ fun ExploreScreen(
         )
     }
 
+    if (showParkingDialog) {
+        ParkingSpotDialog(
+            onDismiss = { showParkingDialog = false },
+            onChanged = { hasParkingSaved = it },
+        )
+    }
+
     if (state.recommendations.isNotEmpty()) {
         AlertDialog(
             onDismissRequest = viewModel::dismissRecommendation,
@@ -508,6 +539,32 @@ fun ExploreScreen(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        val dayFormatter = remember { SimpleDateFormat("EEE d", Locale.getDefault()) }
+                        for (offset in 0..4) {
+                            val label = when (offset) {
+                                0 -> stringResource(R.string.recommend_day_today)
+                                1 -> stringResource(R.string.recommend_day_tomorrow)
+                                else -> {
+                                    val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, offset) }
+                                    dayFormatter.format(cal.time)
+                                }
+                            }
+                            FilterChip(
+                                selected = state.selectedRecommendDayOffset == offset,
+                                onClick = { viewModel.recommendBestBeachToday(dayOffset = offset) },
+                                label = { Text(label) },
+                            )
+                        }
+                    }
+                    if (state.isRecommending) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    }
                     Text(
                         text = stringResource(R.string.recommend_today_subtitle),
                         style = MaterialTheme.typography.bodySmall,
@@ -603,6 +660,38 @@ fun ExploreScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.secondary,
                                         )
+                                    }
+                                    val wave = marine?.waveHeightMeters
+                                    if (wave != null && wave >= 0.5) {
+                                        val isRough = wave >= 1.25
+                                        val bg = if (isRough) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer
+                                        val fg = if (isRough) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = bg,
+                                            modifier = Modifier.padding(top = 2.dp),
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Outlined.WarningAmber,
+                                                    contentDescription = null,
+                                                    tint = fg,
+                                                    modifier = Modifier.size(13.dp),
+                                                )
+                                                Text(
+                                                    text = stringResource(
+                                                        if (isRough) R.string.sea_alert_rough else R.string.sea_alert_moderate,
+                                                        wave,
+                                                    ),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = fg,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }

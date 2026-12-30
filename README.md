@@ -8,7 +8,7 @@
 
 ## Key Features
 
-- **Offline Beach Catalog:** Nearly 1,400 Italian sea and lake beaches across all 20 regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
+- **Offline Beach Catalog:** Over 1,450 Italian sea and lake beaches across all 20 regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
 - **Interactive Map:** Powered by MapLibre Native & OpenStreetMap with marker clustering, region quick-jump chips, *Favorites only* and *Visited only* filters, distance sorting, and one-tap navigation.
 - **Live Weather & Sea Conditions:** Real-time air temperature, wind, wave height, sea surface temperature, and sea state via Open-Meteo, plus *Recommend today* (Top 5 nearby beaches scored by live conditions with a visual 🥇🥈🥉 podium) and *Sunny* / *Calm sea* filters.
 - **Travel Diary (`Trips` tab):** Create customizable trips with title, start/end dates, custom cover photo, and free notes, link beaches as stops with per-stop notes, and share your itinerary.
@@ -18,7 +18,7 @@
   - **Per-region & national progress:** Regional progress badges and bars in Regions, a dedicated *Regional Diary* card, overall *Sea Diary* statistics with explored seas (`N/6`), clickable region filters, grouping *By region* or *By year*, and text summary sharing.
 - **Custom Places, Beach Editing & Personal Photos:** Add new coastal spots or edit existing catalog beaches using selectable service chips, a **full-screen map picker** (*Save coordinates*), offline camera/gallery photos, and 1-tap custom cover selection (or restore the default local HD cover).
 - **Backup & Restore:** Export and restore favorites, ratings, notes, multi-date visit history, Travel Diary trips & stops, edited catalog beaches, custom covers, and user-added places via **Lite Backup (JSON)** or **Full Backup (ZIP including all personal photos)** with automatic format detection.
-- **5 Languages:** Localized in **Italian**, **English**, **German**, **Spanish**, and **French**.
+- **9 Languages:** Localized in **Italian**, **English**, **German**, **Spanish**, **French**, **Portuguese**, **Russian**, **Chinese**, and **Japanese**.
 
 ---
 

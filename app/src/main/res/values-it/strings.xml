@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Versione %1$s</string>
     <string name="info_catalog_title">Catalogo Spiagge Offline</string>
-    <string name="info_catalog_body">Include 1.397 spiagge di mare e lago in tutte le 20 regioni italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
+    <string name="info_catalog_body">Include 1.484 spiagge di mare e lago in tutte le 20 regioni italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
     <string name="info_services_title">Dati Aperti e Servizi</string>
     <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API\n• Contenuti enciclopedici: Wikipedia (CC BY-SA 4.0)\n• Foto: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Sviluppatore e Licenza</string>
@@ -367,4 +367,58 @@
     <string name="svc_water_sports">Sport acquatici</string>
     <string name="svc_dog_friendly">Accesso cani</string>
     <string name="svc_wheelchair">Accessibile disabili</string>
+
+    <!-- Previsioni & Progetta Itinerario (v5.2) -->
+    <string name="recommend_day_today">Oggi</string>
+    <string name="recommend_day_tomorrow">Domani</string>
+    <string name="trip_propose_action">Proponi giro</string>
+    <string name="trip_propose_title">Progetta itinerario</string>
+    <string name="trip_propose_zone">Zona</string>
+    <string name="trip_propose_near_me">Vicino a me</string>
+    <string name="trip_propose_days">Durata (giorni)</string>
+    <string name="trip_propose_day_label">Giorno %1$d</string>
+    <string name="trip_propose_generate">Genera giro</string>
+    <string name="trip_propose_save">Salva nei Viaggi</string>
+    <string name="trip_propose_empty">Nessuna spiaggia disponibile per questa zona.</string>
+    <string name="trip_open_maps_route">Apri giro su Google Maps</string>
+    <string name="trip_propose_default_title">Giro %1$s (%2$d giorni)</string>
+    <string name="sea_alert_moderate">Attenzione: mare mosso (onde %1$.1f m) — prudenza in acqua</string>
+    <string name="sea_alert_rough">Allerta mare: molto mosso/agitato (onde %1$.1f m) — balneazione sconsigliata</string>
+
+    <!-- Utility Giornata al Mare: UV, Parcheggio, Checklist -->
+    <string name="weather_uv_index">Indice UV</string>
+    <string name="uv_level_low">Basso</string>
+    <string name="uv_level_moderate">Moderato</string>
+    <string name="uv_level_high">Alto</string>
+    <string name="uv_level_very_high">Molto alto</string>
+    <string name="uv_level_extreme">Estremo</string>
+    <string name="uv_tip_low">Protezione minima sufficiente.</string>
+    <string name="uv_tip_moderate">Consigliati occhiali da sole e crema SPF 30+.</string>
+    <string name="uv_tip_high">Consigliati crema SPF 30–50+, cappello e occhiali.</string>
+    <string name="uv_tip_very_high">Crema SPF 50+ e ombra nelle ore centrali.</string>
+    <string name="uv_tip_extreme">Evita il sole a mezzogiorno; SPF 50+, cappello e maglietta.</string>
+    <string name="parking_title">Dove ho parcheggiato</string>
+    <string name="parking_action_cd">Dove ho parcheggiato</string>
+    <string name="parking_save_now">Salva posizione auto</string>
+    <string name="parking_update_now">Aggiorna posizione</string>
+    <string name="parking_note_label">Nota (opzionale, es. settore / via)</string>
+    <string name="parking_walk_back">Torna all\'auto a piedi</string>
+    <string name="parking_clear">Rimuovi parcheggio</string>
+    <string name="parking_saved_at">Salvata alle %1$s</string>
+    <string name="parking_empty_hint">Salva la posizione GPS quando parcheggi per ritrovare facilmente l\'auto a piedi al rientro.</string>
+    <string name="parking_saved_toast">Posizione auto salvata</string>
+    <string name="parking_cleared_toast">Parcheggio rimosso</string>
+    <string name="checklist_title">Checklist borsa mare</string>
+    <string name="checklist_action_cd">Checklist borsa mare</string>
+    <string name="checklist_add_hint">Aggiungi voce…</string>
+    <string name="checklist_reset">Reimposta spunte</string>
+    <string name="checklist_progress">%1$d su %2$d pronti</string>
+    <string name="checklist_default_sunscreen">Crema solare (SPF 30/50)</string>
+    <string name="checklist_default_water">Acqua fresca</string>
+    <string name="checklist_default_towel">Telo mare</string>
+    <string name="checklist_default_umbrella">Ombrellone</string>
+    <string name="checklist_default_sunglasses">Occhiali da sole e cappello</string>
+    <string name="checklist_default_flipflops">Ciabatte / scarpette scoglio</string>
+    <string name="checklist_default_snorkel">Maschera da snorkeling</string>
+    <string name="checklist_default_docs">Documenti, telefono e power bank</string>
 </resources>

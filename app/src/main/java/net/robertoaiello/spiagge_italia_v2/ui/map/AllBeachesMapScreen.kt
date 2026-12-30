@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MyLocation
@@ -39,20 +40,25 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.robertoaiello.spiagge_italia_v2.R
+import net.robertoaiello.spiagge_italia_v2.data.local.ParkingSpotStorage
 import net.robertoaiello.spiagge_italia_v2.domain.model.BeachWithDistance
 import net.robertoaiello.spiagge_italia_v2.ui.components.BeachThumbnailImage
 import net.robertoaiello.spiagge_italia_v2.ui.components.ExternalIntents
 import net.robertoaiello.spiagge_italia_v2.ui.components.MapLibreBeachMap
+import net.robertoaiello.spiagge_italia_v2.ui.components.ParkingSpotDialog
 import net.robertoaiello.spiagge_italia_v2.ui.components.SeaTopAppBar
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FavoriteCoral
 import net.robertoaiello.spiagge_italia_v2.ui.theme.FilterFreeSeafoam
@@ -69,6 +75,8 @@ fun AllBeachesMapScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var showParkingDialog by remember { mutableStateOf(false) }
+    var hasParkingSaved by remember { mutableStateOf(ParkingSpotStorage(context).load() != null) }
     val beachesOnly = remember(state.visibleBeaches) {
         state.visibleBeaches.map { it.beach }
     }
@@ -80,6 +88,13 @@ fun AllBeachesMapScreen(
             SeaTopAppBar(
                 title = { Text(stringResource(R.string.nav_map)) },
                 actions = {
+                    IconButton(onClick = { showParkingDialog = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.DirectionsCar,
+                            contentDescription = stringResource(R.string.parking_action_cd),
+                            tint = if (hasParkingSaved) Color(0xFFFFD54F) else Color.White,
+                        )
+                    }
                     IconButton(onClick = onInfoClick) {
                         Icon(
                             imageVector = Icons.Outlined.Info,
@@ -244,6 +259,13 @@ fun AllBeachesMapScreen(
                 )
             }
         }
+    }
+
+    if (showParkingDialog) {
+        ParkingSpotDialog(
+            onDismiss = { showParkingDialog = false },
+            onChanged = { hasParkingSaved = it },
+        )
     }
 }
 

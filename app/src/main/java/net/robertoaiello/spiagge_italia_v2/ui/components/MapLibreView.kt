@@ -95,12 +95,26 @@ fun MapLibreBeachMap(
     var styleReady by remember { mutableStateOf(false) }
 
     DisposableEffect(lifecycleOwner, mapView) {
+        var started = false
+        var resumed = false
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> mapView.onStart()
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                Lifecycle.Event.ON_START -> if (!started) {
+                    started = true
+                    mapView.onStart()
+                }
+                Lifecycle.Event.ON_RESUME -> if (!resumed) {
+                    resumed = true
+                    mapView.onResume()
+                }
+                Lifecycle.Event.ON_PAUSE -> if (resumed) {
+                    resumed = false
+                    mapView.onPause()
+                }
+                Lifecycle.Event.ON_STOP -> if (started) {
+                    started = false
+                    mapView.onStop()
+                }
                 Lifecycle.Event.ON_DESTROY -> mapView.onDestroy()
                 else -> Unit
             }
@@ -108,6 +122,8 @@ fun MapLibreBeachMap(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+            if (resumed) mapView.onPause()
+            if (started) mapView.onStop()
             mapView.onDestroy()
         }
     }
@@ -339,12 +355,26 @@ fun MapLibreLocationPicker(
     var styleReady by remember { mutableStateOf(false) }
 
     DisposableEffect(lifecycleOwner, mapView) {
+        var started = false
+        var resumed = false
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> mapView.onStart()
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                Lifecycle.Event.ON_START -> if (!started) {
+                    started = true
+                    mapView.onStart()
+                }
+                Lifecycle.Event.ON_RESUME -> if (!resumed) {
+                    resumed = true
+                    mapView.onResume()
+                }
+                Lifecycle.Event.ON_PAUSE -> if (resumed) {
+                    resumed = false
+                    mapView.onPause()
+                }
+                Lifecycle.Event.ON_STOP -> if (started) {
+                    started = false
+                    mapView.onStop()
+                }
                 Lifecycle.Event.ON_DESTROY -> mapView.onDestroy()
                 else -> Unit
             }
@@ -352,6 +382,8 @@ fun MapLibreLocationPicker(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+            if (resumed) mapView.onPause()
+            if (started) mapView.onStop()
             mapView.onDestroy()
         }
     }

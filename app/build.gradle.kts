@@ -16,8 +16,8 @@ android {
         applicationId = "net.robertoaiello.spiagge_italia_v2"
         minSdk = 24
         targetSdk = 36
-        versionCode = 27
-        versionName = "5.1.0"
+        versionCode = 28
+        versionName = "5.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

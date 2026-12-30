@@ -6,13 +6,23 @@ import net.robertoaiello.spiagge_italia_v2.R
 object ItalianSeaMapper {
 
     @StringRes
-    fun seaNameRes(beach: Beach): Int =
-        seaNameRes(
+    fun seaNameRes(beach: Beach): Int {
+        val typeLower = beach.type.trim().lowercase()
+        val nameLower = beach.name.trim().lowercase()
+        if (typeLower.contains("lago") ||
+            typeLower.contains("lake") ||
+            nameLower.contains("lago ") ||
+            nameLower.contains("lake ")
+        ) {
+            return R.string.sea_lake
+        }
+        return seaNameRes(
             regionName = beach.regionName,
             province = beach.province,
             latitude = beach.latitude,
             longitude = beach.longitude,
         )
+    }
 
     @StringRes
     fun seaNameRes(
@@ -30,7 +40,7 @@ object ItalianSeaMapper {
                 reg.contains("trentino") ||
                 reg.contains("umbria") ||
                 reg.contains("aosta") ||
-                prov == "BL" -> R.string.sea_lake
+                prov in setOf("BL", "VR", "AQ", "RI", "FI", "BO", "PN", "BI") -> R.string.sea_lake
             reg.contains("liguria") -> R.string.sea_ligurian
             reg.contains("veneto") ||
                 reg.contains("friuli") ||

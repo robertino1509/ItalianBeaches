@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Luggage
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Navigation
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AlertDialog
@@ -105,6 +106,21 @@ fun TripDetailScreen(
                 },
                 actions = {
                     if (trip != null) {
+                        if (state.stops.size >= 2) {
+                            IconButton(
+                                onClick = {
+                                    ExternalIntents.openMultiStopRouteInMaps(
+                                        context,
+                                        state.stops.map { it.beach },
+                                    )
+                                },
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Navigation,
+                                    contentDescription = stringResource(R.string.trip_open_maps_route),
+                                )
+                            }
+                        }
                         IconButton(
                             onClick = {
                                 val stopsSummary = state.stops.mapIndexed { idx, s ->
