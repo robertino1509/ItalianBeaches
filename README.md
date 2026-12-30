@@ -8,7 +8,7 @@
 
 ## Key Features
 
-- **Offline Beach Catalog:** Over 1,450 Italian sea and lake beaches across all 20 regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
+- **Offline Beach Catalog:** Over 1,530 Italian sea and lake beaches across all 20 regions with local HD thumbnails, descriptions, GPS coordinates, sea basins, surface types, management info, and on-site services — all available offline.
 - **Interactive Map:** Powered by MapLibre Native & OpenStreetMap with marker clustering, region quick-jump chips, *Favorites only* and *Visited only* filters, distance sorting, and one-tap navigation.
 - **Live Weather & Sea Conditions:** Real-time air temperature, wind, wave height, sea surface temperature, and sea state via Open-Meteo, plus *Recommend today* (Top 5 nearby beaches scored by live conditions with a visual 🥇🥈🥉 podium) and *Sunny* / *Calm sea* filters.
 - **Travel Diary (`Trips` tab):** Create customizable trips with title, start/end dates, custom cover photo, and free notes, link beaches as stops with per-stop notes, and share your itinerary.

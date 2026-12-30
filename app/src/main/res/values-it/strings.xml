@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Versione %1$s</string>
     <string name="info_catalog_title">Catalogo Spiagge Offline</string>
-    <string name="info_catalog_body">Include 1.484 spiagge di mare e lago in tutte le 20 regioni italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
+    <string name="info_catalog_body">Include 1.538 spiagge di mare e lago in tutte le 20 regioni italiane, consultabili anche offline con descrizioni, coordinate GPS e preferiti.</string>
     <string name="info_services_title">Dati Aperti e Servizi</string>
     <string name="info_services_body">• Mappe: MapLibre Native &amp; OpenStreetMap contributors\n• Meteo: Open-Meteo Forecast API\n• Contenuti enciclopedici: Wikipedia (CC BY-SA 4.0)\n• Foto: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Sviluppatore e Licenza</string>

@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Offline Beach Catalog</string>
-    <string name="info_catalog_body">Includes 1,484 sea and lake beaches across all 20 Italian regions, available offline with descriptions, GPS coordinates, and favorites.</string>
+    <string name="info_catalog_body">Includes 1,538 sea and lake beaches across all 20 Italian regions, available offline with descriptions, GPS coordinates, and favorites.</string>
     <string name="info_services_title">Open Data &amp; Services</string>
     <string name="info_services_body">• Maps: MapLibre Native &amp; OpenStreetMap contributors\n• Weather: Open-Meteo Forecast API\n• Encyclopedic notes: Wikipedia (CC BY-SA 4.0)\n• Photos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Developer &amp; License</string>

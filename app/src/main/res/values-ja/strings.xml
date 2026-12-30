@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">バージョン %1$s</string>
     <string name="info_catalog_title">オフライン ビーチカタログ</string>
-    <string name="info_catalog_body">イタリア全20州の1,484か所の海・湖のビーチを収録。解説、GPS座標、お気に入り機能をオフラインで利用できます。</string>
+    <string name="info_catalog_body">イタリア全20州の1,538か所の海・湖のビーチを収録。解説、GPS座標、お気に入り機能をオフラインで利用できます。</string>
     <string name="info_services_title">オープンデータ・サービス</string>
     <string name="info_services_body">• 地図: MapLibre Native &amp; OpenStreetMap contributors\n• 天気: Open-Meteo Forecast API\n• 解説: Wikipedia (CC BY-SA 4.0)\n• 写真: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">開発者・ライセンス</string>

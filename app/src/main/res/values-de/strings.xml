@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Offline-Strandkatalog</string>
-    <string name="info_catalog_body">Enthält 1.484 Meer- und Seestrände in allen 20 italienischen Regionen, offline verfügbar mit Beschreibungen, GPS-Koordinaten und Favoriten.</string>
+    <string name="info_catalog_body">Enthält 1.538 Meer- und Seestrände in allen 20 italienischen Regionen, offline verfügbar mit Beschreibungen, GPS-Koordinaten und Favoriten.</string>
     <string name="info_services_title">Open Data &amp; Dienste</string>
     <string name="info_services_body">• Karten: MapLibre Native &amp; OpenStreetMap-Mitwirkende\n• Wetter: Open-Meteo Forecast API\n• Enzyklopädische Hinweise: Wikipedia (CC BY-SA 4.0)\n• Fotos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Entwickler &amp; Lizenz</string>

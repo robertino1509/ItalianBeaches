@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Versão %1$s</string>
     <string name="info_catalog_title">Catálogo Offline de Praias</string>
-    <string name="info_catalog_body">Inclui 1.484 praias de mar e lago nas 20 regiões italianas, disponíveis offline com descrições, coordenadas GPS e favoritos.</string>
+    <string name="info_catalog_body">Inclui 1.538 praias de mar e lago nas 20 regiões italianas, disponíveis offline com descrições, coordenadas GPS e favoritos.</string>
     <string name="info_services_title">Dados Abertos e Serviços</string>
     <string name="info_services_body">• Mapas: MapLibre Native &amp; contribuidores OpenStreetMap\n• Meteorologia: Open-Meteo Forecast API\n• Notas enciclopédicas: Wikipédia (CC BY-SA 4.0)\n• Fotos: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Programador e Licença</string>

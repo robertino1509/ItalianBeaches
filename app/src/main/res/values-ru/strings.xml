@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Версия %1$s</string>
     <string name="info_catalog_title">Офлайн-каталог пляжей</string>
-    <string name="info_catalog_body">Включает 1 484 морских и озерных пляжа во всех 20 регионах Италии — доступны офлайн с описаниями, GPS-координатами и избранным.</string>
+    <string name="info_catalog_body">Включает 1 538 морских и озерных пляжа во всех 20 регионах Италии — доступны офлайн с описаниями, GPS-координатами и избранным.</string>
     <string name="info_services_title">Открытые данные и сервисы</string>
     <string name="info_services_body">• Карты: MapLibre Native &amp; участники OpenStreetMap\n• Погода: Open-Meteo Forecast API\n• Справки: Википедия (CC BY-SA 4.0)\n• Фото: Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Разработчик и лицензия</string>

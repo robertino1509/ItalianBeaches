@@ -125,7 +125,7 @@
     <!-- Info Screen -->
     <string name="info_version">Version %1$s</string>
     <string name="info_catalog_title">Catalogue de plages hors ligne</string>
-    <string name="info_catalog_body">Inclut 1 484 plages de mer et de lac dans les 20 régions italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
+    <string name="info_catalog_body">Inclut 1 538 plages de mer et de lac dans les 20 régions italiennes, disponibles hors ligne avec descriptions, coordonnées GPS et favoris.</string>
     <string name="info_services_title">Données ouvertes &amp; Services</string>
     <string name="info_services_body">• Cartes : MapLibre Native &amp; OpenStreetMap\n• Météo : Open-Meteo Forecast API\n• Notes encyclopédiques : Wikipédia (CC BY-SA 4.0)\n• Photos : Wikimedia Commons &amp; Openverse (CC0 / CC BY / CC BY-SA)</string>
     <string name="info_developer_title">Développeur &amp; Licence</string>
